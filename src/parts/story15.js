@@ -36,6 +36,8 @@
    '.mp-svg{width:100%;height:auto;border-radius:18px;border:2px solid var(--line);background:#E9D9B2;display:block}.mp-svg .pn{cursor:pointer}'+
    '.mp-svg .rt{stroke-dasharray:1;stroke-dashoffset:1;animation:mpd 3.2s ease forwards}@keyframes mpd{to{stroke-dashoffset:0}}'+
    '.mp-ch{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.mp-ch button{min-height:44px;padding:8px 14px;border-radius:999px;border:2px solid var(--line);background:var(--surface);color:var(--fg);font:700 .9rem var(--text);cursor:pointer}.mp-ch button.on{background:var(--accent);border-color:var(--accent);color:#fff}'+
+   '.mp-lg{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}.mp-lg button{display:flex;align-items:center;gap:8px;min-height:44px;padding:6px 14px 6px 6px;border-radius:999px;border:2px solid var(--line);background:var(--surface);color:var(--fg);font:800 1rem var(--text);cursor:pointer}.mp-lg i{font-style:normal;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;color:#fff;font:800 .95rem var(--display)}'+
+   '.mp-t{font:800 .9rem var(--display);margin:14px 2px 0;opacity:.8}.mp-ch{margin-top:6px!important}'+
    '.mp-n{font:600 .95rem/1.9 var(--text);margin:4px 2px}.mp-s{font:600 .78rem var(--text);opacity:.7;margin:6px 2px}'+
    '.qart{max-width:210px;margin:0 auto 8px}.kids .qart{max-width:270px}.qart .sr-art{margin:0}'+
    '.tap-hint{text-align:center;font:700 .8rem var(--text);opacity:.7;margin:-6px 0 8px}'+
@@ -207,19 +209,20 @@
     var xs=pts.map(function(n){return +px(P[n])}),ys=pts.map(function(n){return +py(P[n])}),x0=Math.min.apply(0,xs)-34,x1=Math.max.apply(0,xs)+34,y0=Math.min.apply(0,ys)-34,y1=Math.max.apply(0,ys)+34,w=Math.max(x1-x0,110),h=Math.max(y1-y0,w*.8125);
     if(h/w<.8125)h=w*.8125;else w=h/.8125;
     var cx=(x0+x1)/2,cy=(y0+y1)/2,vx=Math.max(0,Math.min(320-w,cx-w/2)),vy=Math.max(0,Math.min(260-h,cy-h/2));if(w>320){w=320;h=260;vx=0;vy=0}
+    var vis={},uniq=[];pts.forEach(function(n,i){if(!vis[n]){vis[n]=[];uniq.push(n)}vis[n].push(i+1)});
     var K=w/320,sv2='<svg class="mp-svg" viewBox="'+vx.toFixed(1)+' '+vy.toFixed(1)+' '+w.toFixed(1)+' '+h.toFixed(1)+'" role="img" aria-label="'+E(tt(['خريطة مبسّطة','Simplified map','Carte simplifiée']))+'">'+
      '<rect x="-50" y="-50" width="420" height="360" fill="#E9D9B2"/>'+
      ['med','red','gulf'].map(function(z){return '<polygon points="'+poly(SEA[z])+'" fill="#8EC5E0" stroke="#6FAAC8" stroke-width="1.200"/>'}).join('')+
      '<polygon points="'+poly([[28,36.6],[36.2,36.6],[36.2,38],[28,38]])+'" fill="#DCC995" opacity=".6"/>'+
      '<path id="mprt" class="rt" pathLength="1" d="'+d+'" fill="none" stroke="'+r[2]+'" stroke-width="'+(3.5*K).toFixed(2)+'" stroke-linecap="round" stroke-linejoin="round"/>'+
-     Object.keys(P).map(function(n){var p=P[n],on=pts.indexOf(n)>=0;return '<g class="pn" data-mp="pt" data-n="'+n+'"><circle cx="'+px(p)+'" cy="'+py(p)+'" r="'+((on?5.5:3.2)*K).toFixed(2)+'" fill="'+(on?r[2]:'#8A7A58')+'" stroke="#fff" stroke-width="1.500"/><text x="'+(+px(p)+(LO[n]||[0,-9,'middle'])[0]*K)+'" y="'+(+py(p)+(LO[n]||[0,-9,'middle'])[1]*K)+'" text-anchor="'+(LO[n]||[0,-9,'middle'])[2]+'" font-size="'+(9.5*K).toFixed(2)+'" font-weight="700" fill="#4A3B1E" stroke="#E9D9B2" stroke-width="'+(2.5*K).toFixed(2)+'" paint-order="stroke" font-family="inherit">'+E(tt(P[n].slice(2)))+'</text></g>'}).join('')+
-     '<circle r="'+(5*K).toFixed(2)+'" fill="#FFE680" stroke="#B8892B" stroke-width="1.500"><animateMotion dur="5s" repeatCount="indefinite" path="'+d+'" rotate="0"/></circle></svg>';
-    return {svg:sv2,note:r[4]};
+     '<circle r="'+(5*K).toFixed(2)+'" fill="#FFE680" stroke="#B8892B" stroke-width="1.500"><animateMotion dur="5s" repeatCount="indefinite" path="'+d+'" rotate="0"/></circle>'+
+     uniq.map(function(n){var p=P[n],v=vis[n].join('،');return '<g class="pn" data-mp="pt" data-n="'+n+'"><circle cx="'+px(p)+'" cy="'+py(p)+'" r="'+(11*K).toFixed(2)+'" fill="'+r[2]+'" stroke="#fff" stroke-width="'+(2.5*K).toFixed(2)+'"/><text x="'+px(p)+'" y="'+(+py(p)+4.2*K)+'" text-anchor="middle" font-size="'+((vis[n].length>1?9:12)*K).toFixed(2)+'" font-weight="800" fill="#fff" font-family="inherit">'+v+'</text></g>'}).join('')+'</svg>';
+    return {svg:sv2,note:r[4],lg:'<ol class="mp-lg">'+pts.map(function(n,i){return '<li><button data-mp="pt" data-n="'+n+'"><i style="background:'+r[2]+'">'+(i+1)+'</i>'+E(tt(P[n].slice(2)))+'</button></li>'}).join('')+'</ol>'};
   }
   function openMap(k){
     var old=document.querySelector('.mp-ov');if(old)old.remove();
     k=k||'ibrahim';var m=mapHtml(k),ov=document.createElement('div');ov.className='mp-ov';ov.setAttribute('role','dialog');ov.setAttribute('aria-modal','true');
-    ov.innerHTML='<div class="mp-h"><b>'+tt(['خريطة الرحلات','Journey map','Carte des voyages'])+'</b><button class="mp-x" data-mp="x" aria-label="'+tt(['إغلاق','Close','Fermer'])+'">'+sv('<path d="M6 6l12 12M18 6L6 18"/>',20)+'</button></div>'+m.svg+
+    ov.innerHTML='<div class="mp-h"><b>'+tt(['خريطة الرحلات','Journey map','Carte des voyages'])+'</b><button class="mp-x" data-mp="x" aria-label="'+tt(['إغلاق','Close','Fermer'])+'">'+sv('<path d="M6 6l12 12M18 6L6 18"/>',20)+'</button></div>'+m.svg+'<h3 class="mp-t">'+tt(['المحطات','Stops','Étapes'])+'</h3>'+m.lg+'<h3 class="mp-t">'+tt(['اختر رحلة','Choose a journey','Choisir un voyage'])+'</h3>'+
       '<div class="mp-ch">'+RT.map(function(x){return '<button data-mp="rt" data-k="'+x[0]+'" class="'+(x[0]===k?'on':'')+'">'+E(tt(x[1]))+'</button>'}).join('')+'</div><p class="mp-n">'+E(m.note)+'</p><p class="mp-s">'+tt(['خريطة تقريبية مبسّطة للتوضيح فقط.','A simplified approximate map, for illustration only.','Carte approximative simplifiée, à titre d\'illustration.'])+'</p>';
     document.body.appendChild(ov);var x=ov.querySelector('.mp-x');x&&x.focus();
   }
