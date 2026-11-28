@@ -82,6 +82,13 @@
     var b=e.target.closest&&e.target.closest('[data-set="kids"]');
     if(!b||!S.kids)return;
     e.stopPropagation();e.preventDefault();
+    if(S.ppin&&window.__nfHp){
+      nfPrompt(tt(['أدخل رمز الوالدين','Enter the parents’ code','Entrez le code parents']),'',function(v){
+        if(window.__nfHp(String(v||''))===S.ppin){S.kids=false;save();applyTheme();openSettings()}
+        else toast(tt(['إجابة غير صحيحة','Wrong answer','Réponse incorrecte']));
+      },{num:true,title:tt(['وضع الأطفال','Kids mode','Mode enfants']),ok:tt(['تأكيد','Confirm','Confirmer']),cancel:tt(['إلغاء','Cancel','Annuler'])});
+      return;
+    }
     var a=6+Math.floor(Math.random()*5),c=4+Math.floor(Math.random()*5);
     nfPrompt(tt(['للوالدين فقط: كم ناتج '+a+' + '+c+' ؟','Parents only: what is '+a+' + '+c+'?','Réservé aux parents : combien font '+a+' + '+c+' ?']),'',function(v){
       if(+v===a+c){S.kids=false;save();applyTheme();openSettings()}

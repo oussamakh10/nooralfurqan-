@@ -1,8 +1,8 @@
 /* نور الفرقان — عمل دون إنترنت: يخزّن ملفات التطبيق والبيانات بعد أول زيارة */
-const V='nf-v79';
+const V='nf-v80';
 const CORE=['./','index.html','manifest.json','icon-192.png','icon-512.png','quran.json','muy.json','jal.json','en.json','i18n_en.json','i18n_fr.json'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>Promise.allSettled(CORE.map(u=>c.add(u)))).then(()=>self.skipWaiting()))});
-self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==V).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
+self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==V&&k!=='nf-audio').map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{
   const r=e.request,u=new URL(r.url);
   if(r.method!=='GET'||u.origin!==location.origin)return;   // الصوتيات والترجمات الخارجية تمرّ كما هي
