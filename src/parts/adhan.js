@@ -48,20 +48,26 @@
       });
     }catch(e){}
   }
+  window.__nfAdhanSchedule=function(){schedule()};
   function schedule(){
     try{
       const LN=window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.LocalNotifications;if(!LN)return;
       const a=A();
-      LN.getPending().then(function(p){return (p.notifications||[]).filter(function(n){return n.id<200}).length?LN.cancel({notifications:p.notifications.filter(function(n){return n.id<200}).map(function(n){return {id:n.id}})}):null}).then(function(){
+      LN.getPending().then(function(p){return (p.notifications||[]).filter(function(n){return n.id<400}).length?LN.cancel({notifications:p.notifications.filter(function(n){return n.id<400}).map(function(n){return {id:n.id}})}):null}).then(function(){
         if(!a.on)return;
         return LN.requestPermissions().then(function(r){
           if(r.display!=='granted')return;
+          try{LN.createChannel({id:'dhikr',name:g3(['أذكار بعد الصلاة','Post-prayer dhikr','Dhikr après la prière']),importance:3,vibration:false,visibility:1})}catch(e){}
           return LN.createChannel({id:'adhan',name:g3(['الأذان','Adhan','Adhan']),importance:5,sound:'adhan',vibration:true,visibility:1}).catch(function(){}).then(function(){
             const list=[],now=Date.now();
             for(let i=0;i<6;i++){const d=new Date();d.setDate(d.getDate()+i);const t=times(d);
               K.forEach(function(k,j){if(!a.p[k[0]]||isNaN(t[k[0]]))return;
                 const at=new Date(d.getFullYear(),d.getMonth(),d.getDate(),0,0,0);at.setMinutes(Math.round(t[k[0]]*60));
                 if(at.getTime()>now+5000)list.push({id:100+i*10+j,title:g3(['حان وقت صلاة ','Time for ','C’est l’heure de '])+g3(NMK[k[0]]),body:g3(['اللهم اجعلنا من المحافظين على الصلاة','May God make us steadfast in prayer','Que Dieu nous rende assidus à la prière']),channelId:'adhan',schedule:{at:at,allowWhileIdle:true},extra:{k:k[0]}})})}
+            if(S.apr){for(let i=0;i<6;i++){const d=new Date();d.setDate(d.getDate()+i);const t=times(d);
+              K.forEach(function(k,j){if(k[0]==='sunrise'||!a.p[k[0]]||isNaN(t[k[0]]))return;
+                const at=new Date(d.getFullYear(),d.getMonth(),d.getDate(),0,0,0);at.setMinutes(Math.round(t[k[0]]*60)+15);
+                if(at.getTime()>now+5000)list.push({id:300+i*10+j,title:g3(['أذكار بعد الصلاة','Post-prayer dhikr','Invocations après la prière']),body:g3(['دقيقة للتسبيح والاستغفار بعد صلاة ','A minute of dhikr after ','Une minute de dhikr après '])+g3(NMK[k[0]]),channelId:'dhikr',schedule:{at:at,allowWhileIdle:true}})})}}
             if(list.length)return LN.schedule({notifications:list})})
         })
       }).catch(function(){});
