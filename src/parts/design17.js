@@ -26,6 +26,9 @@
   '.rd-ban small{display:block;margin-top:8px}.rd-ban b{line-height:1.7}'+
   '#page .seg{margin-bottom:12px}'+
   '@media (max-width:350px){.top .brand span{font-size:.88rem!important}.top .chip{padding:1px 5px!important;font-size:.74rem!important}.top .iconbtn.sm{padding:3px 5px!important}.top{gap:3px!important}.hm-quick{gap:8px}.hmt b{font-size:.82rem}}'+
+  /* كفاءة: إزالة تمايل الهدهد (دوران 2° كل 7ث) لأنه كان يعيد رسم الـSVG كاملًا فيستهلك ~10% معالج وهو ساكن؛ يبقى الطفو */
+  '.hp-lv{gap:7px!important;margin-top:8px!important}.hp-lv small{line-height:1.5}'+
+  '.hp-happy{animation:bob 3.4s ease-in-out infinite!important}'+
   '@media (prefers-reduced-motion:reduce){.hmt{transition:none}}';
   function css(){if(document.getElementById('d17css'))return;var s=document.createElement('style');s.id='d17css';s.textContent=CSS;document.head.appendChild(s)}
   var MAP=[['.gm-card','first'],['.kq-card','last'],['.mn-card','last']];

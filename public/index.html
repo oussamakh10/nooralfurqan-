@@ -4954,13 +4954,19 @@ function failLesson(){
 
 /* ================= القراءة ================= */
 let Q=null,TF={},RV={s:0,q:''};
+let QP=null;
 function loadQ(){
   if(Q)return Promise.resolve(Q);
-  return fetch('quran.json').then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){Q=j;return j});
+  if(QP)return QP;
+  QP=fetch('quran.json').then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){Q=j;return j}).catch(function(e){QP=null;throw e});
+  return QP;
 }
+const TFP={};
 function loadTF(k){
   if(TF[k])return Promise.resolve(TF[k]);
-  return fetch(k+'.json').then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){TF[k]=j;return j});
+  if(TFP[k])return TFP[k];
+  TFP[k]=fetch(k+'.json').then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){TF[k]=j;return j}).catch(function(e){delete TFP[k];throw e});
+  return TFP[k];
 }
 function normAr(s){return String(s).replace(/[ً-ٰٟ]/g,'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي')}
 function fillList(){
@@ -4974,9 +4980,12 @@ function fillList(){
 }
 document.addEventListener('click',function(e){const b=e.target.closest&&e.target.closest('[data-rg]');if(!b)return;RV.g=+b.dataset.rg;pageRead()});
 let EN=null;
+let ENP=null;
 function loadEN(){
   if(EN)return Promise.resolve(EN);
-  return fetch('en.json').then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){EN=j;return j});
+  if(ENP)return ENP;
+  ENP=fetch('en.json').then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){EN=j;return j}).catch(function(e){ENP=null;throw e});
+  return ENP;
 }
 /* ترجمة الآيات: الإنجليزية (Pickthall) مضمّنة، والفرنسية تُجلب وقت الحاجة من خدمة خارجية وتُخزَّن في المتصفح */
 let FRC={};
@@ -15227,6 +15236,9 @@ window.NF_DOCS={"privacy.html": "<!doctype html><html lang=\"ar\" dir=\"rtl\"><h
   '.rd-ban small{display:block;margin-top:8px}.rd-ban b{line-height:1.7}'+
   '#page .seg{margin-bottom:12px}'+
   '@media (max-width:350px){.top .brand span{font-size:.88rem!important}.top .chip{padding:1px 5px!important;font-size:.74rem!important}.top .iconbtn.sm{padding:3px 5px!important}.top{gap:3px!important}.hm-quick{gap:8px}.hmt b{font-size:.82rem}}'+
+  /* كفاءة: إزالة تمايل الهدهد (دوران 2° كل 7ث) لأنه كان يعيد رسم الـSVG كاملًا فيستهلك ~10% معالج وهو ساكن؛ يبقى الطفو */
+  '.hp-lv{gap:7px!important;margin-top:8px!important}.hp-lv small{line-height:1.5}'+
+  '.hp-happy{animation:bob 3.4s ease-in-out infinite!important}'+
   '@media (prefers-reduced-motion:reduce){.hmt{transition:none}}';
   function css(){if(document.getElementById('d17css'))return;var s=document.createElement('style');s.id='d17css';s.textContent=CSS;document.head.appendChild(s)}
   var MAP=[['.gm-card','first'],['.kq-card','last'],['.mn-card','last']];
@@ -15262,7 +15274,6 @@ window.NF_DOCS={"privacy.html": "<!doctype html><html lang=\"ar\" dir=\"rtl\"><h
   new MutationObserver(function(){if(r)return;r=requestAnimationFrame(function(){r=0;try{tiles()}catch(e){}})}).observe(document.body,{childList:true,subtree:true});
   css();try{tiles()}catch(e){}
 })();
-
 
 /* ===== home18: جولة تعريفية، تخصيص الرئيسية، ترتيب بالاستعمال، شارة «جديد»، ملفات العائلة ===== */
 (function(){

@@ -1,12 +1,18 @@
 /* ================= القراءة ================= */
 let Q=null,TF={},RV={s:0,q:''};
+let QP=null;
 function loadQ(){
   if(Q)return Promise.resolve(Q);
-  return fetch('quran.json').then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){Q=j;return j});
+  if(QP)return QP;
+  QP=fetch('quran.json').then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){Q=j;return j}).catch(function(e){QP=null;throw e});
+  return QP;
 }
+const TFP={};
 function loadTF(k){
   if(TF[k])return Promise.resolve(TF[k]);
-  return fetch(k+'.json').then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){TF[k]=j;return j});
+  if(TFP[k])return TFP[k];
+  TFP[k]=fetch(k+'.json').then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){TF[k]=j;return j}).catch(function(e){delete TFP[k];throw e});
+  return TFP[k];
 }
 function normAr(s){return String(s).replace(/[ً-ٰٟ]/g,'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي')}
 function fillList(){
@@ -20,9 +26,12 @@ function fillList(){
 }
 document.addEventListener('click',function(e){const b=e.target.closest&&e.target.closest('[data-rg]');if(!b)return;RV.g=+b.dataset.rg;pageRead()});
 let EN=null;
+let ENP=null;
 function loadEN(){
   if(EN)return Promise.resolve(EN);
-  return fetch('en.json').then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){EN=j;return j});
+  if(ENP)return ENP;
+  ENP=fetch('en.json').then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){EN=j;return j}).catch(function(e){ENP=null;throw e});
+  return ENP;
 }
 /* ترجمة الآيات: الإنجليزية (Pickthall) مضمّنة، والفرنسية تُجلب وقت الحاجة من خدمة خارجية وتُخزَّن في المتصفح */
 let FRC={};
