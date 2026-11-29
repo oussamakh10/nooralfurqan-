@@ -12,7 +12,7 @@
   '.top .iconbtn,.top .sharebtn,.top .chip{position:relative}'+
   '.top .iconbtn::after,.top .sharebtn::after,.top .chip::after{content:"";position:absolute;inset:-6px -3px}'+
   /* شريط الدرس السفلي */
-  '.lfoot .in{grid-auto-flow:column!important;grid-template-columns:1fr!important;grid-auto-columns:52px;align-items:stretch}'+
+  '.lfoot:has([data-act=check]) .in{grid-auto-flow:column!important;grid-template-columns:1fr!important;grid-auto-columns:52px;align-items:stretch}'+
   '.lfoot .in>[data-act=check]{order:0;min-height:52px}'+
   '.lfoot .in>[data-hint]{order:1;font-size:0!important;min-height:52px;padding:0!important;display:grid;place-items:center;border-radius:16px}'+
   '.lfoot .in>[data-hint] .emico{font-size:1rem;margin:0!important;display:grid;place-items:center}.lfoot .in>[data-hint] svg{width:22px;height:22px}'+
@@ -32,7 +32,7 @@
   '@media (max-width:340px){.msgrid{grid-template-columns:1fr 1fr!important}}';
   function css(){if(document.getElementById('ux19css'))return;var s=document.createElement('style');s.id='ux19css';s.textContent=CSS;document.head.appendChild(s)}
   function foot(){
-    var f=document.querySelector('.lfoot .in');if(!f)return;
+    var f=document.querySelector('.lfoot .in');if(!f||!f.querySelector('[data-act=check],.fb,.fx'))return;
     var h=f.querySelector('[data-hint]');if(h&&!h.getAttribute('aria-label'))h.setAttribute('aria-label',G(['تلميح','Hint','Indice']));
     if(!f.querySelector('[data-ux=rep]')){
       var b=document.createElement('button');b.type='button';b.setAttribute('data-ux','rep');
