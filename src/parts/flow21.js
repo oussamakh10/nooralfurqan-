@@ -7,6 +7,11 @@
   function day(){return new Date().toISOString().slice(0,10)}
   function H(){var h=S.hnt;if(!h||h.d!==day()){h=S.hnt={d:day(),n:0}}return h}
   var CSS=
+  /* ---- خطوط مزخرفة وألوان العلامة ---- */
+  '.top .brand span{font-family:"Amiri Quran",var(--display)!important;font-weight:400!important;font-size:1.5rem!important;line-height:1.2;letter-spacing:0!important;color:transparent!important;-webkit-text-fill-color:transparent;background:linear-gradient(180deg,#FFF3BF 0%,#F4CB55 48%,#C48A22 100%);-webkit-background-clip:text;background-clip:text;text-shadow:none!important;filter:drop-shadow(0 1px 0 rgba(48,28,0,.7)) drop-shadow(0 2px 6px rgba(0,0,0,.35))}'+
+  '.wl-h{font-family:"Amiri Quran",var(--display)!important;font-weight:400!important;font-size:3rem!important;color:#0A5C3E!important;-webkit-text-stroke:3.5px #E9BE55!important;paint-order:stroke fill;text-shadow:0 3px 0 #A5771F,0 7px 16px rgba(165,119,31,.4)!important}'+
+  '.wl-h::after{content:"✦  ❖  ✦";display:block;font:400 .85rem/1.6 sans-serif;letter-spacing:.35em;color:#C48A22;-webkit-text-stroke:0;text-shadow:none;margin-top:2px}'+
+  '.hm-hero h1,.d17-h,.hm-sec>h2{font-family:"Amiri Quran",var(--display)!important;font-weight:400!important}.d17-h,.hm-sec>h2{font-size:1.35rem!important}'+
   /* ---- التلميح ---- */
   '.opt.gone{opacity:.28;pointer-events:none;text-decoration:line-through;filter:grayscale(1);transition:opacity .3s}'+
   '.lfoot .in>[data-hint]{position:relative}'+
@@ -32,7 +37,6 @@
   '.wl-cta:active:not(:disabled){transform:translateY(3px);box-shadow:0 2px 0 var(--accent-d)!important}'+
   '.wl-cta:disabled{background:var(--line)!important;color:var(--muted)!important;box-shadow:none!important}'+
   '.wl-sec,.wl-legal,.wl-pills span{color:var(--muted)!important}.wl-legal a{color:var(--accent)!important}'+
-  '.wl-h{color:#0B4A33!important;font-weight:900!important;font-size:2.7rem!important;line-height:1.3;-webkit-text-stroke:3px #D9A93F;paint-order:stroke fill;text-shadow:0 3px 0 #9A6F1D,0 6px 16px rgba(217,169,63,.35)}'+
   '.wl-title p{color:var(--muted)!important}'+
   '.wl-in{background:var(--surface)!important;border:2px solid var(--line)!important;color:var(--fg)!important;border-radius:16px!important}'+
   '.wl-in:focus{border-color:var(--accent)!important}'+
