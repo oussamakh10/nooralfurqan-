@@ -49,6 +49,20 @@
     }catch(e){}
   }
   window.__nfAdhanSchedule=function(){schedule()};
+  /* نصوص حيّة تتبدّل مع كل صلاة ويوم */
+  const ADB=[
+    ['حيّ على الصلاة، حيّ على الفلاح 🤲','Come to prayer, come to success 🤲','Venez à la prière, venez à la réussite 🤲'],
+    ['لحظة هدوء مع ربّك تنتظرك ✨','A calm moment with your Lord is waiting ✨','Un moment de calme avec votre Seigneur vous attend ✨'],
+    ['الصلاة نور، فاجعل قلبك يضيء 🌙','Prayer is light, let your heart glow 🌙','La prière est lumière, que votre cœur brille 🌙'],
+    ['قم إلى صلاتك، يرتاح قلبك 🌿','Stand for your prayer, your heart will rest 🌿','Levez-vous pour prier, votre cœur sera apaisé 🌿']
+  ];
+  const PRB=[
+    ['دقيقة أذكار بعد الصلاة تُكمل نورها 📿 اضغط لتبدأ','A minute of dhikr completes its light 📿 tap to start','Une minute de dhikr en complète la lumière 📿 touchez pour commencer'],
+    ['سبّح واستغفر وحمد الله، والهدهد يرافقك 🦜','Glorify, seek forgiveness, thank God, the Hoopoe is with you 🦜','Glorifiez, demandez pardon, remerciez Dieu, le Hudhud est avec vous 🦜'],
+    ['تقبّل الله صلاتك 🤍 لا تنسَ أذكارك اليوم','May God accept your prayer 🤍 do not forget your dhikr','Que Dieu accepte votre prière 🤍 n’oubliez pas votre dhikr'],
+    ['ثلاثٌ وثلاثون تسبيحة تفتح لك باب الأجر ✨','Thirty-three tasbih open a door of reward ✨','Trente-trois tasbih ouvrent une porte de récompense ✨']
+  ];
+  if(S.apr===undefined){S.apr=true}
   function schedule(){
     try{
       const LN=window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.LocalNotifications;if(!LN)return;
@@ -63,11 +77,11 @@
             for(let i=0;i<6;i++){const d=new Date();d.setDate(d.getDate()+i);const t=times(d);
               K.forEach(function(k,j){if(!a.p[k[0]]||isNaN(t[k[0]]))return;
                 const at=new Date(d.getFullYear(),d.getMonth(),d.getDate(),0,0,0);at.setMinutes(Math.round(t[k[0]]*60));
-                if(at.getTime()>now+5000)list.push({id:100+i*10+j,title:g3(['حان وقت صلاة ','Time for ','C’est l’heure de '])+g3(NMK[k[0]]),body:g3(['اللهم اجعلنا من المحافظين على الصلاة','May God make us steadfast in prayer','Que Dieu nous rende assidus à la prière']),channelId:'adhan',schedule:{at:at,allowWhileIdle:true},extra:{k:k[0]}})})}
+                if(at.getTime()>now+5000)list.push({id:100+i*10+j,title:'🕌 '+g3(['حان وقت صلاة ','Time for ','C’est l’heure de '])+g3(NMK[k[0]]),body:g3(ADB[(i+j)%ADB.length]),channelId:'adhan',schedule:{at:at,allowWhileIdle:true},extra:{k:k[0]}})})}
             if(S.apr){for(let i=0;i<6;i++){const d=new Date();d.setDate(d.getDate()+i);const t=times(d);
               K.forEach(function(k,j){if(k[0]==='sunrise'||!a.p[k[0]]||isNaN(t[k[0]]))return;
                 const at=new Date(d.getFullYear(),d.getMonth(),d.getDate(),0,0,0);at.setMinutes(Math.round(t[k[0]]*60)+15);
-                if(at.getTime()>now+5000)list.push({id:300+i*10+j,title:g3(['أذكار بعد الصلاة','Post-prayer dhikr','Invocations après la prière']),body:g3(['دقيقة للتسبيح والاستغفار بعد صلاة ','A minute of dhikr after ','Une minute de dhikr après '])+g3(NMK[k[0]]),channelId:'dhikr',schedule:{at:at,allowWhileIdle:true}})})}}
+                if(at.getTime()>now+5000)list.push({id:300+i*10+j,title:'🌿 '+g3(['هل صلّيت ','Did you pray ','Avez-vous prié '])+g3(NMK[k[0]])+g3(['؟','?',' ?']),body:g3(PRB[(i+j)%PRB.length]),channelId:'dhikr',schedule:{at:at,allowWhileIdle:true},extra:{k:k[0]}})})}}
             if(list.length)return LN.schedule({notifications:list})})
         })
       }).catch(function(){});

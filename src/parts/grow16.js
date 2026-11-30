@@ -52,7 +52,7 @@
   function apr(){
     var c=document.getElementById('cele');if(!c||c.hidden||c.querySelector('[data-apr]'))return;
     var k=c.querySelector('[data-set="kids"]');if(!k)return;var row=k.closest('.setrow');if(!row)return;
-    var d=document.createElement('div');d.className='setrow';d.innerHTML='<span>'+E(tt(['تذكير أذكار بعد الصلاة (بعد 15 دقيقة)','Post-prayer dhikr reminder (15 min after)','Rappel de dhikr après la prière (15 min)']))+'</span><button class="tag" data-apr="1" aria-pressed="'+(!!S.apr)+'">'+E(S.apr?tt(['مُفعّل','On','Activé']):tt(['مُغلق','Off','Désactivé']))+'</button>';
+    var d=document.createElement('div');d.className='setrow';d.innerHTML='<span>'+E(tt(['تنبيه بعد كل أذان: هل صلّيت؟ وأذكارك (بعد 15 دقيقة)','Post-prayer dhikr reminder (15 min after)','Rappel de dhikr après la prière (15 min)']))+'</span><button class="tag" data-apr="1" aria-pressed="'+(!!S.apr)+'">'+E(S.apr?tt(['مُفعّل','On','Activé']):tt(['مُغلق','Off','Désactivé']))+'</button>';
     row.parentNode.insertBefore(d,row.nextSibling);
   }
   document.addEventListener('click',function(e){

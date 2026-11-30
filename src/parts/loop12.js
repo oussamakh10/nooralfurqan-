@@ -100,12 +100,15 @@
   var LNp=function(){return window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.LocalNotifications};
   function textFor(i,n){
     var tones=[
-      ['الهدهد يهمس: درس من دقيقة يكفي اليوم','The Hoopoe whispers: one minute is enough today','Le Hudhud murmure : une minute suffit aujourd’hui'],
-      ['نتعلّم قليلًا كل يوم؟ بقي القليل لتحافظ على سلسلتك','A little each day? Just a little left to keep your streak','Un peu chaque jour ? Il reste peu pour garder votre série'],
-      ['اشتقتُ إليك! لنُنهِ درسًا صغيرًا معًا','I miss you! Let us finish a small lesson together','Vous me manquez ! Faisons une petite leçon ensemble']
+      ['الهدهد يهمس: درس من دقيقة يكفي اليوم 🦜','The Hoopoe whispers: one minute is enough today 🦜','Le Hudhud murmure : une minute suffit aujourd’hui 🦜'],
+      ['نتعلّم قليلًا كل يوم؟ بقي القليل لتحافظ على سلسلتك 🔥','A little each day? Just a little left to keep your streak 🔥','Un peu chaque jour ? Il reste peu pour garder votre série 🔥'],
+      ['اشتقتُ إليك! لنُنهِ درسًا صغيرًا معًا 💚','I miss you! Let us finish a small lesson together 💚','Vous me manquez ! Faisons une petite leçon ensemble 💚'],
+      ['آية جديدة تنتظرك، وكنزٌ من النقاط 🌟','A new verse is waiting, and a treasure of points 🌟','Un nouveau verset vous attend, et un trésor de points 🌟'],
+      ['خمس دقائق من النور قبل النوم 🌙','Five minutes of light before sleep 🌙','Cinq minutes de lumière avant de dormir 🌙']
     ];
-    var body=(i===0&&n>=2)?tt(['سلسلتك '+n+' يوم، لا تدعها تنطفئ الليلة 🔥','Your '+n+'-day streak, do not let it go out tonight 🔥','Votre série de '+n+' jours, ne la laissez pas s’éteindre ce soir 🔥']):tt(tones[i%3]);
-    return {title:tt(['نور الفرقان','Nur al-Furqan','Nûr al-Furqân']),body:body};
+    var ttl=[['نور الفرقان 🌙','Nur al-Furqan 🌙','Nûr al-Furqân 🌙'],['الهدهد يناديك 🦜','The Hoopoe is calling 🦜','Le Hudhud vous appelle 🦜'],['وقت الدرس ✨','Lesson time ✨','C’est l’heure de la leçon ✨']];
+    var body=(i===0&&n>=2)?tt(['سلسلتك '+n+' يوم، لا تدعها تنطفئ الليلة 🔥','Your '+n+'-day streak, do not let it go out tonight 🔥','Votre série de '+n+' jours, ne la laissez pas s’éteindre ce soir 🔥']):tt(tones[i%tones.length]);
+    return {title:tt(ttl[i%ttl.length]),body:body};
   }
   function schedule(){
     try{

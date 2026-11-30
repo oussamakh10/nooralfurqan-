@@ -9,5 +9,10 @@
   "backgroundColor": "#0b3330",
   "allowMixedContent": false,
   "webContentsDebuggingEnabled": false
+ },
+ "plugins": {
+  "LocalNotifications": {
+   "iconColor": "#0B4A33"
+  }
  }
 }
