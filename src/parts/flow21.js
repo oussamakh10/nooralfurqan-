@@ -8,7 +8,8 @@
   function H(){var h=S.hnt;if(!h||h.d!==day()){h=S.hnt={d:day(),n:0}}return h}
   var CSS=
   /* ---- خطوط مزخرفة وألوان العلامة ---- */
-  '.wl-h{color:#0B4A33!important;font-weight:900!important;font-size:2.7rem!important;line-height:1.3;-webkit-text-stroke:3px #D9A93F;paint-order:stroke fill;text-shadow:0 3px 0 #9A6F1D,0 6px 16px rgba(217,169,63,.35)}'+
+  '.wl-h{color:#F6D878!important;font-weight:900!important;font-size:2.7rem!important;line-height:1.3;-webkit-text-stroke:0!important;text-shadow:0 2px 0 #8F6616,0 0 28px rgba(246,216,120,.3)!important}'+
+  'html[data-theme="light"] .wl-h{color:#0B4A33!important;-webkit-text-stroke:3px #D9A93F!important;paint-order:stroke fill;text-shadow:0 3px 0 #9A6F1D,0 6px 16px rgba(217,169,63,.35)!important}'+
     '.hm-hero h1,.d17-h,.hm-sec>h2{font-family:"Amiri Quran",var(--display)!important;font-weight:400!important}.d17-h,.hm-sec>h2{font-size:1.35rem!important}'+
   /* ---- التلميح ---- */
   '.opt.gone{opacity:.28;pointer-events:none;text-decoration:line-through;filter:grayscale(1);transition:opacity .3s}'+
