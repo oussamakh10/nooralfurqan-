@@ -115,7 +115,7 @@
       '<h4>'+E(G(['الملفات','Profiles','Profils']))+'</h4><div class="h18-pfs">'+pf+'</div>'+
       (pr.list.length<6?'<button class="h18-btn" data-h18="add">+ '+E(G(['إضافة طفل أو فرد','Add a child or member','Ajouter un enfant ou membre']))+'</button>':'')+
       '<h4>'+E(G(['ما يظهر في «اكتشف»','Shown in Discover','Affiché dans Découvrir']))+'</h4><div class="h18-rows">'+rows+'</div>'+
-      '<div class="h18-acts"><button class="h18-btn" data-h18="reset">'+E(G(['إعادة الترتيب الافتراضي','Reset order','Réinitialiser']))+'</button><button class="h18-btn" data-h18="tour">'+E(G(['إعادة الجولة','Replay tour','Revoir la visite']))+'</button></div>'+
+      '<div class="h18-acts"><button class="h18-btn" data-h18="reset">'+E(G(['إعادة الترتيب الافتراضي','Reset order','Réinitialiser']))+'</button></div>'+
       '<button class="h18-btn p" data-h18="close">'+E(G(['تم','Done','OK']))+'</button></div>';
     d.addEventListener('click',function(e){if(e.target===d)closeSheet()});
     document.body.appendChild(d);document.addEventListener('keydown',onKey,true);
@@ -173,6 +173,7 @@
     var nb=tc.querySelector('[data-h18t=next]');if(nb)nb.focus();
   }
   function startTour(){
+    return; /* الجولة معطّلة بطلب المستخدم */
     if(tour||!document.querySelector('.hm-quick'))return;css();
     var d=document.createElement('div');d.className='h18-tour';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');
     d.innerHTML='<div class="h18-sp"></div><div class="h18-tc"></div>';document.body.appendChild(d);
