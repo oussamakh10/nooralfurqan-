@@ -27,7 +27,10 @@ with sync_playwright() as p:
             if r['h1']!=1:fail(f'{lang}/{g} عدد h1={r["h1"]}')
             if r['ov']:fail(f'{lang}/{g} تمرير أفقي')
             if lang!='ar' and g not in ('read','listen'):
-                left=[w for w in re.findall(r'[؀-ۿ]+',r['txt']) if w not in ALLOW]
+                def scripture(ln):
+                    L=len(re.findall(r'[ء-ي]',ln));M=len(re.findall(r'[\u064B-\u0655\u0670\u06D6-\u06ED]',ln))
+                    return '۞' in ln or '﴿' in ln or (L>0 and M/L>=0.5)
+                left=[w for ln in r['txt'].split('\n') if not scripture(ln) for w in re.findall(r'[؀-ۿ]+',ln) if w not in ALLOW]
                 if left:fail(f'{lang}/{g} عربية متبقية: {left[:5]}')
         pg.evaluate("go('home')");pg.click('#nav [data-go="more"]');pg.wait_for_timeout(300)
         if not pg.evaluate("!!document.getElementById('moresheet')"):fail(f'{lang} نافذة المزيد لا تفتح')

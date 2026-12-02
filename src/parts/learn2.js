@@ -1,7 +1,7 @@
 /* ===== الدروس: منهج مدرسي — القائمة، المقدّمة، الأسئلة، بطاقة النتيجة ===== */
 (function(){
   const strip=function(s){return String(s==null?'':s).replace(/<[^>]*>/g,'').replace(/\s+/g,' ').trim()};
-  const LET=['أ','ب','ج','د','هـ','و'];
+  const LET=['أ','ب','ج','د','هـ','و'],LETL=['A','B','C','D','E','F'];
   const mins=function(n){return Math.max(1,Math.round(n*0.5))};
   function lessonPos(l){const u=DATA[l.unit];const i=u?u.lessons.findIndex(function(x){return x.id===l.id}):-1;return {u:u,ui:l.unit,i:i,n:u?u.lessons.length:0}}
 
@@ -82,7 +82,7 @@
         m.innerHTML='<span>'+L.lesson.title+'</span><span>سؤال '+N(Math.min(L.solved+1,L.total))+' من '+N(L.total)+'</span>';
         q.insertAdjacentElement('beforebegin',m);
       }
-      root.querySelectorAll('.opt .k').forEach(function(k,i){k.textContent=LET[i]||k.textContent});
+      root.querySelectorAll('.opt .k').forEach(function(k,i){k.textContent=((typeof LANG!=='undefined'&&LANG!=='ar')?LETL:LET)[i]||k.textContent});
     }catch(e){}
   }
 

@@ -66,7 +66,7 @@
     }else{
       h+='<div class="l3-ctl"><button class="l3-nav" data-l3s="'+(LS.s-1)+'" aria-label="'+esc(g3(['السورة السابقة','Previous surah','Sourate précédente']))+'"'+(LS.s<=1?' disabled':'')+'>'+ICON.prev+'</button>'+
          '<button class="l3-play" data-act="play-surah" aria-label="'+esc(g3(['تشغيل سورة ','Play surah ','Lire la sourate ']))+esc(SN[LS.s-1])+'">'+ICON.play+'</button>'+
-         '<button class="l3-nav" data-l3s="'+(LS.s+1)+'" aria-label="'+esc(g3(['السورة التالية','Next surah','Sourate suivante']))+'"'+(LS.s>=114?' disabled':'')+'>'+ICON.next+'</button></div><p class="l3-lbl">تشغيل بصوت '+esc(r.n)+'</p><div id="dlbox"></div>';
+         '<button class="l3-nav" data-l3s="'+(LS.s+1)+'" aria-label="'+esc(g3(['السورة التالية','Next surah','Sourate suivante']))+'"'+(LS.s>=114?' disabled':'')+'>'+ICON.next+'</button></div><p class="l3-lbl">'+esc(g3(['تشغيل بصوت ','Playing with the voice of ','Lecture avec la voix de ']))+'<span>'+esc(r.n)+'</span></p><div id="dlbox"></div>';
     }
     h+='</div>';
     if(ay)h+='<div class="l3-avs lv" id="lv"><p class="muted">جارٍ تحميل النص…</p></div>';

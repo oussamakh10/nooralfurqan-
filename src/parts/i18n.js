@@ -32,7 +32,7 @@ function tr(s){
     }
   }
   if(v===undefined){v=wordsFB(t);}
-  if(v===undefined||v===null){MISS.add(t.replace(/\d+(?:[.,]\d+)?/g,'§'));return stripAr(s)}
+  if(v===undefined||v===null){MISS.add(t.replace(/\d+(?:[.,]\d+)?/g,'§'));return keepAr(t)?null:stripAr(s)}
   return s.slice(0,s.indexOf(t))+v+s.slice(s.indexOf(t)+t.length);
 }
 
@@ -57,11 +57,24 @@ function wordsFB(t){
     }
     if(!done)return undefined;
   }
-  return any?out.join('').replace(/\s+/g,' ').replace(/ ([,.:;!?])/g,'$1'):undefined;
+  return any?plz(out.join('').replace(/\s+/g,' ').replace(/ ([,.:;!?])/g,'$1')):undefined;
+}
+/* مطابقة الجمع بعد الأعداد في الجمل المركّبة: 5 verse ← 5 verses */
+const PLZ={en:'verse|lesson|day|minute|question|unit|hour|week|page|word|card|passage|answer|mistake|star|point',fr:'verset|leçon|jour|minute|question|unité|heure|semaine|page|mot|carte|passage|réponse|erreur|étoile'};
+function plz(s){
+  const w=LANG==='fr'?PLZ.fr:PLZ.en;
+  return s.replace(new RegExp('(^|[^\\w.,])(\\d+) ('+w+')(?![\\wéèêàâ’\'-])','gi'),function(m,a,n,x){
+    const k=+n;return (LANG==='fr'?k>=2:k!==1)?a+n+' '+x+'s':m})
 }
 /* عند اختيار الإنجليزية أو الفرنسية لا تبقى أي كلمة عربية ظاهرة */
 function stripAr(s){return String(s).replace(/[\u0600-\u06FF\u0750-\u077F\uFB50-\uFDFF\uFE70-\uFEFF]+/g,'').replace(/[ \t]{2,}/g,' ').replace(/ ([,.:;!?،؟])/g,'$1')}
-function T(s){const v=tr(String(s));return v==null?(LANG==='ar'?s:stripAr(s)):v}
+/* آيات وأحاديث مشكولة ورموز بلا حروف: لا تُحذف عند غياب الترجمة */
+function keepAr(t){
+  if(!/[\u0621-\u064A\u0671-\u06D3]/.test(t))return true;
+  if(/[\uFD3E\uFD3F\u0671\u06D6-\u06ED]/.test(t))return true;
+  return /[\u064B-\u0650\u0652\u0670]/.test(t);
+}
+function T(s){const v=tr(String(s));return v==null?(LANG==='ar'||keepAr(String(s).trim())?s:stripAr(s)):v}
 const TATTR=['aria-label','title','placeholder','alt'];
 function xText(n){
   const cur=n.nodeValue;if(LST.get(n)===cur)return;

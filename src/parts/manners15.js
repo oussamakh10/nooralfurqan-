@@ -63,7 +63,7 @@
     var it=SS.list[c],an=SS.ans;
     var h='<div style="max-width:300px;margin:0 auto;width:100%">'+(window.__nfArt?__nfArt(it.s.a,{k:'s'},it.s.id):'')+'</div><div class="mn-q">'+E(it.s.q)+'<button class="mn-sp" data-mn="spk" aria-label="'+E(tt(['اسمع','Listen','Écouter']))+'">🔊</button></div>';
     it.o.forEach(function(o,i){var cls=an==null?'':(o.c?' ok':(i===an?' no':' dim'));h+='<button class="mn-o'+cls+'" data-mn="o" data-i="'+i+'"'+(an!=null?' disabled':'')+'><span>'+E(o.t)+'</span></button>'});
-    if(an!=null){var good=it.o[an].c;h+='<div class="mn-fb" role="status"><b>'+E(good?tt(['أحسنت!','Well done!','Bravo !']):tt(['حاول مرة أخرى في المرة القادمة','Try again next time','Réessayez la prochaine fois']))+'</b>'+(good?'':E(tt(['الأفضل: ','Better: ','Mieux : ']))+E(it.o.filter(function(o){return o.c})[0].t)+'. ')+E(it.s.n)+'</div><button class="mn-go" data-mn="next">'+E(c+1<SS.list.length?tt(['التالي','Next','Suivant']):tt(['النتيجة','Result','Résultat']))+'</button>'}
+    if(an!=null){var good=it.o[an].c;h+='<div class="mn-fb" role="status"><b>'+E(good?tt(['أحسنت!','Well done!','Bravo !']):tt(['حاول مرة أخرى في المرة القادمة','Try again next time','Réessayez la prochaine fois']))+'</b>'+(good?'':'<span>'+E(tt(['الأفضل: ','Better: ','Mieux : ']))+'</span><span>'+E(it.o.filter(function(o){return o.c})[0].t)+'</span>. ')+'<span>'+E(it.s.n)+'</span></div><button class="mn-go" data-mn="next">'+E(c+1<SS.list.length?tt(['التالي','Next','Suivant']):tt(['النتيجة','Result','Résultat']))+'</button>'}
     ov.innerHTML=frame(h,Math.round(c/SS.list.length*100));
     if(an==null&&S.kids&&!S.mute&&!SS.sp[c]){SS.sp[c]=1;setTimeout(function(){say(it.s.q)},350)}
   }

@@ -4592,7 +4592,7 @@ function tr(s){
     }
   }
   if(v===undefined){v=wordsFB(t);}
-  if(v===undefined||v===null){MISS.add(t.replace(/\d+(?:[.,]\d+)?/g,'§'));return stripAr(s)}
+  if(v===undefined||v===null){MISS.add(t.replace(/\d+(?:[.,]\d+)?/g,'§'));return keepAr(t)?null:stripAr(s)}
   return s.slice(0,s.indexOf(t))+v+s.slice(s.indexOf(t)+t.length);
 }
 
@@ -4617,11 +4617,24 @@ function wordsFB(t){
     }
     if(!done)return undefined;
   }
-  return any?out.join('').replace(/\s+/g,' ').replace(/ ([,.:;!?])/g,'$1'):undefined;
+  return any?plz(out.join('').replace(/\s+/g,' ').replace(/ ([,.:;!?])/g,'$1')):undefined;
+}
+/* مطابقة الجمع بعد الأعداد في الجمل المركّبة: 5 verse ← 5 verses */
+const PLZ={en:'verse|lesson|day|minute|question|unit|hour|week|page|word|card|passage|answer|mistake|star|point',fr:'verset|leçon|jour|minute|question|unité|heure|semaine|page|mot|carte|passage|réponse|erreur|étoile'};
+function plz(s){
+  const w=LANG==='fr'?PLZ.fr:PLZ.en;
+  return s.replace(new RegExp('(^|[^\\w.,])(\\d+) ('+w+')(?![\\wéèêàâ’\'-])','gi'),function(m,a,n,x){
+    const k=+n;return (LANG==='fr'?k>=2:k!==1)?a+n+' '+x+'s':m})
 }
 /* عند اختيار الإنجليزية أو الفرنسية لا تبقى أي كلمة عربية ظاهرة */
 function stripAr(s){return String(s).replace(/[\u0600-\u06FF\u0750-\u077F\uFB50-\uFDFF\uFE70-\uFEFF]+/g,'').replace(/[ \t]{2,}/g,' ').replace(/ ([,.:;!?،؟])/g,'$1')}
-function T(s){const v=tr(String(s));return v==null?(LANG==='ar'?s:stripAr(s)):v}
+/* آيات وأحاديث مشكولة ورموز بلا حروف: لا تُحذف عند غياب الترجمة */
+function keepAr(t){
+  if(!/[\u0621-\u064A\u0671-\u06D3]/.test(t))return true;
+  if(/[\uFD3E\uFD3F\u0671\u06D6-\u06ED]/.test(t))return true;
+  return /[\u064B-\u0650\u0652\u0670]/.test(t);
+}
+function T(s){const v=tr(String(s));return v==null?(LANG==='ar'||keepAr(String(s).trim())?s:stripAr(s)):v}
 const TATTR=['aria-label','title','placeholder','alt'];
 function xText(n){
   const cur=n.nodeValue;if(LST.get(n)===cur)return;
@@ -10473,7 +10486,7 @@ function botLobbyHTML(){
   try{if(typeof TAB!=='undefined'&&TAB==='home')renderPage()}catch(e){}
   /* تذكير يومي بإشعار المتصفح إن سمح المستخدم، ولا يُرسل إن كان قد تعلّم اليوم */
   function remBody(){var n=streak(),a=['وردك اليوم بانتظارك، درس قصير أو 10 أسئلة تكفي','الهدهد يهمس: دقيقة واحدة تكفي اليوم','لنُنهِ درسًا صغيرًا معًا، قليل دائم خير من كثير منقطع','اشتقتُ إليك! درس صغير ثم ترتاح'],k=new Date().getDate()%a.length;return n>=2&&k===0?('سلسلتك '+n+' يومًا، لا تدعها تنطفئ الليلة'):a[k]}
-  function remCheck(){try{if(!S.rem||!('Notification' in window)||Notification.permission!=='granted')return;const p=S.rem.split(':'),t=new Date();t.setHours(+p[0],+p[1]||0,0,0);const d=dayState().p;if(new Date()>=t&&S.remd!==today()&&!(d.lesson||d.q||d.ayah)){S.remd=today();save();const o={body:remBody(),icon:'icon-192.png',tag:'daily'};if(navigator.serviceWorker&&navigator.serviceWorker.ready){navigator.serviceWorker.ready.then(function(r){return r.showNotification('نور الفرقان',o)}).catch(function(){try{new Notification('نور الفرقان',o)}catch(e){}})}else{new Notification('نور الفرقان',o)}}}catch(e){}}
+  function remCheck(){try{if(!S.rem||!('Notification' in window)||Notification.permission!=='granted')return;const p=S.rem.split(':'),t=new Date();t.setHours(+p[0],+p[1]||0,0,0);const d=dayState().p;if(new Date()>=t&&S.remd!==today()&&!(d.lesson||d.q||d.ayah)){S.remd=today();save();const o={body:T(remBody()),icon:'icon-192.png',tag:'daily'};if(navigator.serviceWorker&&navigator.serviceWorker.ready){navigator.serviceWorker.ready.then(function(r){return r.showNotification(T('نور الفرقان'),o)}).catch(function(){try{new Notification(T('نور الفرقان'),o)}catch(e){}})}else{new Notification(T('نور الفرقان'),o)}}}catch(e){}}
   remCheck();setInterval(remCheck,60000);
   document.addEventListener('click',function(e){
     const b=e.target.closest('[data-f10]');if(!b)return;
@@ -11004,7 +11017,7 @@ document.addEventListener('click',function(e){
 /* ===== الدروس: منهج مدرسي — القائمة، المقدّمة، الأسئلة، بطاقة النتيجة ===== */
 (function(){
   const strip=function(s){return String(s==null?'':s).replace(/<[^>]*>/g,'').replace(/\s+/g,' ').trim()};
-  const LET=['أ','ب','ج','د','هـ','و'];
+  const LET=['أ','ب','ج','د','هـ','و'],LETL=['A','B','C','D','E','F'];
   const mins=function(n){return Math.max(1,Math.round(n*0.5))};
   function lessonPos(l){const u=DATA[l.unit];const i=u?u.lessons.findIndex(function(x){return x.id===l.id}):-1;return {u:u,ui:l.unit,i:i,n:u?u.lessons.length:0}}
 
@@ -11085,7 +11098,7 @@ document.addEventListener('click',function(e){
         m.innerHTML='<span>'+L.lesson.title+'</span><span>سؤال '+N(Math.min(L.solved+1,L.total))+' من '+N(L.total)+'</span>';
         q.insertAdjacentElement('beforebegin',m);
       }
-      root.querySelectorAll('.opt .k').forEach(function(k,i){k.textContent=LET[i]||k.textContent});
+      root.querySelectorAll('.opt .k').forEach(function(k,i){k.textContent=((typeof LANG!=='undefined'&&LANG!=='ar')?LETL:LET)[i]||k.textContent});
     }catch(e){}
   }
 
@@ -12186,7 +12199,7 @@ KNOW.unshift.apply(KNOW,K.map(function(x){return {q:x[0],a:x[1],s:'نور الف
       const opts=shuf([q.c].concat(q.w),id*10+i);
       h+='<div class="sr-qq">'+(t==='fill'?esc(q.q).replace('___','<span class="sr-blank">'+(an?esc(q.c):'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;')+'</span>'):esc(q.q))+'</div><div class="sr-opts">';
       opts.forEach(function(o,k){const cls=!an?'':(o===q.c?' sr-ok':(o===an.v?' sr-no':' sr-dim'));
-        h+='<button class="sr-opt'+cls+'" data-sira="ans" data-id="'+id+'" data-o="'+esc(o)+'"'+(an?' disabled':'')+'><span class="sr-l">'+(an&&o===q.c?svg('check',18):(an&&o===an.v?svg('close',18):LTR[k]))+'</span><span class="sr-ot">'+esc(o)+'</span></button>'});
+        h+='<button class="sr-opt'+cls+'" data-sira="ans" data-id="'+id+'" data-o="'+esc(o)+'"'+(an?' disabled':'')+'><span class="sr-l">'+(an&&o===q.c?svg('check',18):(an&&o===an.v?svg('close',18):((typeof LANG!=='undefined'&&LANG!=='ar')?['A','B','C','D']:LTR)[k]))+'</span><span class="sr-ot">'+esc(o)+'</span></button>'});
       h+='</div>'}
     else if(t==='tf'){
       h+='<div class="sr-qq">'+esc(q.q)+'</div><div class="sr-tf">';
@@ -12411,7 +12424,7 @@ window.NF_DOCS={"privacy.html": "<!doctype html><html lang=\"ar\" dir=\"rtl\"><h
     }else{
       h+='<div class="l3-ctl"><button class="l3-nav" data-l3s="'+(LS.s-1)+'" aria-label="'+esc(g3(['السورة السابقة','Previous surah','Sourate précédente']))+'"'+(LS.s<=1?' disabled':'')+'>'+ICON.prev+'</button>'+
          '<button class="l3-play" data-act="play-surah" aria-label="'+esc(g3(['تشغيل سورة ','Play surah ','Lire la sourate ']))+esc(SN[LS.s-1])+'">'+ICON.play+'</button>'+
-         '<button class="l3-nav" data-l3s="'+(LS.s+1)+'" aria-label="'+esc(g3(['السورة التالية','Next surah','Sourate suivante']))+'"'+(LS.s>=114?' disabled':'')+'>'+ICON.next+'</button></div><p class="l3-lbl">تشغيل بصوت '+esc(r.n)+'</p><div id="dlbox"></div>';
+         '<button class="l3-nav" data-l3s="'+(LS.s+1)+'" aria-label="'+esc(g3(['السورة التالية','Next surah','Sourate suivante']))+'"'+(LS.s>=114?' disabled':'')+'>'+ICON.next+'</button></div><p class="l3-lbl">'+esc(g3(['تشغيل بصوت ','Playing with the voice of ','Lecture avec la voix de ']))+'<span>'+esc(r.n)+'</span></p><div id="dlbox"></div>';
     }
     h+='</div>';
     if(ay)h+='<div class="l3-avs lv" id="lv"><p class="muted">جارٍ تحميل النص…</p></div>';
@@ -12534,7 +12547,7 @@ window.NF_DOCS={"privacy.html": "<!doctype html><html lang=\"ar\" dir=\"rtl\"><h
    {k:'night',re:/تصبح على خير|تصبحون على خير|اريد النوم|سانام|سأنام|عند النوم/,
     h:P('وأنت من أهل الخير 🌙','قبل النوم: توضأ إن استطعت، واقرأ آية الكرسي والإخلاص والمعوذتين ثم انفث في كفيك وامسح جسدك، وقل: «باسمك اللهم أموت وأحيا». وتجد الأذكار في قسم الأذكار.')},
    {k:'advice',re:/^(?:اريد نصيحه|انصحني|نصيحه|اعطني نصيحه|عظني|اوصني|اريد موعظه|ماذا تنصحني|اعطني نصيحه)/,
-    h:P('أنصحك بثلاث، وهي من وصايا النبي ﷺ:','١) حافظ على الصلاة في وقتها.<br>٢) اجعل لك ورد قرآن صغيرًا ثابتًا كل يوم.<br>٣) <i>«اتق الله حيثما كنت، وأتبع السيئة الحسنة تمحها، وخالق الناس بخلق حسن»</i> رواه الترمذي.','وقال ﷺ: «أحب الأعمال إلى الله أدومها وإن قلّ» متفق عليه.')},
+    h:P('أنصحك بثلاث، وهي من وصايا النبي ﷺ:','1) حافظ على الصلاة في وقتها.<br>2) اجعل لك ورد قرآن صغيرًا ثابتًا كل يوم.<br>3) <i>«اتق الله حيثما كنت، وأتبع السيئة الحسنة تمحها، وخالق الناس بخلق حسن»</i> رواه الترمذي.','وقال ﷺ: «أحب الأعمال إلى الله أدومها وإن قلّ» متفق عليه.')},
    {k:'sad',re:/(?:انا )?(?:حزين|حزينه|زعلان|زعلانه|مهموم|مهمومه|مغموم|مغمومه|ضايق|ضايقه|احس بالحزن|اشعر بالحزن|قلبي مكسور|قلبي يؤلمني|نفسيتي تعبانه|نفسيتي سيئه|ابكي)/,
     h:P('<b>أسأل الله أن يفرّج همّك</b> 🤍 حزنك مفهوم، ولا عيب فيه، فقد حزن الأنبياء أيضًا.','ومما ثبت عن النبي ﷺ دعاء: «اللهم إني أعوذ بك من الهم والحزن» رواه البخاري. وقال تعالى: ﴿أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ﴾.','جرّب أن تتوضأ وتصلّي ركعتين وتدعو الله بما في قلبك، ثم تحدّث مع شخص تثق به. وإن طال الحزن أو أثّر في نومك وحياتك فلا بأس أن تستشير مختصًّا نفسيًّا، فطلب العلاج ليس ضعف إيمان.')},
    {k:'tired',re:/(?:انا )?(?:متعب|متعبه|تعبان|تعبانه|مرهق|مرهقه|منهك|ما عندي طاقه|لا طاقه لي|مش قادر|مو قادر|مللت من كل شيء|مجهد)/,
@@ -12740,7 +12753,7 @@ window.NF_DOCS={"privacy.html": "<!doctype html><html lang=\"ar\" dir=\"rtl\"><h
       aud((best.pct>=85?'<b style="color:var(--accent)">ممتاز، ما شاء الله!</b> ':best.pct>=55?'<b>جيد، قريب!</b> ':'<b>حاول مرة أخرى بوضوح.</b> ')+'تطابق '+N(best.pct)+'%'+(miss.length&&best.pct<100?'<br>لم أسمع: <span style="font-family:var(--quran);font-size:1.15rem">'+esc(miss.slice(0,5).join(' · '))+'</span>':'')+'<br><small>(تقدير آلي قد يخطئ، والمرجع التلاوة على شيخ)</small>');
       if(best.pct>=85)SND.correct&&SND.correct();else SND.wrong&&SND.wrong()};
     rec.onerror=function(e){got=true;const er=e&&e.error;
-      aud(er==='not-allowed'||er==='service-not-allowed'?'لم يُسمح بالميكروفون. فعّل إذن الميكروفون للتطبيق من إعدادات المتصفح ثم أعد المحاولة (قد لا يعمل داخل بعض العروض المضمّنة).':er==='no-speech'?'لم أسمع صوتًا. اقترب من الميكروفون وأعد المحاولة.':er==='audio-capture'?'لا يوجد ميكروفون متاح.':er==='network'?'التعرّف على الصوت يحتاج اتصالًا بالإنترنت.':'تعذّر التعرّف على الصوت ('+esc(er||'')+').')};
+      aud(er==='not-allowed'||er==='service-not-allowed'?'لم يُسمح بالميكروفون. فعّل إذن الميكروفون للتطبيق من إعدادات المتصفح ثم أعد المحاولة (قد لا يعمل داخل بعض العروض المضمّنة).':er==='no-speech'?'لم أسمع صوتًا. اقترب من الميكروفون وأعد المحاولة.':er==='audio-capture'?'لا يوجد ميكروفون متاح.':er==='network'?'التعرّف على الصوت يحتاج اتصالًا بالإنترنت.':g3(['تعذّر التعرّف على الصوت (','Speech recognition failed (','Échec de la reconnaissance vocale ('])+esc(er||'')+').')};
     rec.onend=function(){clearTimeout(to);if(!got)aud('لم أسمع شيئًا. أعد المحاولة وتكلّم بعد ظهور «تكلّم الآن».');done()};
     try{rec.start()}catch(e){done();aud('تعذّر بدء الميكروفون.')}
   }
@@ -12813,26 +12826,26 @@ window.NF_DOCS={"privacy.html": "<!doctype html><html lang=\"ar\" dir=\"rtl\"><h
     const s=ST.s,ch=ST.ch,top='<div class="hz-top"><button class="iconbtn" data-hz="exit" aria-label="خروج">'+IC.back+'</button><h2>'+esc(label(s,ch))+'</h2><span style="width:44px"></span></div>'+dots();
     let h=top;
     if(ST.step===0){
-      const p=ST.prev;h+='<p class="hz-stepname">١) الربط بما قبله</p><p class="hz-help">قبل الجديد، اقرأ من ذاكرتك آخر مقطع حفظته. هذا يربط المحفوظ ببعضه.</p>'+
+      const p=ST.prev;h+='<p class="hz-stepname">1) الربط بما قبله</p><p class="hz-help">قبل الجديد، اقرأ من ذاكرتك آخر مقطع حفظته. هذا يربط المحفوظ ببعضه.</p>'+
        '<div class="hz-q"><b style="display:block;text-align:center">'+esc(label(s,p))+'</b>'+ayCards(s,p,function(a){const k='p'+a;return '<div class="hz-ay" style="'+(ST.rv[k]?'':'filter:blur(8px)')+'">'+esc(ayText(s,a))+' <span class="no">'+N(a)+'</span></div>'})+
        '<div class="hz-row"><button data-hz="prevshow">أظهر للتأكد</button></div></div>'+
        '<div class="hz-row fix"><button class="pri" data-hz="go">تابع إلى المقطع الجديد</button></div>';
     }else if(ST.step===1){
-      h+='<p class="hz-stepname">٢) استمع وتابع بعينيك</p><p class="hz-help">استمع إلى المقطع مرتين أو ثلاثًا وأنت تنظر في النص، دون أن تردّد بعد.</p><div class="hz-q">'+
+      h+='<p class="hz-stepname">2) استمع وتابع بعينيك</p><p class="hz-help">استمع إلى المقطع مرتين أو ثلاثًا وأنت تنظر في النص، دون أن تردّد بعد.</p><div class="hz-q">'+
        ayCards(s,ch,function(a){return '<div class="hz-ay">'+esc(ayText(s,a))+' <span class="no">'+N(a)+'</span></div>'})+
        '<div class="hz-row"><button class="pri" data-hz="playall">▶ استمع للمقطع</button><button data-hz="stopa">إيقاف</button></div></div>'+
        '<p class="hz-help" id="hz-heard">'+(ST.heard?'استمعت '+N(ST.heard)+' مرات':'')+'</p>'+
        '<div class="hz-row fix"><button class="pri" data-hz="go" '+(ST.heard>=1?'':'disabled')+'>تابع إلى التكرار</button></div>';
     }else if(ST.step===2){
       let all=true;
-      h+='<p class="hz-stepname">٣) كرّر بصوت مسموع</p><p class="hz-help">انظر في النص وردّد كل آية '+N(REPS)+' مرات، واضغط الزر عند كل مرة.</p>'+
+      h+='<p class="hz-stepname">3) كرّر بصوت مسموع</p><p class="hz-help">انظر في النص وردّد كل آية '+N(REPS)+' مرات، واضغط الزر عند كل مرة.</p>'+
        ayCards(s,ch,function(a){const c=ST.rep[a]||0,d=c>=REPS;if(!d)all=false;
         return '<div class="hz-q"><div class="hz-ay">'+esc(ayText(s,a))+' <span class="no">'+N(a)+'</span></div>'+
          '<div class="hz-rr"><button class="sm" data-hz="play1" data-a="'+a+'">▶ استمع</button><button class="hz-cc'+(d?' done':'')+'" style="--p:'+Math.min(100,c/REPS*100)+'" data-hz="rep" data-a="'+a+'" aria-label="كرّرتها"><span>'+(d?'✓':N(c)+'/'+N(REPS))+'</span></button><button class="sm" data-hz="voice" data-a="'+a+'">🎙 نطقي</button></div></div>'}) +
        '<div class="hz-row fix"><button class="pri" data-hz="go" '+(all?'':'disabled')+'>تابع إلى التلقين</button></div>';
     }else if(ST.step===3){
       const t=['أخفينا ثلث الكلمات: أكمل الناقص من ذاكرتك ثم اضغط عليه للتأكد.','أخفينا معظم الكلمات: جرّب أن تقرأ الآيات وتتذكر الناقص.','أخفينا النص كله: اقرأ من ذاكرتك، واضغط على أي كلمة للتأكد منها. التلميح يُظهر الحرف الأول.'];
-      h+='<p class="hz-stepname">٤) التلقين التدريجي ('+N(ST.rnd)+' من '+N(3)+')</p><p class="hz-help">'+t[ST.rnd-1]+'</p><div class="hz-q">'+
+      h+='<p class="hz-stepname">4) التلقين التدريجي ('+N(ST.rnd)+' من '+N(3)+')</p><p class="hz-help">'+t[ST.rnd-1]+'</p><div class="hz-q">'+
        ayCards(s,ch,function(a){return '<div class="hz-ay">'+words(s,a,ST.rnd,ST.rv,ST.hint)+'</div>'})+
        '<div class="hz-row"><button data-hz="hint">'+(ST.hint?'إخفاء التلميح':'تلميح: الحرف الأول')+'</button><button data-hz="reshow">أعد الإخفاء</button><button data-hz="play1" data-a="'+ch[0]+'">▶ استمع</button></div></div>'+
        '<div class="hz-row fix"><button class="pri" data-hz="go">'+(ST.rnd<3?'الجولة التالية':'إلى الاختبار')+'</button></div>';
@@ -12843,7 +12856,7 @@ window.NF_DOCS={"privacy.html": "<!doctype html><html lang=\"ar\" dir=\"rtl\"><h
         h+='<div class="hz-done"><div>'+hoopoe(ok?'cheer':'sad',96)+'</div><h3>'+(ok?'ما شاء الله!':'قريب جدًا')+'</h3><p class="muted">أجبت '+N(ST.score)+' من '+N(ST.qs.length)+' إجابات صحيحة.</p>'+
           (ok?'<div class="hz-row"><button class="pri" data-hz="master">تثبيت الحفظ</button></div>':'<p class="hz-help">ارجع إلى التلقين وراجع المقطع مرة أخرى، ثم أعد الاختبار.</p><div class="hz-row"><button class="pri" data-hz="back3">العودة إلى التلقين</button></div>')+'</div>';
       }else{
-        h+=qView('٥) اختبر نفسك');
+        h+=qView('5) اختبر نفسك');
       }
     }
     box().innerHTML=h+'<div id="hz-aud" class="hz-help hz-audbox" role="status" aria-live="polite" hidden></div>';
@@ -12851,7 +12864,7 @@ window.NF_DOCS={"privacy.html": "<!doctype html><html lang=\"ar\" dir=\"rtl\"><h
   function qView(title){
     const q=ST.qs[ST.qi],a=ST.ans;
     return '<p class="hz-stepname">'+title+'</p><div class="hz-bar"><i style="width:'+(ST.qi/ST.qs.length*100)+'%"></i></div><div class="hz-q"><div class="hz-stem">'+(q.long?q.stem:q.stem)+'</div>'+
-      q.opts.map(function(o,i){const cl=a==null?'':(o===q.ans?' ok':(i===a?' no':''));return '<button class="hz-opt'+cl+'" data-hz="opt" data-i="'+i+'" '+(a==null?'':'disabled')+'><i>'+'أبجد'.charAt(i)+'</i>'+esc(o)+'</button>'}).join('')+
+      q.opts.map(function(o,i){const cl=a==null?'':(o===q.ans?' ok':(i===a?' no':''));return '<button class="hz-opt'+cl+'" data-hz="opt" data-i="'+i+'" '+(a==null?'':'disabled')+'><i>'+((typeof LANG!=='undefined'&&LANG!=='ar')?'ABCD':'أبجد').charAt(i)+'</i>'+esc(o)+'</button>'}).join('')+
       (a==null?'':'<div class="hz-fb '+(q.opts[a]===q.ans?'ok':'no')+'">'+(q.opts[a]===q.ans?'أحسنت!':'الصحيح هو المظلَّل')+'</div><div class="hz-row fix"><button class="pri" data-hz="qnext">التالي</button></div>')+'</div>';
   }
   /* ---------- تثبيت المقطع ---------- */
@@ -12887,7 +12900,7 @@ window.NF_DOCS={"privacy.html": "<!doctype html><html lang=\"ar\" dir=\"rtl\"><h
     let h='<div class="hz-top"><button class="iconbtn" data-hz="exit" aria-label="خروج">'+IC.back+'</button><h2>مراجعة '+N(ST.qi+1)+' من '+N(ST.queue.length)+'</h2><span style="width:44px"></span></div>'+
      '<div class="hz-bar"><i style="width:'+(ST.qi/ST.queue.length*100)+'%"></i></div><p class="hz-stepname">'+esc(label(s,ch))+'</p>';
     if(ST.phase==='q'){
-      h+='<p class="hz-help">أولًا: أكمل من ذاكرتك.</p><div class="hz-q"><div class="hz-stem">'+ST.q.stem+'</div>'+ST.q.opts.map(function(o,i){const a=ST.ans,cl=a==null?'':(o===ST.q.ans?' ok':(i===a?' no':''));return '<button class="hz-opt'+cl+'" data-hz="ropt" data-i="'+i+'" '+(a==null?'':'disabled')+'><i>'+'أبجد'.charAt(i)+'</i>'+esc(o)+'</button>'}).join('')+'</div>';
+      h+='<p class="hz-help">أولًا: أكمل من ذاكرتك.</p><div class="hz-q"><div class="hz-stem">'+ST.q.stem+'</div>'+ST.q.opts.map(function(o,i){const a=ST.ans,cl=a==null?'':(o===ST.q.ans?' ok':(i===a?' no':''));return '<button class="hz-opt'+cl+'" data-hz="ropt" data-i="'+i+'" '+(a==null?'':'disabled')+'><i>'+((typeof LANG!=='undefined'&&LANG!=='ar')?'ABCD':'أبجد').charAt(i)+'</i>'+esc(o)+'</button>'}).join('')+'</div>';
     }else{
       const ok=ST.q.opts[ST.ans]===ST.q.ans;
       h+='<p class="hz-help">'+(ok?'أحسنت! الآن اقرأ المقطع كاملًا من ذاكرتك، ثم أظهر النص وقيّم نفسك بصدق.':'الصحيح مظلَّل. اقرأ المقطع من ذاكرتك ثم أظهر النص وقيّم نفسك.')+'</p><div class="hz-q">'+
@@ -14703,7 +14716,7 @@ window.NF_DOCS={"privacy.html": "<!doctype html><html lang=\"ar\" dir=\"rtl\"><h
     var it=SS.list[c],an=SS.ans;
     var h='<div style="max-width:300px;margin:0 auto;width:100%">'+(window.__nfArt?__nfArt(it.s.a,{k:'s'},it.s.id):'')+'</div><div class="mn-q">'+E(it.s.q)+'<button class="mn-sp" data-mn="spk" aria-label="'+E(tt(['اسمع','Listen','Écouter']))+'">🔊</button></div>';
     it.o.forEach(function(o,i){var cls=an==null?'':(o.c?' ok':(i===an?' no':' dim'));h+='<button class="mn-o'+cls+'" data-mn="o" data-i="'+i+'"'+(an!=null?' disabled':'')+'><span>'+E(o.t)+'</span></button>'});
-    if(an!=null){var good=it.o[an].c;h+='<div class="mn-fb" role="status"><b>'+E(good?tt(['أحسنت!','Well done!','Bravo !']):tt(['حاول مرة أخرى في المرة القادمة','Try again next time','Réessayez la prochaine fois']))+'</b>'+(good?'':E(tt(['الأفضل: ','Better: ','Mieux : ']))+E(it.o.filter(function(o){return o.c})[0].t)+'. ')+E(it.s.n)+'</div><button class="mn-go" data-mn="next">'+E(c+1<SS.list.length?tt(['التالي','Next','Suivant']):tt(['النتيجة','Result','Résultat']))+'</button>'}
+    if(an!=null){var good=it.o[an].c;h+='<div class="mn-fb" role="status"><b>'+E(good?tt(['أحسنت!','Well done!','Bravo !']):tt(['حاول مرة أخرى في المرة القادمة','Try again next time','Réessayez la prochaine fois']))+'</b>'+(good?'':'<span>'+E(tt(['الأفضل: ','Better: ','Mieux : ']))+'</span><span>'+E(it.o.filter(function(o){return o.c})[0].t)+'</span>. ')+'<span>'+E(it.s.n)+'</span></div><button class="mn-go" data-mn="next">'+E(c+1<SS.list.length?tt(['التالي','Next','Suivant']):tt(['النتيجة','Result','Résultat']))+'</button>'}
     ov.innerHTML=frame(h,Math.round(c/SS.list.length*100));
     if(an==null&&S.kids&&!S.mute&&!SS.sp[c]){SS.sp[c]=1;setTimeout(function(){say(it.s.q)},350)}
   }
@@ -14909,7 +14922,7 @@ window.NF_DOCS={"privacy.html": "<!doctype html><html lang=\"ar\" dir=\"rtl\"><h
     var h=top('<div class="kq-bar"><i style="width:'+pct+'%"></i></div>','<b style="flex:none">'+N(i+1)+'/'+N(n)+'</b>')+
      '<h3 style="text-align:center;margin:4px 0;font:800 1rem var(--display);opacity:.8">'+E(Q.ch[s-1][0])+'</h3><div class="kq-ay" id="kq-t" lang="ar">'+wordsHtml(ST.ay[i])+'</div>';
     var dots='';for(var k=0;k<REPS;k++)dots+='<i class="'+(k<ST.rep?'f':'')+'"></i>';
-    var step=!ST.heard?tt(['١. اضغط «استمع» وانظر إلى الكلمات','1. Press “Listen” and follow the words','1. Appuyez sur « Écouter » et suivez les mots']):(ST.rep<REPS?tt(['٢. الآن كرّر الآية بصوتك، ثم اضغط «كرّرتُها»','2. Now repeat the verse aloud, then press “I repeated”','2. Répétez le verset à voix haute, puis appuyez sur « J’ai répété »']):tt(['أحسنت! أتقنتَ هذه الآية','Well done! You have this verse','Bravo ! Vous maîtrisez ce verset']));
+    var step=!ST.heard?tt(['1. اضغط «استمع» وانظر إلى الكلمات','1. Press “Listen” and follow the words','1. Appuyez sur « Écouter » et suivez les mots']):(ST.rep<REPS?tt(['2. الآن كرّر الآية بصوتك، ثم اضغط «كرّرتُها»','2. Now repeat the verse aloud, then press “I repeated”','2. Répétez le verset à voix haute, puis appuyez sur « J’ai répété »']):tt(['أحسنت! أتقنتَ هذه الآية','Well done! You have this verse','Bravo ! Vous maîtrisez ce verset']));
     h+='<div class="kq-act"><button class="kq-b pri" data-kq="listen"'+(ST.playing?' disabled':'')+'>'+E(ST.playing?tt(['جارٍ الاستماع…','Listening…','Écoute…']):(ST.heard?tt(['استمع مرة أخرى','Listen again','Écouter encore']):tt(['استمع','Listen','Écouter'])))+'</button><button class="kq-b sm" data-kq="slow" aria-pressed="'+(!!ST.slow)+'">'+E(tt(['بطيء','Slow','Lent']))+'</button></div>'+
      '<div class="kq-dots" aria-label="'+ST.rep+'/'+REPS+'">'+dots+'</div><p class="kq-msg'+(ST.err?' err':'')+'" role="status">'+E(ST.err?tt(['تعذّر تشغيل الصوت. تحقق من الإنترنت، ويمكنك التكرار على كل حال.','Audio could not play. Check your internet; you can still repeat.','Lecture impossible. Vérifiez la connexion ; vous pouvez quand même répéter.']):step)+'</p>';
     if(ST.rep>=REPS)h+='<button class="kq-b pri" data-kq="next" style="width:100%;flex:none;margin-top:6px">'+E(i+1<n?tt(['الآية التالية','Next verse','Verset suivant']):tt(['إنهاء السورة','Finish','Terminer']))+'</button>';

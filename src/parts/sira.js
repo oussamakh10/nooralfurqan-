@@ -288,7 +288,7 @@
       const opts=shuf([q.c].concat(q.w),id*10+i);
       h+='<div class="sr-qq">'+(t==='fill'?esc(q.q).replace('___','<span class="sr-blank">'+(an?esc(q.c):'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;')+'</span>'):esc(q.q))+'</div><div class="sr-opts">';
       opts.forEach(function(o,k){const cls=!an?'':(o===q.c?' sr-ok':(o===an.v?' sr-no':' sr-dim'));
-        h+='<button class="sr-opt'+cls+'" data-sira="ans" data-id="'+id+'" data-o="'+esc(o)+'"'+(an?' disabled':'')+'><span class="sr-l">'+(an&&o===q.c?svg('check',18):(an&&o===an.v?svg('close',18):LTR[k]))+'</span><span class="sr-ot">'+esc(o)+'</span></button>'});
+        h+='<button class="sr-opt'+cls+'" data-sira="ans" data-id="'+id+'" data-o="'+esc(o)+'"'+(an?' disabled':'')+'><span class="sr-l">'+(an&&o===q.c?svg('check',18):(an&&o===an.v?svg('close',18):((typeof LANG!=='undefined'&&LANG!=='ar')?['A','B','C','D']:LTR)[k]))+'</span><span class="sr-ot">'+esc(o)+'</span></button>'});
       h+='</div>'}
     else if(t==='tf'){
       h+='<div class="sr-qq">'+esc(q.q)+'</div><div class="sr-tf">';

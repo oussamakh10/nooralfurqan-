@@ -133,7 +133,7 @@
       aud((best.pct>=85?'<b style="color:var(--accent)">ممتاز، ما شاء الله!</b> ':best.pct>=55?'<b>جيد، قريب!</b> ':'<b>حاول مرة أخرى بوضوح.</b> ')+'تطابق '+N(best.pct)+'%'+(miss.length&&best.pct<100?'<br>لم أسمع: <span style="font-family:var(--quran);font-size:1.15rem">'+esc(miss.slice(0,5).join(' · '))+'</span>':'')+'<br><small>(تقدير آلي قد يخطئ، والمرجع التلاوة على شيخ)</small>');
       if(best.pct>=85)SND.correct&&SND.correct();else SND.wrong&&SND.wrong()};
     rec.onerror=function(e){got=true;const er=e&&e.error;
-      aud(er==='not-allowed'||er==='service-not-allowed'?'لم يُسمح بالميكروفون. فعّل إذن الميكروفون للتطبيق من إعدادات المتصفح ثم أعد المحاولة (قد لا يعمل داخل بعض العروض المضمّنة).':er==='no-speech'?'لم أسمع صوتًا. اقترب من الميكروفون وأعد المحاولة.':er==='audio-capture'?'لا يوجد ميكروفون متاح.':er==='network'?'التعرّف على الصوت يحتاج اتصالًا بالإنترنت.':'تعذّر التعرّف على الصوت ('+esc(er||'')+').')};
+      aud(er==='not-allowed'||er==='service-not-allowed'?'لم يُسمح بالميكروفون. فعّل إذن الميكروفون للتطبيق من إعدادات المتصفح ثم أعد المحاولة (قد لا يعمل داخل بعض العروض المضمّنة).':er==='no-speech'?'لم أسمع صوتًا. اقترب من الميكروفون وأعد المحاولة.':er==='audio-capture'?'لا يوجد ميكروفون متاح.':er==='network'?'التعرّف على الصوت يحتاج اتصالًا بالإنترنت.':g3(['تعذّر التعرّف على الصوت (','Speech recognition failed (','Échec de la reconnaissance vocale ('])+esc(er||'')+').')};
     rec.onend=function(){clearTimeout(to);if(!got)aud('لم أسمع شيئًا. أعد المحاولة وتكلّم بعد ظهور «تكلّم الآن».');done()};
     try{rec.start()}catch(e){done();aud('تعذّر بدء الميكروفون.')}
   }
@@ -206,26 +206,26 @@
     const s=ST.s,ch=ST.ch,top='<div class="hz-top"><button class="iconbtn" data-hz="exit" aria-label="خروج">'+IC.back+'</button><h2>'+esc(label(s,ch))+'</h2><span style="width:44px"></span></div>'+dots();
     let h=top;
     if(ST.step===0){
-      const p=ST.prev;h+='<p class="hz-stepname">١) الربط بما قبله</p><p class="hz-help">قبل الجديد، اقرأ من ذاكرتك آخر مقطع حفظته. هذا يربط المحفوظ ببعضه.</p>'+
+      const p=ST.prev;h+='<p class="hz-stepname">1) الربط بما قبله</p><p class="hz-help">قبل الجديد، اقرأ من ذاكرتك آخر مقطع حفظته. هذا يربط المحفوظ ببعضه.</p>'+
        '<div class="hz-q"><b style="display:block;text-align:center">'+esc(label(s,p))+'</b>'+ayCards(s,p,function(a){const k='p'+a;return '<div class="hz-ay" style="'+(ST.rv[k]?'':'filter:blur(8px)')+'">'+esc(ayText(s,a))+' <span class="no">'+N(a)+'</span></div>'})+
        '<div class="hz-row"><button data-hz="prevshow">أظهر للتأكد</button></div></div>'+
        '<div class="hz-row fix"><button class="pri" data-hz="go">تابع إلى المقطع الجديد</button></div>';
     }else if(ST.step===1){
-      h+='<p class="hz-stepname">٢) استمع وتابع بعينيك</p><p class="hz-help">استمع إلى المقطع مرتين أو ثلاثًا وأنت تنظر في النص، دون أن تردّد بعد.</p><div class="hz-q">'+
+      h+='<p class="hz-stepname">2) استمع وتابع بعينيك</p><p class="hz-help">استمع إلى المقطع مرتين أو ثلاثًا وأنت تنظر في النص، دون أن تردّد بعد.</p><div class="hz-q">'+
        ayCards(s,ch,function(a){return '<div class="hz-ay">'+esc(ayText(s,a))+' <span class="no">'+N(a)+'</span></div>'})+
        '<div class="hz-row"><button class="pri" data-hz="playall">▶ استمع للمقطع</button><button data-hz="stopa">إيقاف</button></div></div>'+
        '<p class="hz-help" id="hz-heard">'+(ST.heard?'استمعت '+N(ST.heard)+' مرات':'')+'</p>'+
        '<div class="hz-row fix"><button class="pri" data-hz="go" '+(ST.heard>=1?'':'disabled')+'>تابع إلى التكرار</button></div>';
     }else if(ST.step===2){
       let all=true;
-      h+='<p class="hz-stepname">٣) كرّر بصوت مسموع</p><p class="hz-help">انظر في النص وردّد كل آية '+N(REPS)+' مرات، واضغط الزر عند كل مرة.</p>'+
+      h+='<p class="hz-stepname">3) كرّر بصوت مسموع</p><p class="hz-help">انظر في النص وردّد كل آية '+N(REPS)+' مرات، واضغط الزر عند كل مرة.</p>'+
        ayCards(s,ch,function(a){const c=ST.rep[a]||0,d=c>=REPS;if(!d)all=false;
         return '<div class="hz-q"><div class="hz-ay">'+esc(ayText(s,a))+' <span class="no">'+N(a)+'</span></div>'+
          '<div class="hz-rr"><button class="sm" data-hz="play1" data-a="'+a+'">▶ استمع</button><button class="hz-cc'+(d?' done':'')+'" style="--p:'+Math.min(100,c/REPS*100)+'" data-hz="rep" data-a="'+a+'" aria-label="كرّرتها"><span>'+(d?'✓':N(c)+'/'+N(REPS))+'</span></button><button class="sm" data-hz="voice" data-a="'+a+'">🎙 نطقي</button></div></div>'}) +
        '<div class="hz-row fix"><button class="pri" data-hz="go" '+(all?'':'disabled')+'>تابع إلى التلقين</button></div>';
     }else if(ST.step===3){
       const t=['أخفينا ثلث الكلمات: أكمل الناقص من ذاكرتك ثم اضغط عليه للتأكد.','أخفينا معظم الكلمات: جرّب أن تقرأ الآيات وتتذكر الناقص.','أخفينا النص كله: اقرأ من ذاكرتك، واضغط على أي كلمة للتأكد منها. التلميح يُظهر الحرف الأول.'];
-      h+='<p class="hz-stepname">٤) التلقين التدريجي ('+N(ST.rnd)+' من '+N(3)+')</p><p class="hz-help">'+t[ST.rnd-1]+'</p><div class="hz-q">'+
+      h+='<p class="hz-stepname">4) التلقين التدريجي ('+N(ST.rnd)+' من '+N(3)+')</p><p class="hz-help">'+t[ST.rnd-1]+'</p><div class="hz-q">'+
        ayCards(s,ch,function(a){return '<div class="hz-ay">'+words(s,a,ST.rnd,ST.rv,ST.hint)+'</div>'})+
        '<div class="hz-row"><button data-hz="hint">'+(ST.hint?'إخفاء التلميح':'تلميح: الحرف الأول')+'</button><button data-hz="reshow">أعد الإخفاء</button><button data-hz="play1" data-a="'+ch[0]+'">▶ استمع</button></div></div>'+
        '<div class="hz-row fix"><button class="pri" data-hz="go">'+(ST.rnd<3?'الجولة التالية':'إلى الاختبار')+'</button></div>';
@@ -236,7 +236,7 @@
         h+='<div class="hz-done"><div>'+hoopoe(ok?'cheer':'sad',96)+'</div><h3>'+(ok?'ما شاء الله!':'قريب جدًا')+'</h3><p class="muted">أجبت '+N(ST.score)+' من '+N(ST.qs.length)+' إجابات صحيحة.</p>'+
           (ok?'<div class="hz-row"><button class="pri" data-hz="master">تثبيت الحفظ</button></div>':'<p class="hz-help">ارجع إلى التلقين وراجع المقطع مرة أخرى، ثم أعد الاختبار.</p><div class="hz-row"><button class="pri" data-hz="back3">العودة إلى التلقين</button></div>')+'</div>';
       }else{
-        h+=qView('٥) اختبر نفسك');
+        h+=qView('5) اختبر نفسك');
       }
     }
     box().innerHTML=h+'<div id="hz-aud" class="hz-help hz-audbox" role="status" aria-live="polite" hidden></div>';
@@ -244,7 +244,7 @@
   function qView(title){
     const q=ST.qs[ST.qi],a=ST.ans;
     return '<p class="hz-stepname">'+title+'</p><div class="hz-bar"><i style="width:'+(ST.qi/ST.qs.length*100)+'%"></i></div><div class="hz-q"><div class="hz-stem">'+(q.long?q.stem:q.stem)+'</div>'+
-      q.opts.map(function(o,i){const cl=a==null?'':(o===q.ans?' ok':(i===a?' no':''));return '<button class="hz-opt'+cl+'" data-hz="opt" data-i="'+i+'" '+(a==null?'':'disabled')+'><i>'+'أبجد'.charAt(i)+'</i>'+esc(o)+'</button>'}).join('')+
+      q.opts.map(function(o,i){const cl=a==null?'':(o===q.ans?' ok':(i===a?' no':''));return '<button class="hz-opt'+cl+'" data-hz="opt" data-i="'+i+'" '+(a==null?'':'disabled')+'><i>'+((typeof LANG!=='undefined'&&LANG!=='ar')?'ABCD':'أبجد').charAt(i)+'</i>'+esc(o)+'</button>'}).join('')+
       (a==null?'':'<div class="hz-fb '+(q.opts[a]===q.ans?'ok':'no')+'">'+(q.opts[a]===q.ans?'أحسنت!':'الصحيح هو المظلَّل')+'</div><div class="hz-row fix"><button class="pri" data-hz="qnext">التالي</button></div>')+'</div>';
   }
   /* ---------- تثبيت المقطع ---------- */
@@ -280,7 +280,7 @@
     let h='<div class="hz-top"><button class="iconbtn" data-hz="exit" aria-label="خروج">'+IC.back+'</button><h2>مراجعة '+N(ST.qi+1)+' من '+N(ST.queue.length)+'</h2><span style="width:44px"></span></div>'+
      '<div class="hz-bar"><i style="width:'+(ST.qi/ST.queue.length*100)+'%"></i></div><p class="hz-stepname">'+esc(label(s,ch))+'</p>';
     if(ST.phase==='q'){
-      h+='<p class="hz-help">أولًا: أكمل من ذاكرتك.</p><div class="hz-q"><div class="hz-stem">'+ST.q.stem+'</div>'+ST.q.opts.map(function(o,i){const a=ST.ans,cl=a==null?'':(o===ST.q.ans?' ok':(i===a?' no':''));return '<button class="hz-opt'+cl+'" data-hz="ropt" data-i="'+i+'" '+(a==null?'':'disabled')+'><i>'+'أبجد'.charAt(i)+'</i>'+esc(o)+'</button>'}).join('')+'</div>';
+      h+='<p class="hz-help">أولًا: أكمل من ذاكرتك.</p><div class="hz-q"><div class="hz-stem">'+ST.q.stem+'</div>'+ST.q.opts.map(function(o,i){const a=ST.ans,cl=a==null?'':(o===ST.q.ans?' ok':(i===a?' no':''));return '<button class="hz-opt'+cl+'" data-hz="ropt" data-i="'+i+'" '+(a==null?'':'disabled')+'><i>'+((typeof LANG!=='undefined'&&LANG!=='ar')?'ABCD':'أبجد').charAt(i)+'</i>'+esc(o)+'</button>'}).join('')+'</div>';
     }else{
       const ok=ST.q.opts[ST.ans]===ST.q.ans;
       h+='<p class="hz-help">'+(ok?'أحسنت! الآن اقرأ المقطع كاملًا من ذاكرتك، ثم أظهر النص وقيّم نفسك بصدق.':'الصحيح مظلَّل. اقرأ المقطع من ذاكرتك ثم أظهر النص وقيّم نفسك.')+'</p><div class="hz-q">'+
