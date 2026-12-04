@@ -15,3 +15,4 @@
 
 - المهارات (skills) المثبّتة في `.claude/skills/`: webapp-testing، accessibility-review، frontend-design، frontend-a11y، skill-creator، canvas-design، theme-factory، doc-coauthoring، brand-guidelines (هوية Anthropic: لا تُطبَّق على التطبيق). استعملها عند الاختبار والتدقيق والتصميم.
 - مهارات Sentry المنسوخة من github.com/getsentry/skills: find-bugs، security-review، code-review، code-simplifier، secret-serialization، gha-security-review (أمثلتها Django/Python؛ طبّق مبادئها على JS/HTML هنا). استعملها قبل الإطلاق للمراجعة الأمنية.
+- مهارات Capacitor/المتجر من github.com/cap-go/capgo-skills: capacitor-app-store (النشر في بلاي)، capacitor-ci-cd، capacitor-best-practices، capacitor-performance، capacitor-accessibility، capacitor-splash-screen، debugging-capacitor، capacitor-app-upgrade-v8-to-v9؛ ومن davila7/claude-code-templates: i18n-localization. استعملها عند النشر والبناء والتعريب.
