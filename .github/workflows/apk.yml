@@ -31,7 +31,7 @@ jobs:
           sed -i "s/versionCode [0-9]*/versionCode ${{ github.run_number }}/" $G
           sed -i 's/versionName "[^"]*"/versionName "1.0.${{ github.run_number }}"/' $G
           grep -n 'versionCode\|versionName' $G; grep -n 'targetSdk\|compileSdk' android/variables.gradle
-          sed -i 's#<application#<uses-permission android:name="android.permission.POST_NOTIFICATIONS"/><uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM"/><uses-permission android:name="android.permission.USE_EXACT_ALARM"/><application#' $M
+          sed -i 's#<application#<uses-permission android:name="android.permission.POST_NOTIFICATIONS"/><uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM"/><uses-permission android:name="android.permission.USE_EXACT_ALARM"/><uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION"/><application#' $M
           if [ -f public/adhan/adhan.mp3 ]; then mkdir -p $R/raw && cp public/adhan/adhan.mp3 $R/raw/adhan.mp3; fi
       - name: Build
         working-directory: android
