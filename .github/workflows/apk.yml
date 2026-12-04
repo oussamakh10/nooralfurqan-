@@ -11,9 +11,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
-        with: {node-version: 20}
+        with: {node-version: 22}
       - uses: actions/setup-java@v4
-        with: {distribution: temurin, java-version: 17}
+        with: {distribution: temurin, java-version: 21}
       - run: npm install
       - run: npx cap add android
       - run: npx cap sync android
@@ -26,6 +26,11 @@ jobs:
           M=android/app/src/main/AndroidManifest.xml
           sed -i 's/<application/<application android:allowBackup="false" android:usesCleartextTraffic="false" android:fullBackupContent="false"/' $M
           sed -i 's/android:allowBackup="true"//' $M
+          sed -i 's/android:configChanges="/android:configChanges="density|/' $M
+          G=android/app/build.gradle
+          sed -i "s/versionCode [0-9]*/versionCode ${{ github.run_number }}/" $G
+          sed -i 's/versionName "[^"]*"/versionName "1.0.${{ github.run_number }}"/' $G
+          grep -n 'versionCode\|versionName' $G; grep -n 'targetSdk\|compileSdk' android/variables.gradle
           sed -i 's#<application#<uses-permission android:name="android.permission.POST_NOTIFICATIONS"/><uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM"/><uses-permission android:name="android.permission.USE_EXACT_ALARM"/><application#' $M
           if [ -f public/adhan/adhan.mp3 ]; then mkdir -p $R/raw && cp public/adhan/adhan.mp3 $R/raw/adhan.mp3; fi
       - name: Build
