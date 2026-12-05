@@ -11736,12 +11736,13 @@ KNOW.unshift.apply(KNOW,K.map(function(x){return {q:x[0],a:x[1],s:'نور الف
         return LN.requestPermissions().then(function(r){
           if(r.display!=='granted')return;
           try{LN.createChannel({id:'dhikr',name:g3(['أذكار بعد الصلاة','Post-prayer dhikr','Dhikr après la prière']),importance:3,vibration:false,visibility:1})}catch(e){}
+          try{LN.registerActionTypes({types:[{id:'ADHAN',actions:[{id:'mute',title:g3(['إيقاف الأذان','Stop adhan','Arrêter l’adhan'])},{id:'open',title:g3(['فتح التطبيق','Open app','Ouvrir l’appli'])}]}]})}catch(e){}
           return LN.createChannel({id:'adhan',name:g3(['الأذان','Adhan','Adhan']),importance:5,sound:'adhan',vibration:true,visibility:1}).catch(function(){}).then(function(){
             const list=[],now=Date.now();
             for(let i=0;i<6;i++){const d=new Date();d.setDate(d.getDate()+i);const t=times(d);
               K.forEach(function(k,j){if(!a.p[k[0]]||isNaN(t[k[0]]))return;
                 const at=new Date(d.getFullYear(),d.getMonth(),d.getDate(),0,0,0);at.setMinutes(Math.round(t[k[0]]*60));
-                if(at.getTime()>now+5000)list.push({id:100+i*10+j,title:'🕌 '+g3(['حان وقت صلاة ','Time for ','C’est l’heure de '])+g3(NMK[k[0]]),body:g3(ADB[(i+j)%ADB.length]),channelId:'adhan',schedule:{at:at,allowWhileIdle:true},extra:{k:k[0]}})})}
+                if(at.getTime()>now+5000)list.push({id:100+i*10+j,title:'🕌 '+g3(['حان وقت صلاة ','Time for ','C’est l’heure de '])+g3(NMK[k[0]]),body:g3(ADB[(i+j)%ADB.length]),channelId:'adhan',actionTypeId:'ADHAN',schedule:{at:at,allowWhileIdle:true},extra:{k:k[0]}})})}
             if(S.apr){for(let i=0;i<6;i++){const d=new Date();d.setDate(d.getDate()+i);const t=times(d);
               K.forEach(function(k,j){if(k[0]==='sunrise'||!a.p[k[0]]||isNaN(t[k[0]]))return;
                 const at=new Date(d.getFullYear(),d.getMonth(),d.getDate(),0,0,0);at.setMinutes(Math.round(t[k[0]]*60)+15);
@@ -11749,7 +11750,7 @@ KNOW.unshift.apply(KNOW,K.map(function(x){return {q:x[0],a:x[1],s:'نور الف
             if(list.length)return LN.schedule({notifications:list})})
         })
       }).catch(function(){});
-      if(!ON){ON=1;try{LN.addListener('localNotificationActionPerformed',function(e){const k=e&&e.notification&&e.notification.extra&&e.notification.extra.k;if(k)showOv(k)})}catch(e){}}
+      if(!ON){ON=1;try{LN.addListener('localNotificationActionPerformed',function(e){const k=e&&e.notification&&e.notification.extra&&e.notification.extra.k;if(!k)return;if(e.actionId==='mute'){stop();closeOv();try{LN.cancel({notifications:[{id:e.notification.id}]})}catch(x){}try{const AP=window.Capacitor.Plugins.App;if(AP&&AP.minimizeApp)setTimeout(function(){AP.minimizeApp()},250)}catch(x){}return}showOv(k)})}catch(e){}}
     }catch(e){}
   }
   const _rp=renderPrayer;
