@@ -1956,6 +1956,8 @@ background:
 /* هدف لمس 44px للأزرار الصغيرة في الشريط العلوي دون تغيير الشكل */
 .top button,.top a.iconbtn{position:relative}
 .top button::after,.top a.iconbtn::after{content:"";position:absolute;inset:-6px;min-width:44px;min-height:44px}
+/* في الواجهات اليسارية (EN/FR) تنعكس أسهم الرجوع والسابق/التالي */
+[dir=ltr] [data-act=rback] svg,[dir=ltr] [data-act=hback] svg,[dir=ltr] [data-hz=exit] svg,[dir=ltr] [data-act=pa-prev] svg,[dir=ltr] [data-act=pa-next] svg{transform:scaleX(-1)}
 </style>
 <div class="bgpat" id="bg"></div>
 <header class="top" id="top"></header>
@@ -11624,7 +11626,7 @@ KNOW.unshift.apply(KNOW,K.map(function(x){return {q:x[0],a:x[1],s:'نور الف
     const tb=function(k,l){return '<button class="bk3-th" data-th="'+k+'" aria-pressed="'+(th===k)+'">'+esc(l)+'</button>'};
     const chip=function(t,ic,l){return '<button class="bk3-chip" data-bk="pickto" data-to="'+t+'"><i aria-hidden="true">'+ic+'</i>'+esc(l)+'</button>'};
     $('#page').innerHTML='<section class="sec bk bk3 th-'+th+'">'+
-      '<div class="bk3-head"><div class="bk3-ctl"><button class="bk3-ib" data-bk="back" aria-label="'+L(['رجوع','Back','Retour'])+'">›</button>'+
+      '<div class="bk3-head"><div class="bk3-ctl"><button class="bk3-ib" data-bk="back" aria-label="'+L(['رجوع','Back','Retour'])+'">'+(LANG==='ar'?'›':'‹')+'</button>'+
       '<button class="bk3-title" data-bk="pickto" data-to="sur"><b>'+esc(T(Q.ch[first[0]-1][0]))+'</b><small>'+L(['اضغط لتغيير السورة','Tap to change surah','Touchez pour changer'])+' ▾</small></button>'+
       '<button class="bk3-ib" data-bk="set" aria-label="'+L(['المظهر والخط','Appearance','Apparence'])+'">Aa</button></div>'+
       '<div class="bk3-chips">'+chip('sur','☰',L(['السور','Surahs','Sourates']))+chip('juz','◐',L(['الأجزاء','Juz','Juz']))+chip('pg','#',L(['رقم الصفحة','Page no.','N° de page']))+'</div>'+
@@ -11634,7 +11636,7 @@ KNOW.unshift.apply(KNOW,K.map(function(x){return {q:x[0],a:x[1],s:'نور الف
       '<p>'+L(['اضغط على آية لتظليلها. تُضاف حسنات الصفحة تلقائيًا عند الانتقال إلى التالية بعد قراءتها، دون أي تنبيه. تقسيم الصفحات تقريبي وليس كمصحف المدينة.','Tap a verse to highlight it. Hasanat for a page are added automatically when you move on after reading it, with no alert. Page division is approximate, not the Madinah mushaf.','Touchez un verset pour le surligner. Les hasanat d’une page sont ajoutées automatiquement quand vous passez à la suivante, sans alerte. Découpage approximatif, pas celui du mushaf de Médine.'])+'</p></div></div>'+
       '<div id="bkpick" class="bk-pick" hidden></div>'+
       '<div class="bk3-scroll"><div class="bk3-rh"><span>'+esc(T(Q.ch[first[0]-1][0]))+'</span><span>'+L(['الجزء ','Juz ','Juz '])+N(juz)+' · '+L(['صفحة ','Page ','Page '])+N(p+1)+' / '+N(PG.length)+'</span></div>'+
-      '<div class="bk-pg bk3-txt bk3-'+dir+'" style="font-size:'+fs()+'rem">'+h+'</div><div class="bk3-pn"><button class="bk3-pg" data-bk="prev" '+(p===0?'disabled':'')+'>› '+L(['السابقة','Previous','Précédente'])+'</button><span>'+N(p+1)+'</span><button class="bk3-pg" data-bk="next" '+(p>=PG.length-1?'disabled':'')+'>'+L(['التالية','Next','Suivante'])+' ‹</button></div></div>'+
+      '<div class="bk-pg bk3-txt bk3-'+dir+'" style="font-size:'+fs()+'rem">'+h+'</div><div class="bk3-pn"><button class="bk3-pg" data-bk="prev" '+(p===0?'disabled':'')+'>'+(LANG==='ar'?'› ':'‹ ')+L(['السابقة','Previous','Précédente'])+'</button><span>'+N(p+1)+'</span><button class="bk3-pg" data-bk="next" '+(p>=PG.length-1?'disabled':'')+'>'+L(['التالية','Next','Suivante'])+(LANG==='ar'?' ‹':' ›')+'</button></div></div>'+
       '</section>';
     window.scrollTo(0,0);
   }

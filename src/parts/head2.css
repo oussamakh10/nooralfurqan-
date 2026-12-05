@@ -1685,3 +1685,5 @@ body:not([data-tab=home]) #bg{opacity:.5}
 /* هدف لمس 44px للأزرار الصغيرة في الشريط العلوي دون تغيير الشكل */
 .top button,.top a.iconbtn{position:relative}
 .top button::after,.top a.iconbtn::after{content:"";position:absolute;inset:-6px;min-width:44px;min-height:44px}
+/* في الواجهات اليسارية (EN/FR) تنعكس أسهم الرجوع والسابق/التالي */
+[dir=ltr] [data-act=rback] svg,[dir=ltr] [data-act=hback] svg,[dir=ltr] [data-hz=exit] svg,[dir=ltr] [data-act=pa-prev] svg,[dir=ltr] [data-act=pa-next] svg{transform:scaleX(-1)}
