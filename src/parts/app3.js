@@ -96,7 +96,7 @@ function openSurah(i,jump){
     });
     h+='<button class="btn gold" style="margin-top:8px" data-fin="'+i+'" '+(surahDoneToday(i)?'disabled':'')+'>'+(surahDoneToday(i)?'أتممت هذه السورة اليوم ✓':'أتممت قراءة السورة')+'</button>';
     if(i<114)h+='<button class="btn ghost" style="margin-top:8px" data-surah="'+(i+1)+'">السورة التالية: '+SN[i]+'</button>';
-    h+='<p class="fine" style="margin-top:12px">الحسنات تقدير تحفيزي: عشر حسنات لكل حرف، تقبّل الله منك. تُحتسب كل آية مرة واحدة في اليوم.</p>';
+    h+='<p class="fine" style="margin-top:12px">حسناتك من قراءتك للقرآن تُريك أين أنت وأين تقصّر. وهي تقدير تحفيزي: عشر حسنات لكل حرف، تقبّل الله منك. تُحتسب كل آية مرة واحدة في اليوم.</p>';
     el.innerHTML=h;
     if(jump){const tg=document.getElementById('ay'+jump);if(tg){tg.classList.add('on');tg.scrollIntoView({block:'center'})}}
     else window.scrollTo(0,0);

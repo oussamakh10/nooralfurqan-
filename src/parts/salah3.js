@@ -116,14 +116,19 @@
   function setSheet(){
     const A=ad();
     mk(g3(['الأذان والمواقيت','Adhan & times','Adhan et horaires']),
-     '<div class="sl-sl">'+
+     '<div class="sl-sl"><div id="slhealth"></div>'+
       row(g3(['تشغيل الأذان','Adhan alerts','Alertes d’adhan']),sw('data-adh="tog"',A.on,g3(['تشغيل الأذان','Adhan alerts','Alertes d’adhan'])))+
       '<label class="sl-sr"><span>'+esc(g3(['مستوى الصوت','Volume','Volume']))+'</span><input type="range" min="10" max="100" value="'+Math.round(A.vol*100)+'" data-adh="vol" aria-label="'+esc(g3(['مستوى الصوت','Volume','Volume']))+'"></label>'+
       row(g3(['تذكير بعد الصلاة','Reminder after prayer','Rappel après la prière']),sw('data-sl="apr"',!!S.apr,g3(['تذكير بعد الصلاة','Reminder after prayer','Rappel après la prière'])))+
       row(g3(['العصر بالمذهب الحنفي','Asr (Hanafi)','Asr (hanafite)']),sw('data-sl="asr"',!!S.asrh,g3(['العصر بالمذهب الحنفي','Asr (Hanafi)','Asr (hanafite)'])))+
       '<label class="sl-sr sl-col"><span>'+esc(g3(['طريقة الحساب','Calculation method','Méthode de calcul']))+'</span><select id="slmeth">'+Object.keys(METH).map(function(k){return '<option value="'+k+'"'+(S.method===k?' selected':'')+'>'+esc(T(METH[k][0]))+'</option>'}).join('')+'</select></label>'+
       '<p class="sl-note">'+esc(g3(['في التطبيق المثبّت يصلك إشعار بصوت الأذان عند كل وقت، وعند فتحه يُسمع الأذان كاملًا. الأوقات حسابية فتحقق منها مع مسجدك أو التقويم الرسمي.','In the installed app you get a notification with the adhan at each time, and opening it plays the full adhan. Times are calculated; check with your mosque or the official calendar.','Dans l’application installée, une notification avec l’adhan arrive à chaque heure, et son ouverture joue l’adhan complet. Les horaires sont calculés ; vérifiez auprès de votre mosquée ou du calendrier officiel.']))+'</p>'+
+     '<p class="sl-note">'+esc(g3(['إن لم يصلك الأذان والتطبيق مغلق: استثنِ التطبيق من توفير البطارية وفعّل «التشغيل التلقائي» (شاومي وهواوي وسامسونغ)، وافتح التطبيق مرة كل أسبوع.', 'If the adhan does not arrive while the app is closed: exempt the app from battery saving and enable “autostart” (Xiaomi, Huawei, Samsung), and open the app once a week.', 'Si l’adhan n’arrive pas quand l’appli est fermée : excluez-la de l’économie de batterie, activez le « démarrage automatique » (Xiaomi, Huawei, Samsung) et ouvrez-la une fois par semaine.']))+'</p>'+
      '</div>');
+    try{if(window.__nfAdhanHealth)window.__nfAdhanHealth().then(function(h){const el=document.getElementById('slhealth');if(!el||!h)return;let o='';
+      if(!h.perm)o+='<div class="sl-warn"><span>'+esc(g3(['الإشعارات غير مفعّلة، فلن يصلك الأذان.','Notifications are off, so the adhan will not arrive.','Les notifications sont désactivées, l’adhan n’arrivera pas.']))+'</span><button class="sl-btn" data-sl="fixperm">'+esc(g3(['تفعيل','Enable','Activer']))+'</button></div>';
+      if(!h.exact)o+='<div class="sl-warn"><span>'+esc(g3(['المنبّه الدقيق مغلق، وقد يتأخر الأذان.','Exact alarms are off, so the adhan may be late.','Les alarmes exactes sont désactivées, l’adhan peut être en retard.']))+'</span><button class="sl-btn" data-sl="fixexact">'+esc(g3(['السماح','Allow','Autoriser']))+'</button></div>';
+      el.innerHTML=o})}catch(e){}
   }
   document.addEventListener('click',function(e){
     const b=e.target.closest&&e.target.closest('[data-sl]');
@@ -131,6 +136,7 @@
       const k=b.dataset.sl;
       if(k==='set')setSheet();
       else if(k==='qibla')qiblaSheet();
+      else if(k==='fixperm'||k==='fixexact'){try{window.__nfAdhanFix(k==='fixexact'?'exact':'perm').then(function(){setSheet()})}catch(x){}}
       else if(k==='apr'){S.apr=!S.apr;save();b.setAttribute('aria-checked',S.apr?'true':'false');try{window.__nfAdhanSchedule()}catch(x){}}
       else if(k==='asr'){S.asrh=S.asrh?0:1;save();b.setAttribute('aria-checked',S.asrh?'true':'false');renderPrayer();try{window.__nfAdhanSchedule()}catch(x){}}
       return;

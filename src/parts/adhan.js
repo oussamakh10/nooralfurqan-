@@ -49,6 +49,23 @@
     }catch(e){}
   }
   window.__nfAdhanSchedule=function(){schedule()};
+  /* تجديد الجدولة كلما عاد التطبيق للواجهة (مرة كل ساعتين على الأكثر) فلا ينقطع الأذان */
+  let LASTS=0;
+  function soft(){if(document.hidden)return;const n=Date.now();if(n-LASTS<2*3600*1000)return;LASTS=n;schedule()}
+  document.addEventListener('visibilitychange',soft);
+  /* حالة الإذن والمنبّه الدقيق لإظهار تنبيه في الإعدادات */
+  window.__nfAdhanHealth=function(){
+    const LN=window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.LocalNotifications;
+    if(!LN)return Promise.resolve(null);
+    const r={perm:true,exact:true};
+    return LN.checkPermissions().then(function(x){r.perm=x.display==='granted'}).catch(function(){})
+      .then(function(){return LN.checkExactNotificationSetting?LN.checkExactNotificationSetting().then(function(x){r.exact=x.exact_alarm!=='denied'}).catch(function(){}):null}).then(function(){return r});
+  };
+  window.__nfAdhanFix=function(kind){
+    const LN=window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.LocalNotifications;if(!LN)return Promise.resolve();
+    if(kind==='exact'&&LN.changeExactNotificationSetting)return LN.changeExactNotificationSetting().then(function(){schedule()}).catch(function(){});
+    return LN.requestPermissions().then(function(){schedule()}).catch(function(){});
+  };
   /* نصوص حيّة تتبدّل مع كل صلاة ويوم */
   const ADB=[
     ['حيّ على الصلاة، حيّ على الفلاح 🤲','Come to prayer, come to success 🤲','Venez à la prière, venez à la réussite 🤲'],
@@ -67,7 +84,7 @@
     try{
       const LN=window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.LocalNotifications;if(!LN)return;
       const a=A();
-      LN.getPending().then(function(p){return (p.notifications||[]).filter(function(n){return n.id<400}).length?LN.cancel({notifications:p.notifications.filter(function(n){return n.id<400}).map(function(n){return {id:n.id}})}):null}).then(function(){
+      LN.getPending().then(function(p){return (p.notifications||[]).filter(function(n){return (n.id>=100&&n.id<700)}).length?LN.cancel({notifications:p.notifications.filter(function(n){return (n.id>=100&&n.id<700)}).map(function(n){return {id:n.id}})}):null}).then(function(){
         if(!a.on)return;
         return LN.requestPermissions().then(function(r){
           if(r.display!=='granted')return;
@@ -75,14 +92,15 @@
           try{LN.registerActionTypes({types:[{id:'ADHAN',actions:[{id:'mute',title:g3(['إيقاف الأذان','Stop adhan','Arrêter l’adhan'])},{id:'open',title:g3(['فتح التطبيق','Open app','Ouvrir l’appli'])}]}]})}catch(e){}
           return LN.createChannel({id:'adhan',name:g3(['الأذان','Adhan','Adhan']),importance:5,sound:'adhan',vibration:true,visibility:1}).catch(function(){}).then(function(){
             const list=[],now=Date.now();
-            for(let i=0;i<6;i++){const d=new Date();d.setDate(d.getDate()+i);const t=times(d);
+            for(let i=0;i<12;i++){const d=new Date();d.setDate(d.getDate()+i);const t=times(d);
               K.forEach(function(k,j){if(!a.p[k[0]]||isNaN(t[k[0]]))return;
                 const at=new Date(d.getFullYear(),d.getMonth(),d.getDate(),0,0,0);at.setMinutes(Math.round(t[k[0]]*60));
                 if(at.getTime()>now+5000)list.push({id:100+i*10+j,title:'🕌 '+g3(['حان وقت صلاة ','Time for ','C’est l’heure de '])+g3(NMK[k[0]]),body:g3(ADB[(i+j)%ADB.length]),channelId:'adhan',actionTypeId:'ADHAN',schedule:{at:at,allowWhileIdle:true},extra:{k:k[0]}})})}
-            if(S.apr){for(let i=0;i<6;i++){const d=new Date();d.setDate(d.getDate()+i);const t=times(d);
+            if(S.apr){for(let i=0;i<12;i++){const d=new Date();d.setDate(d.getDate()+i);const t=times(d);
               K.forEach(function(k,j){if(k[0]==='sunrise'||!a.p[k[0]]||isNaN(t[k[0]]))return;
                 const at=new Date(d.getFullYear(),d.getMonth(),d.getDate(),0,0,0);at.setMinutes(Math.round(t[k[0]]*60)+15);
-                if(at.getTime()>now+5000)list.push({id:300+i*10+j,title:'🌿 '+g3(['هل صلّيت ','Did you pray ','Avez-vous prié '])+g3(NMK[k[0]])+g3(['؟','?',' ?']),body:g3(PRB[(i+j)%PRB.length]),channelId:'dhikr',schedule:{at:at,allowWhileIdle:true},extra:{k:k[0]}})})}}
+                if(at.getTime()>now+5000)list.push({id:500+i*10+j,title:'🌿 '+g3(['هل صلّيت ','Did you pray ','Avez-vous prié '])+g3(NMK[k[0]])+g3(['؟','?',' ?']),body:g3(PRB[(i+j)%PRB.length]),channelId:'dhikr',schedule:{at:at,allowWhileIdle:true},extra:{k:k[0]}})})}}
+            {const rd=new Date();rd.setDate(rd.getDate()+10);rd.setHours(12,0,0,0);if(rd.getTime()>now)list.push({id:650,title:'🕌 '+g3(['جدّد تنبيهات الأذان','Renew adhan alerts','Renouvelez les alertes d’adhan']),body:g3(['افتح التطبيق مرة ليستمر وصول الأذان في وقته','Open the app once so the adhan keeps arriving on time','Ouvrez l’application une fois pour que l’adhan continue d’arriver à l’heure']),channelId:'dhikr',schedule:{at:rd,allowWhileIdle:true}})}
             if(list.length)return LN.schedule({notifications:list})})
         })
       }).catch(function(){});
