@@ -23,7 +23,7 @@ function pageHome(){
    '<div class="grid2"><button class="card feat" style="text-align:start" data-act="ask-open"><b>اسأل هدهد</b><span>مساعد يجيب عن أسئلتك الدينية باختصار.</span></button><button class="card feat" style="text-align:start" data-act="duel-open"><b>تحدٍّ مباشر مع صديق</b><span>على جهازين في اللحظة نفسها.</span></button><button class="card feat" style="text-align:start" data-act="dhikr-open"><b>السبحة والأذكار</b><span>'+(S.adk.d===today()&&S.adk.m?'أذكار الصباح تمت ✓':'عدّاد تسبيح وأذكار الصباح والمساء')+'</span></button>'+
    '<button class="card feat" style="text-align:start" data-go="ach"><b>حسناتك: '+cnum(nx)+'</b><span>اقرأ لتزيد حسناتك.</span></button></div>'+
   '</section>'+
-  '<section class="sec"><h2>مواقيت الصلاة</h2><div id="ptbox" class="card"></div></section>'+
+  '<section class="sec"><h2>مواقيت الصلاة</h2><div id="ptmini"></div></section>'+
   '<section class="sec"><h2>عن التطبيق</h2><div class="card"><p>نور الفرقان موقع تعليمي لأساسيات الدين الإسلامي، مبني على فكرة الدروس القصيرة والتكرار والتحفيز اليومي. يناسب المبتدئ والمسلم الجديد والطالب وكل من يريد أن يراجع ما تعلّمه. ومرشدك في كل صفحة هدهد، الطائر الذي ذُكر في سورة النمل.</p></div></section>'+
   '<section class="sec"><h2>عن الموقع</h2><div class="grid2">'+
    [['learn','تعلّم','مسار الدروس والمراجعة والحفظ'],['read','القراءة','المصحف الكامل والتفاسير والحسنات'],['listen','الاستماع','تلاوات وأحاديث مختارة'],['ach','إنجازاتي','الحسنات والتحديات والأوسمة'],['play','الألعاب','تحدَّ نفسك أو أصدقاءك']].map(function(x){

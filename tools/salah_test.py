@@ -15,6 +15,7 @@ with sync_playwright() as p:
         pg.goto('http://localhost:8765/index.html')
         pg.evaluate("l=>{S.prof={name:'Sami',age:20,done:true,goal:'learn'};S.welcomed=1;S.guided=1;S.consent={v:1};S.lang=l;S.tour18=1;S.city='الجزائر';save()}", lang)
         pg.reload(); pg.wait_for_timeout(900)
+        pg.evaluate("go('pray')"); pg.wait_for_timeout(500)
         pg.evaluate("document.querySelector('#ptbox').scrollIntoView()")
         chk(lang + ' rows=6', pg.evaluate("document.querySelectorAll('.sl-row').length") == 6)
         chk(lang + ' bells=5', pg.evaluate("document.querySelectorAll('.sl-bell').length") == 5)

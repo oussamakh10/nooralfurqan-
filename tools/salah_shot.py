@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""لقطات قسم المواقيت الجديد في أوقات مختلفة من اليوم وبثلاث لغات. الاستعمال: python3 tools/salah_shot.py [lang] [theme]"""
+"""لقطات صفحة الصلاة (داخل «المزيد») والبطاقة المصغّرة في أوقات مختلفة من اليوم وبثلاث لغات. الاستعمال: python3 tools/salah_shot.py [lang] [theme]"""
 import sys
 from playwright.sync_api import sync_playwright
 lang = sys.argv[1] if len(sys.argv) > 1 else 'ar'
@@ -18,6 +18,10 @@ with sync_playwright() as p:
         pg.evaluate("([l,th])=>{S.prof={name:'Sami',age:20,done:true,goal:'learn'};S.welcomed=1;S.guided=1;S.consent={v:1};S.lang=l;S.tour18=1;S.city='الجزائر';S.theme=th;save()}", [lang, theme])
         pg.reload(); pg.clock.run_for(900)
         pg.evaluate("t=>{document.documentElement.dataset.theme=t}", theme)
+        m = pg.query_selector('#ptmini')
+        if m:
+            m.scroll_into_view_if_needed(); m.screenshot(path='/tmp/slm_%s_%s_%d.png' % (lang, theme, i))
+        pg.evaluate("go('pray')"); pg.clock.run_for(900)
         el = pg.query_selector('#ptbox')
         if not el:
             print('no ptbox'); break

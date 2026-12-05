@@ -7,7 +7,7 @@
     const qb=+i.dataset.qb,rel=((qb-PQ.h)%360+360)%360;
     i.style.transform='rotate('+rel.toFixed(1)+'deg)';if(r)r.style.transform='rotate('+(-PQ.h).toFixed(1)+'deg)';
     const d=Math.min(rel,360-rel),hit=d<5;
-    i.style.background=hit?'#d9b45a':'';
+    i.classList.toggle('hit',hit);if(i.parentNode)i.parentNode.classList.toggle('hit',hit);
     if(st)st.textContent=hit?g3(['✓ الهاتف متجه نحو القبلة','✓ Your phone faces the Qibla','✓ Le téléphone est orienté vers la Qibla']):g3(['أدِر الهاتف حتى يشير السهم للأعلى','Turn your phone until the arrow points up','Tournez le téléphone jusqu’à ce que la flèche pointe vers le haut']);
     if(hit&&!PQ.hit&&navigator.vibrate)try{navigator.vibrate(40)}catch(x){}
     PQ.hit=hit;
