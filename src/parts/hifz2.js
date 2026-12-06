@@ -8,7 +8,7 @@
   const sh=function(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a};
   let ST=null;/* حالة الجلسة */
   function css(){
-    if(document.getElementById('hz-css'))return;
+    css2();if(document.getElementById('hz-css'))return;
     const s=document.createElement('style');s.id='hz-css';
     s.textContent=
     '.hz-top{display:flex;align-items:center;gap:10px;margin-bottom:8px}.hz-top h2{flex:1;margin:0;font:800 1.15rem var(--display);text-align:center}'+
@@ -139,21 +139,71 @@
   }
   /* ---------- الشاشة الرئيسية ---------- */
   const box=function(){return document.getElementById('hifzbox')};
+  function css2(){
+    if(document.getElementById('hz-css2'))return;
+    const s=document.createElement('style');s.id='hz-css2';
+    s.textContent=
+    '#hifzbox{--hzc:#2F6B58;--hzcd:#1F4A3C}'+
+    '.hzh-hero{border-radius:24px;padding:16px;margin-bottom:14px;background:linear-gradient(160deg,color-mix(in srgb,var(--hzc) 50%,var(--surface)),var(--surface) 78%);border:1px solid color-mix(in srgb,var(--hzc) 55%,var(--line));box-shadow:0 2px 0 color-mix(in srgb,var(--line) 80%,transparent)}'+
+    '.hzh-top{display:flex;align-items:center;gap:14px}.hzh-ring{position:relative;flex:none;width:68px;height:68px}.hzh-ring svg{width:100%;height:100%;transform:rotate(-90deg)}.hzh-ring span{position:absolute;inset:0;display:grid;place-items:center;font:800 .95rem var(--display);color:var(--fg)}'+
+    '.hzh-tx{min-width:0}.hzh-tx h3{margin:0 0 3px;font:800 1.2rem var(--display);color:var(--fg)}.hzh-tx p{margin:0;font-size:.9rem;line-height:1.7;color:var(--muted)}'+
+    '.hzh-cta{display:block;width:100%;min-height:54px;margin-top:14px;border:0;border-radius:16px;background:var(--hzc);color:#fff;font:800 1.05rem var(--display);cursor:pointer;box-shadow:0 3px 0 var(--hzcd);transition:transform .1s,box-shadow .1s}.hzh-cta:active:not(:disabled){transform:translateY(3px);box-shadow:0 0 0 var(--hzcd)}.hzh-cta:disabled{opacity:.5;cursor:default}'+
+    '.hzh-sec{display:block;width:100%;min-height:46px;margin-top:8px;border-radius:14px;border:1px solid var(--line);background:transparent;color:var(--fg);font:700 .95rem var(--display);cursor:pointer}.hzh-sec:disabled{opacity:.45;cursor:default}'+
+    '.hzh-stats{display:flex;justify-content:space-around;gap:6px;margin-top:14px;padding-top:12px;border-top:1px solid color-mix(in srgb,var(--line) 80%,transparent);font-size:.82rem;color:var(--muted)}.hzh-stats span{text-align:center}.hzh-stats b{display:block;font:800 1.25rem var(--display);color:var(--fg)}'+
+    '.hzh-how{display:flex;gap:6px;margin-top:14px;padding-top:12px;border-top:1px solid color-mix(in srgb,var(--line) 80%,transparent)}.hzh-how span{flex:1;text-align:center;font:700 .78rem var(--display);color:var(--muted)}.hzh-how i{display:grid;place-items:center;width:28px;height:28px;margin:0 auto 4px;border-radius:50%;background:color-mix(in srgb,var(--hzc) 35%,transparent);color:var(--fg);font:800 .78rem var(--display);font-style:normal}'+
+    '.hzh-find{position:relative;margin-bottom:6px}.hzh-find input{width:100%;min-height:48px;border-radius:14px;border:1px solid var(--line);background:var(--surface);color:var(--fg);font:600 .98rem var(--text);padding:0 14px;box-sizing:border-box}.hzh-find input:focus{outline:none;border-color:var(--hzc);box-shadow:0 0 0 3px color-mix(in srgb,var(--hzc) 28%,transparent)}'+
+    '.hzh-g{margin:6px 0}.hzh-g>summary{list-style:none;display:flex;align-items:center;gap:8px;min-height:48px;padding:0 4px;cursor:pointer;font:800 1rem var(--display);color:var(--gold-t,#c9a24a)}.hzh-g>summary::-webkit-details-marker{display:none}.hzh-g>summary small{margin-inline-start:auto;font:600 .78rem var(--text);color:var(--muted)}.hzh-g>summary:after{content:"";width:8px;height:8px;border:solid var(--muted);border-width:0 2px 2px 0;transform:rotate(45deg);transition:transform .15s;margin-inline-start:4px}.hzh-g[open]>summary:after{transform:rotate(-135deg)}'+
+    '.hzh-list{display:grid;grid-template-columns:1fr;gap:8px;padding-bottom:6px}@media (min-width:640px){.hzh-list{grid-template-columns:1fr 1fr}}'+
+    '.hzh-r{position:relative;display:flex;align-items:center;gap:12px;width:100%;min-height:58px;padding:8px 12px;border-radius:16px;border:1px solid var(--line);background:var(--surface);color:var(--fg);text-align:start;cursor:pointer;overflow:hidden;box-shadow:0 2px 0 color-mix(in srgb,var(--line) 80%,transparent)}.hzh-r:active{transform:translateY(2px);box-shadow:none}'+
+    '.hzh-r .no{flex:none;width:38px;height:38px;display:grid;place-items:center;border-radius:12px;background:color-mix(in srgb,var(--hzc) 28%,transparent);color:var(--fg);font:800 .92rem var(--display);font-style:normal;border:0!important;box-shadow:none!important}'+
+    '.hzh-r .nm{flex:1;min-width:0;display:grid}.hzh-r .nm b{font:800 1.02rem var(--display)}.hzh-r .nm small{font-size:.78rem;color:var(--muted)}'+
+    '.hzh-r .st{flex:none;font:800 .8rem var(--display);color:var(--muted)}.hzh-r.part .st{color:var(--fg)}.hzh-r.full .st{color:var(--gold-t,#c9a24a)}.hzh-r.full .no{background:var(--hzc);color:#fff}'+
+    '.hzh-r .bar{position:absolute;inset-inline:0;bottom:0;height:3px;background:transparent}.hzh-r .bar u{display:block;height:100%;background:var(--hzc);text-decoration:none}'+
+    '.hzh-r[hidden],.hzh-g[hidden]{display:none!important}'+
+    '.hzh-empty{text-align:center;color:var(--muted);padding:18px 0}'+
+    /* هدوء ألوان باقي صفحات الحفظ */
+    '#hifzbox .hz-row button.pri,#hifzbox .hz-big.pri,#hifzbox .hz-cnt.done,#hifzbox .hz-rate .g{background:var(--hzc)!important;border-color:var(--hzc)!important;color:#fff!important}'+
+    '#hifzbox .hz-dots i.on,#hifzbox .hz-bar i{background:var(--hzc)}#hifzbox .hz-ch .n.s-ok,#hifzbox .hz-ch .n.s-strong{background:var(--hzc)}#hifzbox .hz-ch.cur{border-color:var(--hzc)}'+
+    '#hifzbox .hz-ch{border-width:1px;box-shadow:0 2px 0 color-mix(in srgb,var(--line) 80%,transparent)}#hifzbox .hz-shead{border-width:1px;box-shadow:none}#hifzbox .hz-q{border-width:1px}'+
+    '#hifzbox .hz-pill.new{background:color-mix(in srgb,var(--hzc) 32%,transparent);color:var(--fg)}#hifzbox .hz-shead .nm b,#hifzbox .hz-shead .hz-ring span{color:var(--fg)}'+
+    '#hifzbox .hz-steps span.on i,#hifzbox .hz-steps span.cur i{background:var(--hzc);border-color:var(--hzc);color:#fff}';
+    document.head.appendChild(s);
+  }
+  function norm(t){return String(t||'').replace(/[ً-ٰٟـ]/g,'').replace(/[إأآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/^ال/,'').replace(/\s+/g,' ').trim()}
   function home(){
-    css();const b=box();if(!b)return;
+    css();css2();const b=box();if(!b)return;
     if(!Q)loadQ().then(function(){if(box()&&!ST&&!HV)home()}).catch(function(){const n=document.getElementById('hz-net');if(n)n.hidden=false});
     (function(){
       const due=dueList(),nn=nextNew(S.hzl&&S.hzl.s),mk=Object.keys(hz()).length;
       let tot=0,done=0;HS.forEach(function(s){tot+=AYC[s-1];done+=hCount(s)});
-      b.innerHTML=
-       '<div class="hz-hero"><div class="in"><div class="hz-ring">'+ring(done/tot*100,'#fff')+'<span>'+N(Math.round(done/tot*100))+'%</span></div><div><h3>وردك اليوم</h3><p>'+(due.length?'عندك '+N(due.length)+' مقطع للمراجعة، راجعها أولًا ثم احفظ جديدًا.':(mk?'أحسنت! لا مراجعات الآن، ابدأ مقطعًا جديدًا بإذن الله.':'ابدأ أول مقطع لك. خطوات قصيرة وثابتة تصنع حفظًا راسخًا.'))+'</p><p style="margin-top:4px;font-size:.78rem;opacity:.85">'+N(done)+' من '+N(tot)+' آية</p></div></div>'+
-       '<p id="hz-net" '+(Q?'hidden':'')+' style="position:relative;margin:10px 0 0;font-size:.82rem;background:rgba(0,0,0,.22);border-radius:12px;padding:6px 10px">'+(Q?'':'جارٍ تحميل نص القرآن… إن لم يظهر الزر فتحقّق من الاتصال ثم أعد فتح الصفحة.')+'</p>'+
-       '<div class="hz-cta">'+(due.length?'<button class="hz-big pri" data-hz="rev">مراجعة ('+N(due.length)+')</button>':'')+'<button class="hz-big'+(due.length?'':' pri')+'" data-hz="new" '+(nn?'':'disabled')+'>'+(nn?'حفظ جديد · '+esc(SN[nn.s-1]):'أتممت كل المقاطع')+'</button></div></div>'+
-       '<div class="hz-chips"><div><b>'+N(mk)+'</b><span>مقطع محفوظ</span></div><div><b>'+N(done)+'</b><span>آية محفوظة</span></div><div><b>'+N(due.length)+'</b><span>للمراجعة</span></div></div>'+
-       HG.map(function(g){return '<div class="hz-sh">'+g[0]+'</div><div class="hz-sgrid">'+g[1].map(function(s){const c=hCount(s),t=AYC[s-1];return '<button class="hz-sr'+(c>=t?' full':'')+'" data-hs="'+s+'"><span class="no">'+N(s)+'</span><b>'+SN[s-1]+'</b><span class="mr">'+ring(c/t*100)+'<span>'+(c>=t?'✓':N(c))+'</span></span></button>'}).join('')+'</div>'}).join('')+
+      const pc=Math.round(done/tot*100),msg=due.length?'عندك '+N(due.length)+' مقطع للمراجعة. راجعها أولًا ثم احفظ جديدًا.':(mk?'لا مراجعات الآن. ابدأ مقطعًا جديدًا بإذن الله.':'ابدأ بمقطع قصير. التكرار القليل كل يوم يثبّت الحفظ.');
+      const newLbl=nn?'حفظ جديد · '+esc(SN[nn.s-1]):'أتممت كل المقاطع';
+      const hero=
+       '<section class="hzh-hero"><div class="hzh-top"><div class="hzh-ring">'+ring(done/tot*100,'#C9A24A')+'<span>'+N(pc)+'%</span></div><div class="hzh-tx"><h3>وردك اليوم</h3><p>'+msg+'</p></div></div>'+
+       '<p id="hz-net" '+(Q?'hidden':'')+' class="hz-help" style="margin:10px 0 0">'+(Q?'':'جارٍ تحميل نص القرآن… إن لم يظهر الزر فتحقّق من الاتصال ثم أعد فتح الصفحة.')+'</p>'+
+       (due.length?'<button class="hzh-cta" data-hz="rev">ابدأ المراجعة · '+N(due.length)+'</button><button class="hzh-sec" data-hz="new" '+(nn?'':'disabled')+'>'+newLbl+'</button>':'<button class="hzh-cta" data-hz="new" '+(nn?'':'disabled')+'>'+newLbl+'</button>')+
+       (mk?'<div class="hzh-stats"><span><b>'+N(mk)+'</b>مقطع محفوظ</span><span><b>'+N(done)+'</b>آية محفوظة</span><span><b>'+N(due.length)+'</b>للمراجعة</span></div>':'<div class="hzh-how"><span><i>1</i>استمع</span><span><i>2</i>كرّر</span><span><i>3</i>لقّن</span><span><i>4</i>اختبر</span></div>')+
+       '</section>';
+      const groups=HG.map(function(g,gi){
+        const rows=g[1].map(function(s){const c=hCount(s),t=AYC[s-1],p=Math.round(c/t*100);
+          return '<button class="hzh-r'+(c>=t?' full':(c?' part':''))+'" data-hs="'+s+'" data-n="'+esc(norm(SN[s-1]))+' '+s+'"><i class="no">'+N(s)+'</i><span class="nm"><b>'+SN[s-1]+'</b><small>'+(c?N(c)+' من '+N(t)+' آية':N(t)+' آية')+'</small></span><span class="st">'+(c>=t?'✓ مكتملة':(c?N(p)+'%':''))+'</span><span class="bar"><u style="width:'+p+'%"></u></span></button>'}).join('');
+        const started=g[1].some(function(s){return hCount(s)>0});
+        return '<details class="hzh-g"'+(gi<2||started?' open':'')+'><summary>'+g[0]+'<small>'+N(g[1].length)+' '+(g[1].length>1?'سورة':'سورة')+'</small></summary><div class="hzh-list">'+rows+'</div></details>'}).join('');
+      b.innerHTML=hero+
+       '<div class="hzh-find"><input id="hz-q" type="search" enterkeyhint="search" autocomplete="off" placeholder="ابحث عن سورة بالاسم أو الرقم" aria-label="ابحث عن سورة"></div>'+
+       '<div id="hz-groups">'+groups+'</div><p id="hz-none" class="hzh-empty" hidden>لا توجد سورة بهذا الاسم.</p>'+
        '<p class="fine">الأصل في الحفظ المراجعة على شيخ متقن؛ هذه الصفحة تعينك على التكرار والمراجعة المتباعدة (غدًا، ثم 3 أيام، ثم أسبوع…).</p>';
     })();
   }
+  document.addEventListener('input',function(e){
+    const t=e.target;if(!t||t.id!=='hz-q')return;
+    const q=norm(t.value),gs=document.querySelectorAll('#hz-groups .hzh-g');let any=false;
+    gs.forEach(function(g){
+      let n=0;g.querySelectorAll('.hzh-r').forEach(function(r){const ok=!q||r.dataset.n.indexOf(q)>-1;r.hidden=!ok;if(ok)n++});
+      g.hidden=!n;if(q&&n)g.open=true;if(n)any=true;
+    });
+    const nn=document.getElementById('hz-none');if(nn)nn.hidden=any||!q;
+  });
   /* ---------- صفحة السورة: قائمة المقاطع ---------- */
   function surah(s){
     css();const b=box();if(!b)return;
@@ -162,8 +212,8 @@
       const cs=chunks(s),nn=cs.findIndex(function(c){return status(s,c)==='new'});
       const cnt=hCount(s),tt=AYC[s-1];
       b.innerHTML='<div class="hz-top"><button class="iconbtn" data-act="hback" aria-label="رجوع">'+IC.back+'</button><h2>حفظ سورة '+SN[s-1]+'</h2><span style="width:44px"></span></div>'+
-       '<div class="hz-shead"><div class="nm"><b>'+SN[s-1]+'</b><span>'+N(cs.length)+' مقاطع · '+N(tt)+' آية</span></div><div class="hz-ring" style="width:64px;height:64px;color:var(--accent)">'+ring(cnt/tt*100)+'<span style="font-size:.85rem">'+N(Math.round(cnt/tt*100))+'%</span></div></div>'+
-       (nn>=0?'<div class="hz-row" style="margin-bottom:12px"><button class="pri" data-hz="learn" data-s="'+s+'" data-a="'+cs[nn][0]+'" data-b="'+cs[nn][1]+'">ابدأ حفظ المقطع '+N(nn+1)+'</button></div>':'<p class="hz-help"><b>ما شاء الله، أتممت مقاطع السورة.</b> حافظ على مراجعتها.</p>')+
+       '<div class="hz-shead"><div class="nm"><b>'+SN[s-1]+'</b><span>'+N(cs.length)+' مقاطع · '+N(tt)+' آية</span></div><div class="hz-ring" style="width:64px;height:64px;color:var(--accent)">'+ring(cnt/tt*100,'#C9A24A')+'<span style="font-size:.85rem">'+N(Math.round(cnt/tt*100))+'%</span></div></div>'+
+       (nn>=0?'<button class="hzh-cta" style="margin:0 0 14px" data-hz="learn" data-s="'+s+'" data-a="'+cs[nn][0]+'" data-b="'+cs[nn][1]+'">ابدأ حفظ المقطع '+N(nn+1)+'</button>':'<p class="hz-help"><b>ما شاء الله، أتممت مقاطع السورة.</b> حافظ على مراجعتها.</p>')+
        cs.map(function(ch,i){const st=status(s,ch),r=rec(s,ch),w=W(ayText(s,ch[0])).slice(0,5).join(' ');
         const pill=st==='new'?'<span class="hz-pill new">جديد</span>':st==='due'?'<span class="hz-pill due">راجِع</span>':st==='strong'?'<span class="hz-pill strong">متقن</span>':'<span class="hz-pill">المستوى '+N(r?r.l:1)+'</span>';
         return '<button class="hz-ch'+(i===nn?' cur':'')+'" data-hz="'+(st==='new'?'learn':'revone')+'" data-s="'+s+'" data-a="'+ch[0]+'" data-b="'+ch[1]+'"><span class="n s-'+st+'">'+(st==='ok'||st==='strong'?'✓':N(i+1))+'</span><span class="t"><b>'+(ch[0]===ch[1]?'الآية '+N(ch[0]):'الآيات '+N(ch[0])+'–'+N(ch[1]))+'</b><span>'+esc(w)+' …</span></span>'+pill+'</button>'}).join('');
@@ -211,9 +261,9 @@
        '<div class="hz-row"><button data-hz="prevshow">أظهر للتأكد</button></div></div>'+
        '<div class="hz-row fix"><button class="pri" data-hz="go">تابع إلى المقطع الجديد</button></div>';
     }else if(ST.step===1){
-      h+='<p class="hz-stepname">2) استمع وتابع بعينيك</p><p class="hz-help">استمع إلى المقطع مرتين أو ثلاثًا وأنت تنظر في النص، دون أن تردّد بعد.</p><div class="hz-q">'+
+      h+='<p class="hz-stepname">2) استمع وتابع بعينيك</p><p class="hz-help">استمع إلى المقطع مرتين أو ثلاثًا وأنت تنظر في النص، دون أن تردّد بعد.</p><div class="hz-row" style="margin:0 0 10px"><button class="pri" data-hz="playall" style="min-width:60%;min-height:52px">▶ استمع للمقطع</button><button data-hz="stopa">إيقاف</button></div><div class="hz-q">'+
        ayCards(s,ch,function(a){return '<div class="hz-ay">'+esc(ayText(s,a))+' <span class="no">'+N(a)+'</span></div>'})+
-       '<div class="hz-row"><button class="pri" data-hz="playall">▶ استمع للمقطع</button><button data-hz="stopa">إيقاف</button></div></div>'+
+       '</div>'+
        '<p class="hz-help" id="hz-heard">'+(ST.heard?'استمعت '+N(ST.heard)+' مرات':'')+'</p>'+
        '<div class="hz-row fix"><button class="pri" data-hz="go" '+(ST.heard>=1?'':'disabled')+'>تابع إلى التكرار</button></div>';
     }else if(ST.step===2){
