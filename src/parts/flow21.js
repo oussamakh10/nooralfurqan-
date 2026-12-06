@@ -43,11 +43,11 @@
   /* ---- البحث أعلى الرئيسية ---- */
   '#page>#gsearch{margin:0 0 10px!important}#gsearch>h2{display:none!important}#gsearch .card{padding:0!important;background:none!important;border:0!important;box-shadow:none!important}'+
   /* ---- مسار التعلّم ---- */
-  'section.unit.u1{--uc:#2E9D5B;--ucd:#1F7A44}section.unit.u2{--uc:#3B82B6;--ucd:#2A6590}section.unit.u3{--uc:#8B6BC2;--ucd:#6A4FA0}section.unit.u4{--uc:#D98E2B;--ucd:#B06E15}'+
-  'section.unit .uh{background:var(--uc,var(--accent))!important;color:#fff!important;border:0!important;border-radius:18px!important;box-shadow:0 5px 0 var(--ucd,var(--accent-d))!important}'+
+  'section.unit.u1{--uc:#2F6B58;--ucd:#1F4A3C}section.unit.u2{--uc:#3C5F78;--ucd:#2A4458}section.unit.u3{--uc:#5B4F78;--ucd:#41375A}section.unit.u4{--uc:#85693A;--ucd:#5F4A27}'+
+  'section.unit .uh{background:linear-gradient(135deg,var(--uc,var(--accent)),color-mix(in srgb,var(--uc,var(--accent)) 80%,#000))!important;color:#fff!important;border:1px solid rgba(255,255,255,.1)!important;border-radius:18px!important;box-shadow:0 3px 0 var(--ucd,var(--accent-d)),inset 0 1px 0 rgba(255,255,255,.08)!important}section.unit .uh.lk{filter:saturate(.55)}'+
   'section.unit .uh b,section.unit .uh .ut small,section.unit .uh .pill,section.unit .uh .chev{color:#fff!important}'+
-  'section.unit .uh .ut small{opacity:.9}section.unit .uh .pill{background:rgba(255,255,255,.22)!important;border:0!important}'+
-  'section.unit .uh .un{background:rgba(255,255,255,.22)!important;color:#fff!important;border-radius:14px}'+
+  'section.unit .uh .ut small{opacity:.9}section.unit .uh .pill{background:rgba(0,0,0,.2)!important;border:0!important}'+
+  'section.unit .uh .un{background:rgba(255,255,255,.12)!important;color:#f3e7c4!important;border-radius:14px}'+
   'section.unit .uh .ln-pb{background:rgba(255,255,255,.28)!important}section.unit .uh .ln-pb i{background:#fff!important}'+
   '.pt21{display:flex;flex-direction:column;align-items:center;gap:16px;padding:22px 0 14px}'+
   '.pt21-s{position:relative;display:grid;justify-items:center;gap:7px;max-width:170px;transform:translateX(var(--x,0))}'+
