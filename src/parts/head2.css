@@ -1687,3 +1687,6 @@ body:not([data-tab=home]) #bg{opacity:.5}
 .top button::after,.top a.iconbtn::after{content:"";position:absolute;inset:-6px;min-width:44px;min-height:44px}
 /* في الواجهات اليسارية (EN/FR) تنعكس أسهم الرجوع والسابق/التالي */
 [dir=ltr] [data-act=rback] svg,[dir=ltr] [data-act=hback] svg,[dir=ltr] [data-hz=exit] svg,[dir=ltr] [data-act=pa-prev] svg,[dir=ltr] [data-act=pa-next] svg{transform:scaleX(-1)}
+.bk3-v{margin:0 0 1.1em}
+.bk3-v .bk3-a{display:block;direction:rtl;text-align:right}
+.bk3-tr{margin:.25em 0 0;font:400 .98rem/1.7 Georgia,'Times New Roman',serif;opacity:.9;text-align:start}
