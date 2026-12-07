@@ -55,10 +55,9 @@
   function bars(){const H=[10,18,26,14,30,20,12,28,16,24,10,22,30,14,20,26,12,18,28,16,10,24,18,12];return '<div class="l3-bars" aria-hidden="true">'+H.map(function(h){return '<i style="height:'+h+'px"></i>'}).join('')+'</div>'}
   function render(){
     css();
-    const r=recById(S.rec),L=r.n.trim().split(' ')[0].charAt(0),ay=LS.mode==='ayah';
+    LS.mode='surah';const r=recById(S.rec),L=r.n.trim().split(' ')[0].charAt(0),ay=false;
     window.__RECS=REC.map(function(x){return {id:x.id,n:x.n,l:x.n.trim().split(' ')[0].charAt(0),on:x.id===S.rec}});
     let h='<section class="sec l3"><div class="rd-ban"><span class="rd-o" aria-hidden="true">✦</span><b>الاستماع</b><small>تلاوات بأصوات القرّاء</small></div>'+
-     '<div class="seg" role="group" aria-label="نوع الاستماع">'+[['surah','سورة كاملة'],['ayah','آية بآية'],['hadith','الأحاديث']].map(function(m){return '<button data-lmode="'+m[0]+'" aria-pressed="'+(LS.mode===m[0])+'">'+m[1]+'</button>'}).join('')+'</div>'+
      '<div class="l3-hero"><div class="l3-top"><button class="l3-rec" data-recopen="1" aria-haspopup="dialog" aria-label="تغيير القارئ"><i aria-hidden="true">'+esc(L)+'</i><span>'+esc(r.n)+'</span><em>تغيير</em></button><span class="l3-no">سورة رقم '+N(LS.s)+'</span></div>'+
      '<h3 class="l3-name">'+esc(SN[LS.s-1])+'</h3><p class="l3-meta" id="l3meta"></p>'+bars();
     if(ay){
@@ -97,7 +96,7 @@
     const e=document.getElementById('l3none');if(e)e.hidden=n>0;
   }
   pageListen=function(){
-    if(LS.mode==='hadith')return _prev();
+    LS.mode='surah';
     try{render()}catch(e){try{console.warn('listen3',e)}catch(x){}_prev()}
   };
   document.addEventListener('input',function(e){if(e.target&&e.target.id==='l3q'){QS=e.target.value;filt()}});
