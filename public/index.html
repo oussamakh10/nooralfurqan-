@@ -1359,6 +1359,42 @@ html body .ptcard .pt-i{width:46px;height:46px;border-radius:15px;background:rgb
 html body .ptcard .pt-t small{font-size:.78rem}html body .ptcard .pt-t b{font-size:1.02rem;line-height:1.35}
 html body .ptcard .btn{border-radius:14px!important;min-height:46px;font-weight:700}
 
+/* v115: صفحة القراءة هادئة */
+html body #page .r5-head{padding:14px 14px 12px!important;border-radius:22px!important;border:1px solid rgba(255,255,255,.1)!important;background:linear-gradient(135deg,#27594A,#1F4A3C)!important;color:#fff!important;box-shadow:0 3px 0 #173a2f!important}
+html body #page .r5-head b{font-size:2.1rem!important;color:#F3E7C4!important;line-height:1.35!important}
+html body #page .r5-head b::before,html body #page .r5-head b::after{content:none!important}
+html body #page .r5-head p{color:#cfe0d8!important;font-size:.82rem!important;margin-top:2px!important}
+html body #page .r5-head p::before{display:none!important}
+html body #page .rd-cont{background:var(--surface)!important;color:inherit!important;border:1px solid var(--line)!important;border-inline-start:4px solid #C9A24A!important;border-radius:18px!important;box-shadow:none!important;padding:12px 16px!important;display:flex!important;align-items:center;justify-content:space-between;gap:10px;margin:0!important;text-align:start!important}
+html body #page .rd-cont small{color:#C9A24A!important;font-size:.78rem!important;opacity:1!important}
+html body #page .rd-cont b{font:700 1.4rem/1.4 var(--quran)!important;color:inherit!important}
+html body #page .rd-cont i{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:#2F6B58;color:#fff;font-style:normal;font-size:1.3rem;flex:none}
+html body #page .r5-tiles{gap:10px!important}
+html body #page .r5-tile{min-height:0!important;padding:13px 14px!important;border:1px solid var(--line)!important;border-radius:18px!important;background:var(--surface)!important;gap:4px!important;box-shadow:none!important}
+html body #page .r5-tile.on{background:var(--surface)!important;border-color:rgba(201,162,74,.5)!important}
+html body #page .r5-tile small{color:#C9A24A!important;font-size:.74rem!important}
+html body #page .r5-tile b{font-size:1rem!important;line-height:1.4!important}
+html body #page .r5-tile span{font-size:.76rem!important;opacity:.75!important;line-height:1.6}
+html body #page .r5-pb{background:rgba(127,127,127,.22)!important;margin-top:6px!important}html body #page .r5-pb u{background:#C9A24A!important}
+html body #page .r5-khat{color:#C9A24A!important;font-size:.78rem!important;min-height:28px!important}
+html body #page #rsearch{border-radius:16px!important;min-height:48px}
+html body #page #rlist.slist{gap:8px!important;margin-top:8px!important}
+html body #page #rlist .srow{display:grid!important;grid-template-columns:44px 1fr auto!important;align-items:center;gap:12px!important;min-height:68px!important;padding:10px 14px!important;margin:0!important;border:1px solid var(--line)!important;border-radius:18px!important;background:var(--surface)!important;background-image:none!important;box-shadow:none!important;position:relative;overflow:hidden;text-align:start!important}
+html body #page #rlist .srow:active{transform:scale(.985)}
+html body #page #rlist .srow .num{width:40px!important;height:40px!important;display:grid;place-items:center;border-radius:12px!important;clip-path:none!important;background:rgba(47,107,88,.22)!important;color:#7FC4A8!important;box-shadow:none!important;border:0!important;font:800 .92rem var(--display,inherit)!important;opacity:1!important}
+html body #page #rlist .srow b{font:700 1.5rem/1.6 var(--quran)!important;text-shadow:none!important;color:inherit!important;display:block}
+html body #page #rlist .srow b::before,html body #page #rlist .srow b::after{content:none!important;display:none!important}
+html body #page #rlist .srow small{font-size:.76rem!important;opacity:.68!important;display:block;margin-top:2px}
+html body #page #rlist .srow>span:nth-child(2){display:block!important;line-height:1.5}
+html body #page .r5-head b{display:block;padding-block:4px}html body #page .r5-head p{margin-top:8px!important}
+html body #page #rlist .srow .r4-end{background:none!important;border:0!important;color:var(--muted)!important;font-size:.76rem!important;padding:0!important;font-style:normal}
+html body #page #rlist .srow .r4-bar{position:absolute;inset-inline:0;bottom:0;height:3px;background:rgba(127,127,127,.15)}
+html body #page #rlist .srow .r4-bar u{background:#C9A24A}
+html body #page #rlist .srow.r4-done{border-color:rgba(47,158,106,.55)!important}
+html body #page #rlist .srow.r4-done .num{background:#2F6B58!important;color:#fff!important}
+:root[data-theme="light"] #page #rlist .srow .num{color:#1F4A3C!important}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]) #page #rlist .srow .num{color:#1F4A3C!important}}
+
 /* v-calm: زخرفة أهدأ في الشاشات الداخلية */
 #bg{transition:opacity .4s}
 body:not([data-tab=home]) #bg{opacity:.5}
