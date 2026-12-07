@@ -1646,6 +1646,36 @@ html body #page #rlist .srow.r4-done .num{background:#2F6B58!important;color:#ff
 :root[data-theme="light"] #page #rlist .srow .num{color:#1F4A3C!important}
 @media (prefers-color-scheme:light){:root:not([data-theme="dark"]) #page #rlist .srow .num{color:#1F4A3C!important}}
 
+/* v116: القراءة الصامتة هادئة */
+html body .bk3{background-image:none!important}
+html body .bk3.th-paper{background-image:none!important;--bg:#f5efdc;--acc:#2F6B58;--mut:#7a7458}
+html body .bk3:not(.th-paper):not(.th-night){--bg:#0d211c;--acc:#D2B26A;--line:rgba(255,255,255,.1)}
+html body .bk3-head{background:var(--bg)!important;color:var(--fg)!important;border-radius:0!important;box-shadow:none!important;border-bottom:1px solid var(--line)!important}
+html body .bk3 .bk3-ib{background:rgba(127,127,127,.14)!important;color:var(--fg)!important;border-radius:14px!important;font-size:1rem}
+html body .bk3 .bk3-title{background:none!important;color:var(--fg)!important;min-height:48px}
+html body .bk3 .bk3-title b{font-size:1.5rem!important;color:var(--fg)}
+html body .bk3 .bk3-title small{color:var(--mut)!important;opacity:1!important;font-weight:600!important}
+html body .bk3-chips{padding:2px 14px 12px!important;gap:6px!important}
+html body .bk3-chip{border:0!important;background:rgba(127,127,127,.12)!important;color:var(--fg)!important;border-radius:12px!important;min-height:38px!important;font-weight:600!important}
+html body .bk3-chip i{color:var(--acc);opacity:1}
+html body .bk3-rh{color:var(--mut)!important;border-bottom:0!important;padding:4px 2px 0!important}
+html body .bk3-sur{border:0!important;background:none!important;padding:6px 0!important;margin:10px 0 8px!important;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;justify-items:center}
+html body .bk3-sur::before,html body .bk3-sur::after{content:""!important;height:1px;width:100%;background:var(--line)}
+html body .bk3-sur i{display:none}
+html body .bk3-sur b{font-size:1.7rem!important;color:var(--acc)!important;line-height:1.5!important;grid-column:2;grid-row:1}
+html body .bk3-sur small{grid-column:1/-1;grid-row:2;margin-top:-2px}
+html body .bk3-sur::before{grid-column:1;grid-row:1}html body .bk3-sur::after{grid-column:3;grid-row:1}
+html body .bk3-bsm{color:var(--fg);opacity:.8;margin:2px 0 10px!important}
+html body .bk3 .bk-pg{line-height:2.35!important}
+html body .bk3-n{background:none!important;color:var(--acc)!important;border:1px solid color-mix(in srgb,var(--acc) 70%,transparent)!important;font-weight:600!important;font-size:.8em}
+html body .bk3-a.hl{background:color-mix(in srgb,var(--acc) 14%,transparent)!important}
+html body .bk3-pn{margin-top:22px!important}
+html body .bk3-pg{border:0!important;background:rgba(127,127,127,.14)!important;color:var(--fg)!important;min-width:104px;font-weight:700!important}
+html body .bk3-pg:disabled{opacity:.35}
+html body .bk3-pn span{background:none!important;color:var(--mut)!important;font-weight:700!important}
+html body .bk3 .bk3-set{border:1px solid var(--line);box-shadow:0 10px 30px rgba(0,0,0,.35)}
+html body .bk3-th[aria-pressed=true]{background:var(--acc);color:var(--bg)}
+
 /* v-calm: زخرفة أهدأ في الشاشات الداخلية */
 #bg{transition:opacity .4s}
 body:not([data-tab=home]) #bg{opacity:.5}
