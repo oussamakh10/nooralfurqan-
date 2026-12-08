@@ -14193,7 +14193,7 @@ window.NF_DOCS={"privacy.html": "<!doctype html><html lang=\"ar\" dir=\"rtl\"><h
 /* 22: رحلة البداية الموحّدة — ترحيب + موافقة + أسئلة + ملخص، بقيادة الهدهد وبتصميم واحد */
 (function(){
   function tt(a){try{return g3(a)}catch(e){return a[0]}}
-  var STEPS=['hi','try','name','age','goal','lvl','mins','end'];
+  var STEPS=['hi','try','name','age','goal','lvl','mins','rem','end'];
   var W={step:'hi',a:{},edit:false,hist:[]};
   var TM=0,BT=0;
   function rm(){try{return !!S.rm||matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){return false}}
@@ -14218,7 +14218,13 @@ window.NF_DOCS={"privacy.html": "<!doctype html><html lang=\"ar\" dir=\"rtl\"><h
       o:[[5,'⚡',['5 دقائق','5 minutes','5 minutes'],['بداية خفيفة','A light start','Un début léger']],
          [10,'🌟',['10 دقائق','10 minutes','10 minutes'],['إيقاع مريح','A comfortable pace','Un rythme confortable']],
          [20,'🔥',['20 دقيقة','20 minutes','20 minutes'],['تقدّم أسرع','Faster progress','Progression plus rapide']],
-         [30,'🎯',['30 دقيقة أو أكثر','30 minutes or more','30 minutes ou plus'],['لمن يريد التفرّغ','For the dedicated','Pour les motivés']]]}
+         [30,'🎯',['30 دقيقة أو أكثر','30 minutes or more','30 minutes ou plus'],['لمن يريد التفرّغ','For the dedicated','Pour les motivés']]]},
+    rem:{say:['متى أذكّرك كل يوم؟ تذكير لطيف يحفظ لك سلسلتك، وأهديتُك درعًا يحمي سلسلتك ليلةً واحدة.','When should I remind you each day? A gentle nudge to keep your streak, and I gift you one streak shield.','Quand vous rappeler chaque jour ? Un rappel doux pour garder votre série, et je vous offre un bouclier de série.'],
+      o:[['07:00','🌅',['صباحًا · 7:00','Morning · 7:00','Matin · 7h00'],['ابدأ يومك بنور','Start your day with light','Commencez la journée avec lumière']],
+         ['13:00','☀️',['ظهرًا · 1:00','Noon · 1:00 pm','Midi · 13h00'],['استراحة قصيرة','A short break','Une courte pause']],
+         ['17:00','🌇',['بعد العصر · 5:00','Afternoon · 5:00 pm','Après-midi · 17h00'],['قبل المغرب','Before sunset','Avant le coucher du soleil']],
+         ['20:00','🌙',['مساءً · 8:00','Evening · 8:00 pm','Soir · 20h00'],['ختام اليوم','End of the day','La fin de journée']],
+         ['none','🔕',['لا تذكير','No reminder','Pas de rappel'],['يمكنك تفعيله لاحقًا من الإعدادات','You can enable it later in Settings','Activable plus tard dans les réglages']]]}
   };
 
   var TRY=[
@@ -14278,9 +14284,9 @@ window.NF_DOCS={"privacy.html": "<!doctype html><html lang=\"ar\" dir=\"rtl\"><h
     return '<div class="wl-lang" role="group" aria-label="Language">'+[['ar','ع'],['en','EN'],['fr','FR']].map(function(x){
       return '<button class="wl-l'+(LANG===x[0]?' on':'')+'" data-wl-lang="'+x[0]+'" aria-pressed="'+(LANG===x[0])+'" aria-label="'+({ar:'العربية',en:'English',fr:'Français'})[x[0]]+'">'+x[1]+'</button>'}).join('')+'</div>';
   }
-  function qIndex(){return ['name','age','goal','lvl','mins'].indexOf(W.step)}
+  function qIndex(){return ['name','age','goal','lvl','mins','rem'].indexOf(W.step)}
   function top(){
-    var qi=qIndex(),n=5,h='<div class="wl-top">';
+    var qi=qIndex(),n=6,h='<div class="wl-top">';
     h+=(W.hist.length&&W.step!=='hi'?'<button class="wl-back" data-wl="back" aria-label="'+esc(tt(['رجوع','Back','Retour']))+'"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>':'<span class="wl-back ph"></span>');
     h+=(qi>=0?'<div class="wl-prog" role="progressbar" aria-valuemin="0" aria-valuemax="'+n+'" aria-valuenow="'+(qi+1)+'"><i style="width:'+((qi+1)/n*100)+'%"></i></div>':'<span class="wl-prog ph"></span>');
     return h+langs()+'</div>';
@@ -14302,7 +14308,8 @@ window.NF_DOCS={"privacy.html": "<!doctype html><html lang=\"ar\" dir=\"rtl\"><h
     function lab(step,v){var o=Q[step].o.filter(function(x){return String(x[0])===String(v)})[0];return o?tt(o[2]):''}
     var rows=[['goal','🎯',tt(['هدفك','Your goal','Votre objectif']),lab('goal',W.a.goal)],
       ['mins','⚡',tt(['وردك اليومي','Daily time','Temps quotidien']),lab('mins',W.a.mins)],
-      ['lvl','🌙',tt(['مستواك','Your level','Votre niveau']),lab('lvl',W.a.lvl)]].filter(function(r){return r[3]});
+      ['lvl','🌙',tt(['مستواك','Your level','Votre niveau']),lab('lvl',W.a.lvl)],
+      ['rem','🔔',tt(['تذكيرك','Your reminder','Votre rappel']),lab('rem',W.a.rem)]].filter(function(r){return r[3]});
     if(!rows.length)rows=[['x','🌟',tt(['مسارك','Your path','Votre parcours']),tt(['جاهز للبدء','Ready to begin','Prêt à commencer'])]];
     return '<div class="wl-sum">'+rows.map(function(r,i){return '<div class="wl-sr" style="animation-delay:'+(.5+i*.35)+'s"><span class="wl-oi">'+ico(r[1])+'</span><span class="wl-ot"><small>'+esc(r[2])+'</small><b>'+esc(r[3])+'</b></span><span class="wl-ck on" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span></div>'}).join('')+'</div>';
   }
@@ -14331,7 +14338,7 @@ window.NF_DOCS={"privacy.html": "<!doctype html><html lang=\"ar\" dir=\"rtl\"><h
       else if(s==='age')body='<input class="wl-in" type="number" inputmode="numeric" min="3" max="99" id="wlin" autocomplete="off" placeholder="'+esc(tt(['اكتب عمرك بالأرقام','Type your age','Saisissez votre âge']))+'" value="'+esc(W.a.age||'')+'" aria-label="'+esc(tt(Q.age.say))+'"><p class="wl-note">'+esc(tt(['دون 13 سنة: وضع الأطفال دون أي بيانات سحابية.','Under 13: kids mode with no cloud data.','Moins de 13 ans : mode enfants sans données en ligne.']))+'</p>';
       else body=optsHtml(s);
       var last=s==='mins',txt=W.edit&&last?tt(['حفظ','Save','Enregistrer']):tt(['التالي','Next','Suivant']);
-      var need=(s==='goal'||s==='lvl'||s==='mins');
+      var need=(s==='goal'||s==='lvl'||s==='mins'||s==='rem');
       foot='<button class="wl-cta" data-wl="next"'+(need&&W.a[s]==null?' disabled':'')+'>'+esc(txt)+'</button>'+
         (need?'':'<button class="wl-sec" data-wl="skip">'+esc(tt(['تخطَّ هذا السؤال','Skip this question','Passer']))+'</button>');
     }
@@ -14393,6 +14400,13 @@ window.NF_DOCS={"privacy.html": "<!doctype html><html lang=\"ar\" dir=\"rtl\"><h
     try{obFinish()}catch(e){}finally{window.celebrate=_c}
     try{if(window.nfPathForGoal&&!S.path&&!edit){var pp=window.nfPathForGoal(W.a.goal);if(pp)S.path=pp}}catch(e){}
     S.welcomed=1;S.guided=1;S.toured=1;S.gs='';S.ws='';S.wa=null;
+    if(!edit){
+      if(!S.freeze&&!S.fgift){S.freeze=1;S.fgift=1}
+      if(W.a.rem)S.remAsk=1;
+      if(W.a.rem&&W.a.rem!=='none'){S.rem=W.a.rem;S.remd=null;
+        try{if('Notification' in window&&Notification.permission==='default')Notification.requestPermission().catch(function(){})}catch(e){}
+        setTimeout(function(){try{window.nfSched&&window.nfSched()}catch(e){}},1200)}
+    }
     try{save()}catch(e){}
     close();
     if(edit){try{toast(tt(['تم الحفظ','Saved','Enregistré']))}catch(e){}}
@@ -14792,7 +14806,7 @@ window.NF_DOCS={"privacy.html": "<!doctype html><html lang=\"ar\" dir=\"rtl\"><h
   }
   var _act=act;
   act=function(){var r=_act.apply(this,arguments);try{var LN=LNp();if(LN&&S.days[today()])LN.cancel({notifications:[{id:900}]}).catch(function(){})}catch(e){}return r};
-  setTimeout(schedule,6000);
+  window.nfSched=schedule;setTimeout(schedule,6000);
   document.addEventListener('visibilitychange',function(){if(!document.hidden)setTimeout(schedule,1500)});
 
   var st=document.createElement('style');

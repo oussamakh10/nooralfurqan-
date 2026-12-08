@@ -131,7 +131,7 @@
   }
   var _act=act;
   act=function(){var r=_act.apply(this,arguments);try{var LN=LNp();if(LN&&S.days[today()])LN.cancel({notifications:[{id:900}]}).catch(function(){})}catch(e){}return r};
-  setTimeout(schedule,6000);
+  window.nfSched=schedule;setTimeout(schedule,6000);
   document.addEventListener('visibilitychange',function(){if(!document.hidden)setTimeout(schedule,1500)});
 
   var st=document.createElement('style');
