@@ -49,16 +49,17 @@
      '<text x="'+X(41.9)+'" y="'+Y(23.3)+'" fill="#7a6628" fill-opacity=".55" font-size="12" font-weight="700" text-anchor="middle">'+L(['جزيرة العرب','Arabia','Arabie'])+'</text>'+
      '<text x="'+X(36.2)+'" y="'+Y(15.1)+'" fill="#4f5a30" fill-opacity=".6" font-size="9" text-anchor="middle">'+L(['أفريقيا','Africa','Afrique'])+'</text>';
     /* مسار الرحلة */
-    for(var i=1;i<EV.length;i++){var a=pt(i-1),b=pt(i),mx=(a[0]+b[0])/2-(b[1]-a[1])*.18,my=(a[1]+b[1])/2+(b[0]-a[0])*.18,done=i<=cur;
+    for(var i=1;i<EV.length;i++){var a=pt(i-1),b=pt(i),mx=(a[0]+b[0])/2-(b[1]-a[1])*.18,my=(a[1]+b[1])/2+(b[0]-a[0])*.18,done=i<=cur;if(i>cur+1)continue;
       svg+='<path d="M'+a[0].toFixed(1)+' '+a[1].toFixed(1)+'Q'+mx.toFixed(1)+' '+my.toFixed(1)+' '+b[0].toFixed(1)+' '+b[1].toFixed(1)+'" fill="none" stroke="'+(done?'#0B6B43':'#fff')+'" stroke-opacity="'+(done?1:.55)+'" stroke-width="'+(done?2.2:1.2)+'" stroke-dasharray="'+(done?'5 3':'2 4')+'" stroke-linecap="round"'+(done?' style="animation:mpf 1.2s linear infinite"':'')+'/>'}
     /* أسماء الأماكن */
     var lab=[[21.42,39.83,'مكة','Makkah','La Mecque',-18,24,'end'],[24.47,39.61,'المدينة','Madinah','Médine',24,-2,'start'],[14.1,38.7,'الحبشة','Abyssinia','Abyssinie',0,-14,'middle'],[21.27,40.42,'الطائف','Ta’if','Ta’if',14,4,'start'],[25.7,39.3,'خيبر','Khaybar','Khaybar',12,4,'start'],[28.38,36.57,'تبوك','Tabuk','Tabouk',12,4,'start'],[23.78,38.79,'بدر','Badr','Badr',-14,4,'end']];
     lab.forEach(function(l){svg+='<text x="'+(X(l[1])+l[5])+'" y="'+(Y(l[0])+l[6])+'" font-size="11" font-weight="800" text-anchor="'+l[7]+'" fill="#0B1E15" stroke="#fff6d8" stroke-width="3" paint-order="stroke" stroke-linejoin="round">'+L([l[2],l[3],l[4]])+'</text>'});
     /* الدبابيس */
-    EV.forEach(function(v,i){var p=pt(i),on=i===cur,vis=i<cur;
-      svg+='<g data-act="map-go" data-i="'+i+'" style="cursor:pointer" tabindex="0" role="button" aria-label="'+L(v.t)+'">'+(on?'<circle cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="9" fill="#D9A21B" fill-opacity=".4"><animate attributeName="r" values="9;19;9" dur="1.8s" repeatCount="indefinite"/><animate attributeName="fill-opacity" values=".5;0;.5" dur="1.8s" repeatCount="indefinite"/></circle>':'')+
-       '<circle cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="'+(on?10:7.5)+'" fill="'+(on?'#D9A21B':vis?'#0F7A4C':'#fffdf2')+'" stroke="'+(on?'#5b3f00':'#0B1E15')+'" stroke-width="'+(on?2.2:1.2)+'" filter="url(#mpSh)"/>'+
-       '<text x="'+p[0].toFixed(1)+'" y="'+(p[1]+3.4).toFixed(1)+'" font-size="'+(on?10:8.5)+'" font-weight="800" text-anchor="middle" fill="'+(on?'#2a1c00':vis?'#fff':'#0B1E15')+'">'+(i+1)+'</text></g>'});
+    EV.forEach(function(v,i){var p=pt(i),on=i===cur,vis=i<cur,nx=i===cur+1,cx=p[0].toFixed(1),cy=p[1].toFixed(1);
+      var R=on?11:vis?4.5:nx?7:3.2;
+      svg+='<g data-act="map-go" data-i="'+i+'" style="cursor:pointer" tabindex="0" role="button" aria-label="'+L(v.t)+'"><circle cx="'+cx+'" cy="'+cy+'" r="10" fill="transparent"/>'+(on?'<circle cx="'+cx+'" cy="'+cy+'" r="10" fill="#D9A21B" fill-opacity=".4"><animate attributeName="r" values="10;20;10" dur="1.8s" repeatCount="indefinite"/><animate attributeName="fill-opacity" values=".5;0;.5" dur="1.8s" repeatCount="indefinite"/></circle>':'')+
+       '<circle cx="'+cx+'" cy="'+cy+'" r="'+R+'" fill="'+(on?'#D9A21B':vis?'#0F7A4C':'#fffdf2')+'" fill-opacity="'+(on||vis||nx?1:.7)+'" stroke="'+(on?'#5b3f00':'#0B1E15')+'" stroke-width="'+(on?2.4:1)+'"'+(nx?' stroke-dasharray="2 2"':'')+(on?' filter="url(#mpSh)"':'')+'/>'+
+       (on||nx?'<text x="'+cx+'" y="'+(p[1]+(on?4:3)).toFixed(1)+'" font-size="'+(on?11:8.5)+'" font-weight="800" text-anchor="middle" fill="#2a1c00">'+(i+1)+'</text>':'')+'</g>'});
     /* بوصلة */
     svg+='<g transform="translate(296 40)"><circle r="19" fill="#fff6d8" fill-opacity=".85" stroke="#a98a3c"/><path d="M0-14L4 0L0 3L-4 0Z" fill="#B3261E"/><path d="M0 14L4 0L0-3L-4 0Z" fill="#0B1E15" fill-opacity=".7"/><text y="-21" font-size="8" font-weight="800" text-anchor="middle" fill="#0B1E15">N</text></g>';
     svg+='</svg>';
@@ -66,6 +67,7 @@
      '<div class="card" style="margin:12px 0;text-align:center"><small class="muted">≈ '+fmtY(e.y)+' '+esc(tt(['م','CE','apr. J.-C.']))+'</small><h3>'+esc(tt(e.t))+'</h3><p>'+esc(tt(e.n))+'</p></div>'+
      '<input type="range" min="0" max="'+(EV.length-1)+'" value="'+cur+'" data-act="map-r" aria-label="'+esc(tt(['الخط الزمني','Timeline','Chronologie']))+'" style="width:100%">'+
      '<div style="display:flex;gap:8px;justify-content:center;margin-top:8px"><button class="tag" data-act="map-go" data-i="'+Math.max(0,cur-1)+'">'+esc(tt(['السابق','Previous','Précédent']))+'</button><button class="tag on" data-act="map-go" data-i="'+Math.min(EV.length-1,cur+1)+'">'+esc(tt(['التالي','Next','Suivant']))+'</button></div>'+
+     '<p class="muted center" style="font-size:.82rem;margin-top:12px;line-height:1.9"><b style="color:#0F7A4C">●</b> '+esc(tt(['مررنا به','Passed','Passé']))+' &nbsp; <b style="color:#D9A21B">●</b> '+esc(tt(['الحدث الحالي','Current','Actuel']))+' &nbsp; <b>○</b> '+esc(tt(['التالي','Next','Suivant']))+'</p>'+
      '<p class="muted center" style="font-size:.8rem;margin-top:10px">'+esc(tt(['الرسم مبسّط والتواريخ تقريبية.','Simplified drawing; dates are approximate.','Dessin simplifié ; dates approximatives.']))+'</p></div>';
     $('#lesson').innerHTML=h;
   }
