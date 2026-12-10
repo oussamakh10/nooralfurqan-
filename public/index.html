@@ -14340,7 +14340,7 @@ window.NF_DOCS={"privacy.html": "<!doctype html><html lang=\"ar\" dir=\"rtl\"><h
       var last=s==='mins',txt=W.edit&&last?tt(['حفظ','Save','Enregistrer']):tt(['التالي','Next','Suivant']);
       var need=(s==='goal'||s==='lvl'||s==='mins'||s==='rem');
       foot='<button class="wl-cta" data-wl="next"'+(need&&W.a[s]==null?' disabled':'')+'>'+esc(txt)+'</button>'+
-        (need?'':'<button class="wl-sec" data-wl="skip">'+esc(tt(['تخطَّ هذا السؤال','Skip this question','Passer']))+'</button>');
+        (need?(W.edit?'':'<button class="wl-sec" data-wl="quick">'+esc(tt(['ابدأ الآن بإعدادات مقترحة','Start now with suggested settings','Commencer avec les réglages suggérés']))+'</button>'):'<button class="wl-sec" data-wl="skip">'+esc(tt(['تخطَّ هذا السؤال','Skip this question','Passer']))+'</button>');
     }
     c.className='wl-full';
     c.innerHTML='<div class="wl'+(LANG==='ar'?'':' wl-ltr')+'" id="wl" role="dialog" aria-modal="true" aria-label="'+esc(tt(['رحلة البداية','Getting started','Pour commencer']))+'"><div class="wl-sky" aria-hidden="true">'+stars()+'</div>'+top()+
@@ -14447,6 +14447,7 @@ window.NF_DOCS={"privacy.html": "<!doctype html><html lang=\"ar\" dir=\"rtl\"><h
     var a=b.dataset.wl;
     if(a==='next')next();
     else if(a==='skip'){if(W.step==='try'){go('name');return}collect();var n=after(W.step);if(n==='save')commit(true);else go(n)}
+    else if(a==='quick'){collect();if(W.a.goal==null)W.a.goal='learn';if(W.a.lvl==null)W.a.lvl='b';if(W.a.mins==null)W.a.mins=10;if(W.a.rem==null)W.a.rem='none';go('end')}
     else if(a==='back')back();
     else if(a==='finish')finish(false);
     else if(a==='explore')finish(true);
