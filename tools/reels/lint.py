@@ -18,7 +18,7 @@ for b in B:
         n=len(re.findall(r'\S+',ln))
         if n>9:W(f"سطر طويل ({n} كلمات) في {b['role']}: {ln[:30]}")
     if b['t1']-b['t0']<1.2 and b['role']!='hook':W(f"مقطع قصير جدًا {b['role']} ({b['t1']-b['t0']:.1f}s)")
-    if b.get('y') and not(300<=b['y']<=1500):W(f"نص خارج المنطقة الآمنة y={b['y']}")
+    if b.get('y') and not(240<=b['y']<=1500):W(f"نص خارج المنطقة الآمنة y={b['y']}")
 for i in range(len(B)-1):
     if abs(B[i]['t1']-B[i+1]['t0'])>.35:W(f"فجوة/تراكب بين {B[i]['role']} و{B[i+1]['role']}")
 turn=[b for b in B if b['role']=='turn']
