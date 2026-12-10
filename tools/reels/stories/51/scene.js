@@ -33,18 +33,18 @@ function verse(t,a,b){if(t<a||t>=b)return;const ko=ENG.cl((t-(b-.4))/.4);g.save(
  g.fillStyle=GOLD;g.font='700 36px TJ';g.fillText('سورة العلق · 1',540,y+145);g.restore()}
 const PW=520,PH=PW*1688/780;
 function phoneEnd(t){if(t<19.4||t>=24.4)return;const tin=t-19.4,k=spring(tin,.62,1.9);const x=lerp(540+760,540,k),rot=lerp(.07,0,k)+Math.sin(t*1.3)*.004;
- g.save();g.translate(x,520+PH*.5);g.rotate(rot);g.translate(0,-PH/2);g.shadowColor='rgba(0,0,0,.6)';g.shadowBlur=60;g.shadowOffsetY=30;rr(g,-PW/2-10,-10,PW+20,PH+20,56);g.fillStyle='#050d0c';g.fill();g.shadowBlur=0;g.shadowOffsetY=0;g.strokeStyle='rgba(242,193,74,.4)';g.lineWidth=3;g.stroke();
+ g.save();g.translate(x,255+PH*.3);g.scale(.6,.6);g.rotate(rot);g.translate(0,-PH/2);g.shadowColor='rgba(0,0,0,.6)';g.shadowBlur=60;g.shadowOffsetY=30;rr(g,-PW/2-10,-10,PW+20,PH+20,56);g.fillStyle='#050d0c';g.fill();g.shadowBlur=0;g.shadowOffsetY=0;g.strokeStyle='rgba(242,193,74,.4)';g.lineWidth=3;g.stroke();
  g.save();rr(g,-PW/2,0,PW,PH,46);g.clip();g.drawImage(SI.read,-PW/2,0,PW,PH);
  const hk=ENG.cl((tin-.9)/.4);if(hk>0){const pu=.5+.5*Math.sin(t*5),kk=ENG.E.out(hk);g.strokeStyle=GOLD;g.lineWidth=7;g.shadowColor=GOLD;g.shadowBlur=18+14*pu;g.globalAlpha=kk;rr(g,-PW/2+.03*PW,.075*PH,.94*PW,.14*PH,24);g.stroke()}
  g.restore();g.restore()}
 const TOP=[
- [.05,2.2,[[['ما',WH],['أول',GOLD],['كلمة',GOLD],['نزلت؟',WH]]],330,88],
- [2.5,5.2,[[['كلمةٌ',WH],['واحدة…',GOLD]]],330,82],
- [5.3,7.9,[[['بدأ',WH],['بها',WH],['الوحي',GOLD]]],330,82],
- [8.2,10.8,[[['أول',WH],['ما',WH],['نزل',WH],['من',WH],['القرآن',GOLD]]],330,72],
- [11.0,14.6,[[['أمرٌ',WH],['بسيط:',WH],['اقرأ',GOLD]]],330,76],
- [15.0,19.2,[[['وماذا',WH],['لو',WH],['بدأتَ',GOLD],['بصفحة؟',GOLD]]],330,72],
- [19.7,24.3,[[['اقرأ',GOLD],['اليوم',WH],['صفحةً',WH],['واحدة',GOLD]]],250,70]];
+ [.05,2.2,[[['ما',WH],['أول',GOLD],['كلمة',GOLD],['نزلت؟',WH]]],985,88],
+ [2.5,5.2,[[['كلمةٌ',WH],['واحدة…',GOLD]]],985,82],
+ [5.3,7.9,[[['بدأ',WH],['بها',WH],['الوحي',GOLD]]],985,82],
+ [8.2,10.8,[[['أول',WH],['ما',WH],['نزل',WH],['من',WH],['القرآن',GOLD]]],985,72],
+ [11.0,14.6,[[['أمرٌ',WH],['بسيط:',WH],['اقرأ',GOLD]]],985,76],
+ [15.0,19.2,[[['وماذا',WH],['لو',WH],['بدأتَ',GOLD],['بصفحة؟',GOLD]]],985,72],
+ [19.7,24.3,[[['اقرأ',GOLD],['اليوم',WH],['صفحةً',WH],['واحدة',GOLD]]],985,72]];
 function render(t){
  g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,1080,1920);g.textAlign='center';g.textBaseline='alphabetic';
  const bg=g.createRadialGradient(540,900,100,540,900,1300);bg.addColorStop(0,'#0c1a26');bg.addColorStop(1,'#03070c');g.fillStyle=bg;g.fillRect(0,0,1080,1920);
