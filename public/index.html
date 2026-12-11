@@ -16992,20 +16992,54 @@ window.NF_DOCS={"privacy.html": "<!doctype html><html lang=\"ar\" dir=\"rtl\"><h
     SND.wrong=function(){if(S.kids){try{SND.tap&&SND.tap()}catch(e){}return}return _sw.apply(this,arguments)};
   }catch(e){}
 
+
+  /* بطاقة تنبيه ولي الأمر */
+  var CSS='#ks-nag{position:fixed;inset:0;z-index:99998;display:flex;align-items:flex-end;justify-content:center;background:rgba(3,10,8,.62);padding:16px;padding-bottom:max(16px,env(safe-area-inset-bottom,0px))}'+
+   '#ks-nag .ks-card{width:100%;max-width:420px;background:#0F2B24;color:#F4EBD0;border:2px solid rgba(242,201,76,.45);border-radius:28px;padding:22px 20px 18px;text-align:center;box-shadow:0 18px 50px rgba(0,0,0,.45);animation:ksup .28s ease-out}'+
+   '@keyframes ksup{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}@media(prefers-reduced-motion:reduce){#ks-nag .ks-card{animation:none}}'+
+   '#ks-nag .ks-ic{width:64px;height:64px;margin:0 auto 10px;border-radius:50%;display:grid;place-items:center;background:rgba(242,201,76,.16);border:2px solid #F2C94C;color:#F2C94C}'+
+   '#ks-nag h3{margin:0 0 6px;font-size:1.25rem}#ks-nag p{margin:0 0 12px;color:#D3DDD4;line-height:1.7}'+
+   '#ks-nag ul{list-style:none;margin:0 0 16px;padding:0;display:grid;gap:8px;text-align:start}'+
+   '#ks-nag li{display:flex;gap:10px;align-items:flex-start;background:rgba(255,255,255,.07);border-radius:14px;padding:10px 12px;line-height:1.55}'+
+   '#ks-nag li i{flex:none;font-style:normal;color:var(--gold,#F2C94C);font-weight:700}'+
+   '#ks-nag button{width:100%;min-height:52px;border-radius:16px;font:inherit;font-weight:700;font-size:1.05rem;cursor:pointer}'+
+   '#ks-nag .ks-go{background:#F2C94C;color:#1a1a1a;border:0;box-shadow:0 4px 0 rgba(0,0,0,.28)}'+
+   '#ks-nag .ks-later{margin-top:8px;background:transparent;color:#D3DDD4;border:0}'+
+   '#ks-nag button:focus-visible{outline:3px solid var(--gold,#F2C94C);outline-offset:2px}';
+  function showNag(){
+    if(document.getElementById('ks-nag'))return;
+    if(!document.getElementById('ks-nag-css')){var st=document.createElement('style');st.id='ks-nag-css';st.textContent=CSS;document.head.appendChild(st)}
+    function esc(x){return String(x).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+    var L3=[
+     ['يحمي الإعدادات وتغيير العمر وفتح الروابط','Protects settings, age changes and links','Protège les réglages, l’âge et les liens'],
+     ['تقرير أسبوعي بما تعلّمه طفلكم','Weekly report of what your child learned','Rapport hebdomadaire des apprentissages'],
+     ['حدّ يومي لوقت الاستخدام','A daily time limit','Une limite de temps quotidienne']];
+    var d=document.createElement('div');d.id='ks-nag';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');d.setAttribute('aria-labelledby','ks-nt');
+    d.innerHTML='<div class="ks-card"><div class="ks-ic"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg></div>'+
+     '<h3 id="ks-nt">'+esc(tt(['ركن الوالدين','Parents’ corner','Espace parents']))+'</h3>'+
+     '<p>'+esc(tt(['اضبطوا رمزًا سريًّا من 4 أرقام ليبقى تعلّم طفلكم آمنًا.','Set a secret 4-digit code to keep your child’s learning safe.','Définissez un code secret à 4 chiffres pour un apprentissage sûr.']))+'</p>'+
+     '<ul>'+L3.map(function(x){return '<li><i aria-hidden="true">✓</i><span>'+esc(tt(x))+'</span></li>'}).join('')+'</ul>'+
+     '<button type="button" class="ks-go">'+esc(tt(['اضبط الرمز الآن','Set the code now','Définir le code']))+'</button>'+
+     '<button type="button" class="ks-later">'+esc(tt(['لاحقًا','Later','Plus tard']))+'</button></div>';
+    document.body.appendChild(d);
+    var go=d.querySelector('.ks-go'),lt=d.querySelector('.ks-later');try{go.focus()}catch(e){}
+    function close(){try{d.remove()}catch(e){}}
+    lt.onclick=close;d.addEventListener('click',function(e){if(e.target===d)close()});
+    d.addEventListener('keydown',function(e){if(e.key==='Escape')close()});
+    go.onclick=function(){close();var b=document.createElement('button');b.dataset.act='par-open';b.hidden=true;document.body.appendChild(b);pass(function(){b.click()});b.remove()};
+  }
+
   /* 6) تنبيه لطيف لولي الأمر لضبط رمز الحماية (مرة واحدة) */
   function nag(){
     try{
       if(!S.kids||S.ppin||S.ppnag||!S.welcomed)return;
       if(document.getElementById('lesson')&&!document.getElementById('lesson').hidden)return;
       S.ppnag=1;save();
-      nfConfirm(tt(['للوالدين: هل تريدون ضبط رمز من 4 أرقام يحمي الإعدادات وتعديل العمر؟','Parents: set a 4-digit code that protects settings and the age?','Parents : définir un code à 4 chiffres qui protège les réglages et l’âge ?']),function(){
-        var b=document.createElement('button');b.dataset.act='par-open';b.hidden=true;document.body.appendChild(b);pass(function(){b.click()});b.remove();
-      });
+      showNag();
     }catch(e){}
   }
   var tries=0,iv=setInterval(function(){tries++;if(S.ppnag||S.ppin||tries>40)return clearInterval(iv);nag()},12000);
 })();
-
 
 /* 27: ركن الوالدين+ — ما تعلّمه الطفل هذا الأسبوع، شرح الخصوصية، مسح بيانات الجهاز */
 (function(){
@@ -17033,17 +17067,22 @@ window.NF_DOCS={"privacy.html": "<!doctype html><html lang=\"ar\" dir=\"rtl\"><h
     if(w.length){h+=w.slice(0,8).map(function(x){return '<div class="setrow"><span>'+esc2(x.t)+'</span><span class="muted">'+esc2(x.d.slice(5))+'</span></div>'}).join('');
       if(w.length>8)h+='<p class="muted" style="margin:6px 0 0">+'+(w.length-8)+'</p>'}
     else h+='<p class="muted" style="margin:6px 0 0">'+esc2(tt(['لا دروس مكتملة بعد هذا الأسبوع.','No completed lessons yet this week.','Aucune leçon terminée cette semaine.']))+'</p>';
-    h+='</div><div class="card pxtra" style="margin:12px 0"><b>'+esc2(tt(['الخصوصية','Privacy','Confidentialité']))+'</b><p class="muted" style="margin:6px 0 0">'+esc2(tt(
+    h+='</div>';return h;
+  }
+  function buildPriv(){
+    var h='<div class="card pxtra" style="margin:12px 0"><b>'+esc2(tt(['الخصوصية','Privacy','Confidentialité']))+'</b><p class="muted" style="margin:6px 0 0">'+esc2(tt(
       ['لا تُرسل أي بيانات عن طفلك إلى خادم: التقدّم والاسم المستعار محفوظان على هذا الجهاز فقط. لا إعلانات ولا حسابات ولا دردشة ولا موقع جغرافي. الصوت يُحمَّل من مواقع القرّاء دون إرسال معلومات عن الطفل.',
        'No data about your child is sent to any server: progress and nickname stay on this device only. No ads, accounts, chat or location. Audio streams from reciter sites without sending anything about the child.',
        'Aucune donnée sur votre enfant n’est envoyée à un serveur : la progression et le pseudo restent sur cet appareil. Pas de publicité, de compte, de chat ni de localisation. L’audio est diffusé sans rien transmettre sur l’enfant.']))+'</p>'+
-      '<button class="btn ghost" data-act="par-wipe" style="margin-top:10px">'+esc2(tt(['مسح بيانات هذا الجهاز','Erase this device’s data','Effacer les données de l’appareil']))+'</button></div>';
+      '<button class="btn ghost dng" data-act="par-wipe" style="margin-top:10px">'+esc2(tt(['مسح بيانات هذا الجهاز','Erase this device’s data','Effacer les données de l’appareil']))+'</button></div>';
     return h;
   }
   function inject(){
     var l=document.getElementById('lesson');if(!l||l.hidden||l.querySelector('.pxtra'))return;
     var sh=l.querySelector('[data-act="par-share"]');if(!sh)return;
-    sh.insertAdjacentHTML('beforebegin',build());
+    var grid=l.querySelector('div[style*="grid-template-columns"]');
+    if(grid)grid.insertAdjacentHTML('afterend',build());else sh.insertAdjacentHTML('beforebegin',build());
+    sh.insertAdjacentHTML('beforebegin',buildPriv());
   }
   new MutationObserver(function(){try{inject()}catch(e){}}).observe(document.getElementById('lesson')||document.body,{childList:true,subtree:true});
   document.addEventListener('click',function(e){
@@ -17052,6 +17091,45 @@ window.NF_DOCS={"privacy.html": "<!doctype html><html lang=\"ar\" dir=\"rtl\"><h
     var t=document.createElement('button');t.dataset.act='reset';t.hidden=true;document.body.appendChild(t);
     try{if(window.__nfPass)window.__nfPass(function(){t.click()});else t.click()}catch(x){}t.remove();
   },true);
+})();
+
+/* 28: تحسين مظهر ركن الوالدين — لوحة الرمز، رأس التقرير، أيام الأسبوع، تمييز اليوم */
+(function(){
+  function tt(a){try{return g3(a)}catch(e){return a[0]}}
+  var st=document.createElement('style');
+  st.textContent=
+   '#lesson [data-act="par-k"]{height:66px!important;font-size:1.55rem!important;font-weight:700;border-radius:20px!important;transition:transform .08s}'+
+   '#lesson [data-act="par-k"]:active{transform:scale(.94)}'+
+   '#lesson [data-act="par-k"]:focus-visible{outline:3px solid var(--gold);outline-offset:2px}'+
+   '.px-hd{margin:2px 0 14px;text-align:center}.px-hd h2{margin:0 0 4px}.px-hd .rng{color:var(--mut);font-size:.95rem}'+
+   '.px-sum{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}'+
+   '.px-sum div{background:var(--accent-soft,rgba(242,201,76,.14));border:1.5px solid var(--line);border-radius:16px;padding:10px 6px;text-align:center}'+
+   '.px-sum b{display:block;font-size:1.5rem;color:var(--gold)}.px-sum span{font-size:.8rem;color:var(--mut)}'+
+   '.px-cap{margin:14px 0 0;text-align:center;font-weight:700;font-size:.95rem}'+
+   '#lesson .lmain>div[style*="align-items:flex-end"]>div:last-child>div:not(small){box-shadow:0 0 0 2px rgba(242,201,76,.55)}'+
+   '#lesson .lmain>div[style*="align-items:flex-end"] small{font-size:.72rem}'+
+   '#lesson .pxtra b{font-size:1.02rem}'+
+   '#lesson .pxtra .setrow{padding:9px 0}';
+  document.head.appendChild(st);
+  var WD={ar:['أحد','إثنين','ثلاثاء','أربعاء','خميس','جمعة','سبت'],en:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],fr:['dim','lun','mar','mer','jeu','ven','sam']};
+  function lang(){var l=(document.documentElement.lang||'ar').slice(0,2);return WD[l]?l:'ar'}
+  function days(){var a=[],d=new Date();for(var i=6;i>=0;i--){var x=new Date();x.setDate(d.getDate()-i);a.push(x)}return a}
+  function enhance(){
+    var l=document.getElementById('lesson');if(!l||l.hidden)return;
+    var m=l.querySelector('.lmain');if(!m||m.dataset.px)return;
+    var h2=m.querySelector('h2.center');if(!h2||!m.querySelector('[data-act="par-share"]'))return;
+    m.dataset.px='1';
+    var ds=days(),W=WD[lang()],f=function(d){return d.getDate()};
+    var rng=ds[0].toLocaleDateString(lang()==='ar'?'ar-u-nu-latn':lang(),{day:'numeric',month:'short'})+' – '+ds[6].toLocaleDateString(lang()==='ar'?'ar-u-nu-latn':lang(),{day:'numeric',month:'short'});
+    var hd=document.createElement('div');hd.className='px-hd';
+    hd.innerHTML='<h2>'+h2.textContent+'</h2><div class="rng">'+rng+'</div>';
+    h2.replaceWith(hd);
+    /* عناوين المخططات وأسماء الأيام */
+    var ch=[].slice.call(m.querySelectorAll(':scope>div[style*="align-items:flex-end"]'));
+    if(ch[0]){var c=document.createElement('p');c.className='px-cap';c.textContent=tt(['النقاط اليومية','Daily points','Points par jour']);ch[0].before(c)}
+    ch.forEach(function(box){[].slice.call(box.querySelectorAll('small.muted')).forEach(function(sm,i){if(ds[i])sm.textContent=W[ds[i].getDay()]})});
+  }
+  new MutationObserver(function(){try{enhance()}catch(e){}}).observe(document.getElementById('lesson')||document.body,{childList:true,subtree:true});
 })();
 
 </script></body></html>
