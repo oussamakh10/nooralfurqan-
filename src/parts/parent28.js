@@ -13,6 +13,13 @@
    '.px-cap{margin:14px 0 0;text-align:center;font-weight:700;font-size:.95rem}'+
    '#lesson .lmain>div[style*="align-items:flex-end"]>div:last-child>div:not(small){box-shadow:0 0 0 2px rgba(242,201,76,.55)}'+
    '#lesson .lmain>div[style*="align-items:flex-end"] small{font-size:.72rem}'+
+   '.px-card{background:var(--surface,rgba(255,255,255,.06));border:1.5px solid var(--line);border-radius:20px;padding:14px 12px 8px;margin:12px 0}'+
+   '.px-card .px-cap{margin:0 0 4px;text-align:start;font-size:1rem}.px-card>div[style*="align-items:flex-end"]{margin:6px 0 4px!important}'+
+   '.px-lead{margin:0 0 6px;padding:12px 14px;border-radius:18px;text-align:center;line-height:1.9;font-weight:700;background:linear-gradient(135deg,rgba(242,201,76,.22),rgba(46,155,99,.18));border:1.5px solid rgba(242,201,76,.35)}'+
+   '#lesson .lmain .stat{position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;padding:14px 8px 12px;border-radius:18px;border:1.5px solid var(--line)}'+
+   '#lesson .lmain .stat .px-ic{font-size:1.35rem;line-height:1;margin-bottom:2px}'+
+   '#lesson .lmain .stat b{font-size:1.7rem}#lesson .lmain .stat span:not(.px-ic){font-size:.85rem;opacity:.85}'+
+   '#lesson .lmain .card{border-radius:20px}'+
    '#lesson .pxtra b{font-size:1.02rem}'+
    '#lesson .pxtra .setrow{padding:9px 0}';
   document.head.appendChild(st);
@@ -29,10 +36,25 @@
     var hd=document.createElement('div');hd.className='px-hd';
     hd.innerHTML='<h2>'+h2.textContent+'</h2><div class="rng">'+rng+'</div>';
     h2.replaceWith(hd);
-    /* عناوين المخططات وأسماء الأيام */
+    /* مخططات داخل بطاقات بعناوين وأسماء أيام */
     var ch=[].slice.call(m.querySelectorAll(':scope>div[style*="align-items:flex-end"]'));
-    if(ch[0]){var c=document.createElement('p');c.className='px-cap';c.textContent=tt(['النقاط اليومية','Daily points','Points par jour']);ch[0].before(c)}
-    ch.forEach(function(box){[].slice.call(box.querySelectorAll('small.muted')).forEach(function(sm,i){if(ds[i])sm.textContent=W[ds[i].getDay()]})});
+    var caps=[tt(['النقاط اليومية','Daily points','Points par jour']),tt(['الدقائق اليومية','Daily minutes','Minutes par jour'])];
+    var old2=m.querySelector(':scope>p.muted.center');if(old2)old2.remove();
+    ch.forEach(function(box,k){
+      [].slice.call(box.querySelectorAll('small.muted')).forEach(function(sm,i){if(ds[i])sm.textContent=W[ds[i].getDay()]});
+      var card=document.createElement('div');card.className='px-card';
+      var c=document.createElement('p');c.className='px-cap';c.textContent=(k?'⏱️ ':'⭐ ')+caps[k];
+      box.before(card);card.appendChild(c);card.appendChild(box);
+    });
+    /* بطاقات الإحصاءات: أيقونات + جملة ملخّص */
+    var IC=['📅','⭐','✅','🎯','⏱️','🔥'],sts=[].slice.call(m.querySelectorAll('.stat'));
+    sts.forEach(function(el,i){if(IC[i]&&!el.querySelector('.px-ic')){var ic=document.createElement('span');ic.className='px-ic';ic.setAttribute('aria-hidden','true');ic.textContent=IC[i];el.insertBefore(ic,el.firstChild)}});
+    if(sts.length>=6){
+      var v=function(i){var b=sts[i].querySelector('b');return b?b.textContent:'0'};
+      var lead=document.createElement('p');lead.className='px-lead';
+      lead.textContent=tt(['هذا الأسبوع: '+v(1)+' نقطة في '+v(4)+' دقيقة، وأيام النشاط '+v(0)+'.','This week: '+v(1)+' points in '+v(4)+' min, active days '+v(0)+'.','Cette semaine : '+v(1)+' points en '+v(4)+' min, jours actifs '+v(0)+'.']);
+      hd.after(lead);
+    }
   }
   new MutationObserver(function(){try{enhance()}catch(e){}}).observe(document.getElementById('lesson')||document.body,{childList:true,subtree:true});
 })();

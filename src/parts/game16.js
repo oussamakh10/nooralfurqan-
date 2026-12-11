@@ -34,7 +34,6 @@
   function hub(){
     var wk=weekInfo();
     ov.innerHTML=top(tt(['ألعاب وتحدّيات','Games & challenges','Jeux et défis']))+
-     '<button class="gm-b pri" data-gm="match">'+E(tt(['طابق الصورة بالاسم','Match picture to name','Associer image et nom']))+'</button>'+
      '<button class="gm-b pri" data-gm="order">'+E(tt(['رتّب أحداث القصة','Order the story events','Remettre les événements dans l’ordre']))+'</button>'+
      '<button class="gm-b" data-gm="fam">'+E(tt(['تحدّي العائلة (جهاز واحد)','Family challenge (one device)','Défi en famille (un appareil)']))+'<small style="opacity:.7;font-weight:600"> · '+E(tt(['هذا الأسبوع ','This week ','Cette semaine ']))+wk.n+'/3</small></button>'+
      '<p class="muted" style="text-align:center;margin:8px 0">'+E(tt(['أول لعبة كل يوم تمنحك 10 نقاط.','The first game each day gives 10 points.','Le premier jeu du jour donne 10 points.']))+'</p>';
