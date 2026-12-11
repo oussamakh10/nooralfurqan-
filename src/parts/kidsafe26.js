@@ -11,8 +11,8 @@
     else try{toast(tt(['غير صحيح','Incorrect','Incorrect']))}catch(e){}
   }
   /* بوابة الكبار: رمز الوالدين إن وُجد، وإلا سؤال ضرب لا يحلّه الصغار غالبًا */
-  function gate(ok){
-    if(!S.kids||PASS){ok();return}
+  function gate(ok,force){
+    if((!S.kids&&!force)||PASS){ok();return}
     if(Date.now()<LOCK){try{toast(tt(['انتظر قليلًا ثم أعد المحاولة.','Please wait a moment.','Patientez un instant.']))}catch(e){}return}
     if(S.ppin&&window.__nfHp){
       nfPrompt(tt(['للوالدين فقط: أدخل الرمز','Parents only: enter the code','Réservé aux parents : entrez le code']),'',function(v){

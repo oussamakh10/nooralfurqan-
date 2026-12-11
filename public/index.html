@@ -14193,7 +14193,7 @@ window.NF_DOCS={"privacy.html": "<!doctype html><html lang=\"ar\" dir=\"rtl\"><h
 /* 22: رحلة البداية الموحّدة — ترحيب + موافقة + أسئلة + ملخص، بقيادة الهدهد وبتصميم واحد */
 (function(){
   function tt(a){try{return g3(a)}catch(e){return a[0]}}
-  var STEPS=['hi','try','name','age','goal','lvl','mins','rem','end'];
+  var STEPS=['hi','try','name','age','parent','goal','lvl','mins','rem','end'];
   var W={step:'hi',a:{},edit:false,hist:[]};
   var TM=0,BT=0;
   function rm(){try{return !!S.rm||matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){return false}}
@@ -14296,6 +14296,7 @@ window.NF_DOCS={"privacy.html": "<!doctype html><html lang=\"ar\" dir=\"rtl\"><h
     if(step==='hi')return tt(['السلام عليكم! أنا الهدهد، رفيقك في هذه الرحلة. سأرافقك خطوة بخطوة.','Peace be upon you! I am the Hoopoe, your companion on this journey. I will be with you every step.','Salam ! Je suis le Hudhud, votre compagnon de route. Je serai là à chaque pas.']);
     if(step==='end'){var n=nm();return tt(['رائع'+(n?' يا '+n:'')+'! جهّزتُ لك مسارك، وهذا ملخّصه.','Wonderful'+(n?', '+n:'')+'! Your path is ready, here is the summary.','Magnifique'+(n?', '+n:'')+' ! Votre parcours est prêt, voici le résumé.'])}
     if(step==='try')return tSay();
+    if(step==='parent')return tt(['أحتاج وليّ أمرك لحظة، فهو من يحمي رحلتك.','I need a parent for a moment — they keep your journey safe.','Il me faut un parent un instant : il protège ton parcours.']);
     if(step==='name'&&W.t&&W.t.done)return tt(['ما شاء الله! أجبتَ عن '+W.t.ok+' من 3. الآن عرّفني بنفسك: ما اسمك؟','Wonderful! You got '+W.t.ok+' of 3. Now tell me about you: what is your name?','Magnifique ! '+W.t.ok+' sur 3. Maintenant, présentez-vous : quel est votre prénom ?']);
     return tt(Q[step].say);
   }
@@ -14330,6 +14331,9 @@ window.NF_DOCS={"privacy.html": "<!doctype html><html lang=\"ar\" dir=\"rtl\"><h
     }else if(s==='try'){
       body=tBody();var tt0=tState();
       foot='<button class="wl-cta" data-wl="next"'+(tt0.sel==null?' disabled':'')+'>'+esc(tt0.sel==null?tt(['اختر إجابة','Pick an answer','Choisissez']):(tt0.i>=TRY.length-1?tt(['أنهيتُ التجربة','Finish the taster','Terminer']):tt(['التالي','Next','Suivant'])))+'</button><button class="wl-sec" data-wl="skip">'+esc(tt(['تخطَّ التجربة','Skip the taster','Passer']))+'</button>';
+    }else if(s==='parent'){
+      body='<div class="wl-title"><div class="wl-h" role="heading" aria-level="2">'+esc(tt(['سلّم الهاتف لولي الأمر','Hand the phone to a parent','Passez le téléphone à un parent']))+'</div><p>'+esc(tt(['هذه الخطوة للكبار: اضبطوا رمزًا من 4 أرقام يحمي إعدادات طفلكم وعمره والروابط. ثم يعود الهاتف إلى الطفل.','This step is for adults: set a 4-digit code that protects your child’s settings, age and links. Then hand the phone back.','Cette étape est pour les adultes : définissez un code à 4 chiffres qui protège les réglages, l’âge et les liens. Puis rendez le téléphone à l’enfant.']))+'</p></div>';
+      foot='<button class="wl-cta" data-wl="parent">'+esc(tt(['أنا ولي الأمر — اضبط الرمز','I am a parent — set the code','Je suis parent — définir le code']))+'</button><button class="wl-sec" data-wl="skip">'+esc(tt(['ليس الآن','Not now','Pas maintenant']))+'</button>';
     }else if(end){
       body=summary();
       foot='<button class="wl-cta" data-wl="finish">'+esc(ctaEnd())+'</button><button class="wl-sec" data-wl="explore">'+esc(tt(['أستكشف التطبيق أولًا','Explore the app first','Explorer d’abord']))+'</button>';
@@ -14371,7 +14375,9 @@ window.NF_DOCS={"privacy.html": "<!doctype html><html lang=\"ar\" dir=\"rtl\"><h
   function after(step){
     var i=STEPS.indexOf(step);
     if(W.edit&&step==='mins')return 'save';
-    return STEPS[i+1];
+    var nx=STEPS[i+1];
+    if(nx==='parent'&&(W.edit||!(+W.a.age>0&&+W.a.age<13)))nx=STEPS[i+2];
+    return nx;
   }
   function next(){
     if(W.step==='hi'){
@@ -14447,6 +14453,7 @@ window.NF_DOCS={"privacy.html": "<!doctype html><html lang=\"ar\" dir=\"rtl\"><h
     var a=b.dataset.wl;
     if(a==='next')next();
     else if(a==='skip'){if(W.step==='try'){go('name');return}collect();var n=after(W.step);if(n==='save')commit(true);else go(n)}
+    else if(a==='parent'){if(window.nfParentGate)window.nfParentGate(function(){var b=document.createElement('button');b.dataset.act='par-open';b.hidden=true;document.body.appendChild(b);window.__nfPass?window.__nfPass(function(){b.click()}):b.click();b.remove();var n=0,iv=setInterval(function(){n++;var l=document.getElementById('lesson');if(n>3&&(!l||l.hidden)||n>7200){clearInterval(iv);if(W.step==='parent'){if(S.ppin)go(after('parent'));else render()}}},400)},true)}
     else if(a==='quick'){collect();if(W.a.goal==null)W.a.goal='learn';if(W.a.lvl==null)W.a.lvl='b';if(W.a.mins==null)W.a.mins=10;if(W.a.rem==null)W.a.rem='none';go('end')}
     else if(a==='back')back();
     else if(a==='finish')finish(false);
@@ -16905,8 +16912,8 @@ window.NF_DOCS={"privacy.html": "<!doctype html><html lang=\"ar\" dir=\"rtl\"><h
     else try{toast(tt(['غير صحيح','Incorrect','Incorrect']))}catch(e){}
   }
   /* بوابة الكبار: رمز الوالدين إن وُجد، وإلا سؤال ضرب لا يحلّه الصغار غالبًا */
-  function gate(ok){
-    if(!S.kids||PASS){ok();return}
+  function gate(ok,force){
+    if((!S.kids&&!force)||PASS){ok();return}
     if(Date.now()<LOCK){try{toast(tt(['انتظر قليلًا ثم أعد المحاولة.','Please wait a moment.','Patientez un instant.']))}catch(e){}return}
     if(S.ppin&&window.__nfHp){
       nfPrompt(tt(['للوالدين فقط: أدخل الرمز','Parents only: enter the code','Réservé aux parents : entrez le code']),'',function(v){
