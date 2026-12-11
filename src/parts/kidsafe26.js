@@ -26,6 +26,7 @@
   }
   window.nfParentGate=gate;
   function pass(fn){var p=PASS;PASS=true;try{return fn()}finally{PASS=p}}
+  window.__nfPass=pass;
 
   /* 1) إجراءات حسّاسة تُحمى في وضع الأطفال */
   var GUARD='[data-act="prof-edit"],[data-act="reset"],[data-act="fb-del"],[data-act="fb-out"],[data-act="prog-import"],[data-act="par-open"]';
