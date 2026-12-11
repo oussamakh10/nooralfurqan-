@@ -19,9 +19,9 @@
         if(window.__nfHp(String(v||''))===S.ppin){FAIL=0;ok()}else bad();
       },opts());return;
     }
-    var a=13+rnd(7),c=4+rnd(6);
-    nfPrompt(tt(['للوالدين فقط: كم ناتج '+a+' × '+c+' ؟','Parents only: what is '+a+' × '+c+'?','Réservé aux parents : combien font '+a+' × '+c+' ?']),'',function(v){
-      if(+v===a*c){FAIL=0;ok()}else bad();
+    var a=17+rnd(13),c=4+rnd(6),d=11+rnd(30),q=a+' × '+c+' + '+d,r=a*c+d;
+    nfPrompt(tt(['للوالدين فقط: كم ناتج '+q+' ؟','Parents only: what is '+q+'?','Réservé aux parents : combien font '+q+' ?']),'',function(v){
+      if(+v===r){FAIL=0;ok()}else bad();
     },opts());
   }
   window.nfParentGate=gate;
@@ -132,7 +132,7 @@
     function close(){try{d.remove()}catch(e){}}
     lt.onclick=close;d.addEventListener('click',function(e){if(e.target===d)close()});
     d.addEventListener('keydown',function(e){if(e.key==='Escape')close()});
-    go.onclick=function(){close();var b=document.createElement('button');b.dataset.act='par-open';b.hidden=true;document.body.appendChild(b);pass(function(){b.click()});b.remove()};
+    go.onclick=function(){close();var b=document.createElement('button');b.dataset.act='par-open';b.hidden=true;document.body.appendChild(b);b.click();b.remove()};
   }
 
   /* 6) تنبيه لطيف لولي الأمر لضبط رمز الحماية (مرة واحدة) */
