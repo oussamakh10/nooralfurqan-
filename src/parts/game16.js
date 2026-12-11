@@ -155,7 +155,7 @@
   function card(){
     var h=document.querySelector('.hm-hero');if(!h||!h.parentNode||document.querySelector('.gm-card'))return;css();
     var b=document.createElement('button');b.className='gm-card';b.setAttribute('data-gm','open');
-    b.innerHTML='<i aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="11" rx="3"/><path d="M8 10v5M5.500 12.500h5M16 11.500h.01M18.500 14h.01"/></svg></i><div style="flex:1;min-width:0"><b>'+E(tt(['ألعاب وتحدّيات','Games & challenges','Jeux et défis']))+'</b><span>'+E(tt(['اسمع وانظر، رتّب، الآداب، وتحدّي العائلة','Listen, order, manners & family challenge','Écoute, ordre, manières et défi en famille']))+'</span></div>';
+    b.innerHTML='<i aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="11" rx="3"/><path d="M8 10v5M5.500 12.500h5M16 11.500h.01M18.500 14h.01"/></svg></i><div style="flex:1;min-width:0"><b>'+E(tt(['ألعاب وتحدّيات','Games & challenges','Jeux et défis']))+'</b><span>'+E(tt(['رتّب القصة وتحدَّ عائلتك','Order the story, challenge your family','Histoire en ordre et défi en famille']))+'</span></div>';
     h.parentNode.insertBefore(b,h.nextSibling);
   }
   var r=0;new MutationObserver(function(){if(r)return;r=requestAnimationFrame(function(){r=0;try{card()}catch(e){}})}).observe(document.body,{childList:true,subtree:true});

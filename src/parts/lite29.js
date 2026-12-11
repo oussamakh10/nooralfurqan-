@@ -2,6 +2,7 @@
 (function(){
   var st=document.createElement('style');
   st.textContent='.sn-card,.mn-card{display:none!important}'+
+   'body:not(.kids) .kq-card,body:not(.kids) [data-d17="kq-card"],body:not(.kids) .gm-ov [data-sn],body:not(.kids) .gm-ov [data-mn]{display:none!important}'+
    'body.kids [data-go="shop"],body.kids .shopchip,body.kids .shopit{display:none!important}';
   document.head.appendChild(st);
   document.addEventListener('click',function(e){
@@ -13,6 +14,7 @@
   var nofb=false;
   try{fetch('firebase-config.json',{cache:'no-store'}).then(function(r){nofb=!r.ok;hide()}).catch(function(){nofb=true;hide()})}catch(e){nofb=true}
   function hide(){
+    if(!document.body.classList.contains('kids'))[].forEach.call(document.querySelectorAll('[data-set="kids"]'),function(b){var r=b.closest('.setrow')||b;r.style.display='none'});
     if(!nofb||(window.claude&&claude.use))return;
     [].forEach.call(document.querySelectorAll('[data-act="acct-link"]'),function(b){var r=b.closest('.setrow')||b;if(r.style.display!=='none'){r.style.display='none';var p=r.nextElementSibling;if(p&&p.tagName==='P')p.style.display='none'}var q=r.previousElementSibling;if(q&&q.tagName==='P'&&/الربط|حسابك|account/i.test(q.textContent))q.style.display='none'});
     [].forEach.call(document.querySelectorAll('.arow'),function(r){var sp=r.querySelector('span');if(sp&&/^(الحساب|Account|Compte)$/.test(sp.textContent.trim()))r.style.display='none'});
