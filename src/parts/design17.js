@@ -31,7 +31,7 @@
   '.hp-happy{animation:bob 3.4s ease-in-out infinite!important}'+
   '@media (prefers-reduced-motion:reduce){.hmt{transition:none}}';
   function css(){if(document.getElementById('d17css'))return;var s=document.createElement('style');s.id='d17css';s.textContent=CSS;document.head.appendChild(s)}
-  var MAP=[['.gm-card','first'],['.kq-card','last'],['.mn-card','last']];
+  var MAP=[['.gm-card','first'],['.kq-card','last']];
   function tiles(){
     var q=document.querySelector('.hm-quick');if(!q||!q.parentNode)return;
     css();
@@ -49,7 +49,7 @@
       var ti=t.querySelector('i');if(ic&&ti.innerHTML!==ic.innerHTML)ti.innerHTML=ic.innerHTML;
       /* عنوان أقصر للبطاقات داخل الشبكة */
       var G=function(x){try{return g3(x)}catch(e){return x[0]}};
-      var short={'gm-card':G(['تحدّي العائلة','Family challenge','Défi famille']),'kq-card':G(['تلاوة الأطفال','Kids recitation','Récitation enfants']),'mn-card':G(['ركن الآداب','Manners corner','Coin des manières'])}[key]||title;
+      var short={'gm-card':G(['ألعاب وتحدّيات','Games & challenges','Jeux et défis']),'kq-card':G(['تلاوة الأطفال','Kids recitation','Récitation enfants']),'mn-card':G(['ركن الآداب','Manners corner','Coin des manières'])}[key]||title;
       if(t.querySelector('b').textContent!==short)t.querySelector('b').textContent=short;
       var parts=sub.split('·'),last=parts[parts.length-1].trim();
       var sm=key==='gm-card'?sub:(last||sub);

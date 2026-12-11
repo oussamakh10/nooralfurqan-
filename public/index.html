@@ -15916,6 +15916,8 @@ window.NF_DOCS={"privacy.html": "<!doctype html><html lang=\"ar\" dir=\"rtl\"><h
     var wk=weekInfo();
     ov.innerHTML=top(tt(['ألعاب وتحدّيات','Games & challenges','Jeux et défis']))+
      '<button class="gm-b pri" data-gm="order">'+E(tt(['رتّب أحداث القصة','Order the story events','Remettre les événements dans l’ordre']))+'</button>'+
+     '<button class="gm-b pri" data-sn="open">👂 '+E(tt(['اسمع وانظر','Listen & look','Écoute et regarde']))+'</button>'+
+     '<button class="gm-b pri" data-mn="open">🤝 '+E(tt(['ركن الآداب','Manners corner','Coin des bonnes manières']))+'</button>'+
      '<button class="gm-b" data-gm="fam">'+E(tt(['تحدّي العائلة (جهاز واحد)','Family challenge (one device)','Défi en famille (un appareil)']))+'<small style="opacity:.7;font-weight:600"> · '+E(tt(['هذا الأسبوع ','This week ','Cette semaine ']))+wk.n+'/3</small></button>'+
      '<p class="muted" style="text-align:center;margin:8px 0">'+E(tt(['أول لعبة كل يوم تمنحك 10 نقاط.','The first game each day gives 10 points.','Le premier jeu du jour donne 10 points.']))+'</p>';
   }
@@ -16034,7 +16036,7 @@ window.NF_DOCS={"privacy.html": "<!doctype html><html lang=\"ar\" dir=\"rtl\"><h
   function card(){
     var h=document.querySelector('.hm-hero');if(!h||!h.parentNode||document.querySelector('.gm-card'))return;css();
     var b=document.createElement('button');b.className='gm-card';b.setAttribute('data-gm','open');
-    b.innerHTML='<i aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="11" rx="3"/><path d="M8 10v5M5.500 12.500h5M16 11.500h.01M18.500 14h.01"/></svg></i><div style="flex:1;min-width:0"><b>'+E(tt(['ألعاب وتحدّي العائلة','Games & family challenge','Jeux et défi en famille']))+'</b><span>'+E(tt(['طابق ورتّب وتنافسوا معًا','Match, order and compete together','Associez, ordonnez et jouez ensemble']))+'</span></div>';
+    b.innerHTML='<i aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="11" rx="3"/><path d="M8 10v5M5.500 12.500h5M16 11.500h.01M18.500 14h.01"/></svg></i><div style="flex:1;min-width:0"><b>'+E(tt(['ألعاب وتحدّيات','Games & challenges','Jeux et défis']))+'</b><span>'+E(tt(['اسمع وانظر، رتّب، الآداب، وتحدّي العائلة','Listen, order, manners & family challenge','Écoute, ordre, manières et défi en famille']))+'</span></div>';
     h.parentNode.insertBefore(b,h.nextSibling);
   }
   var r=0;new MutationObserver(function(){if(r)return;r=requestAnimationFrame(function(){r=0;try{card()}catch(e){}})}).observe(document.body,{childList:true,subtree:true});
@@ -16073,7 +16075,7 @@ window.NF_DOCS={"privacy.html": "<!doctype html><html lang=\"ar\" dir=\"rtl\"><h
   '.hp-happy{animation:bob 3.4s ease-in-out infinite!important}'+
   '@media (prefers-reduced-motion:reduce){.hmt{transition:none}}';
   function css(){if(document.getElementById('d17css'))return;var s=document.createElement('style');s.id='d17css';s.textContent=CSS;document.head.appendChild(s)}
-  var MAP=[['.gm-card','first'],['.kq-card','last'],['.mn-card','last']];
+  var MAP=[['.gm-card','first'],['.kq-card','last']];
   function tiles(){
     var q=document.querySelector('.hm-quick');if(!q||!q.parentNode)return;
     css();
@@ -16091,7 +16093,7 @@ window.NF_DOCS={"privacy.html": "<!doctype html><html lang=\"ar\" dir=\"rtl\"><h
       var ti=t.querySelector('i');if(ic&&ti.innerHTML!==ic.innerHTML)ti.innerHTML=ic.innerHTML;
       /* عنوان أقصر للبطاقات داخل الشبكة */
       var G=function(x){try{return g3(x)}catch(e){return x[0]}};
-      var short={'gm-card':G(['تحدّي العائلة','Family challenge','Défi famille']),'kq-card':G(['تلاوة الأطفال','Kids recitation','Récitation enfants']),'mn-card':G(['ركن الآداب','Manners corner','Coin des manières'])}[key]||title;
+      var short={'gm-card':G(['ألعاب وتحدّيات','Games & challenges','Jeux et défis']),'kq-card':G(['تلاوة الأطفال','Kids recitation','Récitation enfants']),'mn-card':G(['ركن الآداب','Manners corner','Coin des manières'])}[key]||title;
       if(t.querySelector('b').textContent!==short)t.querySelector('b').textContent=short;
       var parts=sub.split('·'),last=parts[parts.length-1].trim();
       var sm=key==='gm-card'?sub:(last||sub);
@@ -17266,6 +17268,29 @@ window.NF_DOCS={"privacy.html": "<!doctype html><html lang=\"ar\" dir=\"rtl\"><h
     ref.parentNode.insertBefore(b,ref.nextSibling);
   }
   var r=0;new MutationObserver(function(){if(r)return;r=requestAnimationFrame(function(){r=0;try{card()}catch(e){}})}).observe(document.body,{childList:true,subtree:true});
+})();
+
+
+/* 29: تبسيط — مدخل ألعاب واحد، والمتجر مخفي في وضع الأطفال فقط */
+(function(){
+  var st=document.createElement('style');
+  st.textContent='.sn-card,.mn-card{display:none!important}'+
+   'body.kids [data-go="shop"],body.kids .shopchip,body.kids .shopit{display:none!important}';
+  document.head.appendChild(st);
+  document.addEventListener('click',function(e){
+    var b=e.target.closest&&e.target.closest('[data-go="shop"]');
+    if(b&&document.body.classList.contains('kids')){e.preventDefault();e.stopPropagation();e.stopImmediatePropagation()}
+  },true);
+  addEventListener('hashchange',function(){try{if(S.kids&&/shop/.test(location.hash))location.hash='#home'}catch(e){}});
+  /* بلا Firebase (الحالة الآن): أخفِ ربط الحساب لأنه غير مفعّل */
+  var nofb=false;
+  try{fetch('firebase-config.json',{cache:'no-store'}).then(function(r){nofb=!r.ok;hide()}).catch(function(){nofb=true;hide()})}catch(e){nofb=true}
+  function hide(){
+    if(!nofb||(window.claude&&claude.use))return;
+    [].forEach.call(document.querySelectorAll('[data-act="acct-link"]'),function(b){var r=b.closest('.setrow')||b;if(r.style.display!=='none'){r.style.display='none';var p=r.nextElementSibling;if(p&&p.tagName==='P')p.style.display='none'}var q=r.previousElementSibling;if(q&&q.tagName==='P'&&/الربط|حسابك|account/i.test(q.textContent))q.style.display='none'});
+    [].forEach.call(document.querySelectorAll('.arow'),function(r){var sp=r.querySelector('span');if(sp&&/^(الحساب|Account|Compte)$/.test(sp.textContent.trim()))r.style.display='none'});
+  }
+  var q=0;new MutationObserver(function(){if(q)return;q=requestAnimationFrame(function(){q=0;try{hide()}catch(e){}})}).observe(document.body,{childList:true,subtree:true});
 })();
 
 </script></body></html>

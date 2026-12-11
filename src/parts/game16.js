@@ -35,6 +35,8 @@
     var wk=weekInfo();
     ov.innerHTML=top(tt(['ألعاب وتحدّيات','Games & challenges','Jeux et défis']))+
      '<button class="gm-b pri" data-gm="order">'+E(tt(['رتّب أحداث القصة','Order the story events','Remettre les événements dans l’ordre']))+'</button>'+
+     '<button class="gm-b pri" data-sn="open">👂 '+E(tt(['اسمع وانظر','Listen & look','Écoute et regarde']))+'</button>'+
+     '<button class="gm-b pri" data-mn="open">🤝 '+E(tt(['ركن الآداب','Manners corner','Coin des bonnes manières']))+'</button>'+
      '<button class="gm-b" data-gm="fam">'+E(tt(['تحدّي العائلة (جهاز واحد)','Family challenge (one device)','Défi en famille (un appareil)']))+'<small style="opacity:.7;font-weight:600"> · '+E(tt(['هذا الأسبوع ','This week ','Cette semaine ']))+wk.n+'/3</small></button>'+
      '<p class="muted" style="text-align:center;margin:8px 0">'+E(tt(['أول لعبة كل يوم تمنحك 10 نقاط.','The first game each day gives 10 points.','Le premier jeu du jour donne 10 points.']))+'</p>';
   }
@@ -153,7 +155,7 @@
   function card(){
     var h=document.querySelector('.hm-hero');if(!h||!h.parentNode||document.querySelector('.gm-card'))return;css();
     var b=document.createElement('button');b.className='gm-card';b.setAttribute('data-gm','open');
-    b.innerHTML='<i aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="11" rx="3"/><path d="M8 10v5M5.500 12.500h5M16 11.500h.01M18.500 14h.01"/></svg></i><div style="flex:1;min-width:0"><b>'+E(tt(['ألعاب وتحدّي العائلة','Games & family challenge','Jeux et défi en famille']))+'</b><span>'+E(tt(['طابق ورتّب وتنافسوا معًا','Match, order and compete together','Associez, ordonnez et jouez ensemble']))+'</span></div>';
+    b.innerHTML='<i aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="11" rx="3"/><path d="M8 10v5M5.500 12.500h5M16 11.500h.01M18.500 14h.01"/></svg></i><div style="flex:1;min-width:0"><b>'+E(tt(['ألعاب وتحدّيات','Games & challenges','Jeux et défis']))+'</b><span>'+E(tt(['اسمع وانظر، رتّب، الآداب، وتحدّي العائلة','Listen, order, manners & family challenge','Écoute, ordre, manières et défi en famille']))+'</span></div>';
     h.parentNode.insertBefore(b,h.nextSibling);
   }
   var r=0;new MutationObserver(function(){if(r)return;r=requestAnimationFrame(function(){r=0;try{card()}catch(e){}})}).observe(document.body,{childList:true,subtree:true});
