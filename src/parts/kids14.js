@@ -81,6 +81,7 @@
   document.addEventListener('click',function(e){
     var b=e.target.closest&&e.target.closest('[data-set="kids"]');
     if(!b||!S.kids)return;
+    if(window.nfParentGate){e.stopPropagation();e.preventDefault();window.nfParentGate(function(){S.kids=false;save();applyTheme();openSettings()});return}
     e.stopPropagation();e.preventDefault();
     if(S.ppin&&window.__nfHp){
       nfPrompt(tt(['أدخل رمز الوالدين','Enter the parents’ code','Entrez le code parents']),'',function(v){

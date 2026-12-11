@@ -10,7 +10,7 @@
   function running(){return !!document.getElementById('wl')}
 
   var Q={
-    name:{say:['ما اسمك؟ أحبّ أن أناديك به.','What is your name? I would love to call you by it.','Comment vous appelez-vous ? J’aimerais vous appeler par votre prénom.']},
+    name:{say:['ما اسمك؟ يكفي اسم مستعار، ولا تكتب اسمك الكامل.','What is your name? A nickname is enough; no need for your full name.','Comment vous appelez-vous ? Un pseudo suffit, pas besoin de votre nom complet.']},
     age:{say:['كم عمرك؟ أضبط لك الواجهة المناسبة، وللصغار وضع آمن خاص.','How old are you? I set the right look for you, with a safe mode for kids.','Quel âge avez-vous ? J’adapte l’interface, avec un mode sûr pour les enfants.']},
     goal:{say:['ما هدفك الأول؟ يمكنك تغييره لاحقًا.','What is your first goal? You can change it later.','Quel est votre premier objectif ? Vous pourrez le changer.'],
       o:[['learn','🎓',['أتعلّم الأساسيات','Learn the basics','Apprendre les bases'],['دروس قصيرة خطوة بخطوة','Short step-by-step lessons','Leçons courtes pas à pas']],
