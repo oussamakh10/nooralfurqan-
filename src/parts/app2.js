@@ -186,8 +186,8 @@ function nextLesson(){
 }
 function confetti(){
   const cols=['var(--gold)','var(--accent)','var(--c2)','var(--c4)','var(--flame)'];let h='';
-  for(let i=0;i<26;i++)h+='<span class="conf" style="left:'+(Math.random()*100)+'vw;background:'+cols[i%5]+';animation-delay:'+(Math.random()*.6)+'s"></span>';
-  const d=document.createElement('div');d.innerHTML=h;document.body.appendChild(d);setTimeout(function(){d.remove()},3500);
+  for(let i=0;i<26;i++)h+='<span class="conf" style="left:'+(2+Math.random()*90)+'vw;background:'+cols[i%5]+';animation-delay:'+(Math.random()*.6)+'s"></span>';
+  const d=document.createElement('div');d.style.cssText='position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:40';d.innerHTML=h;document.body.appendChild(d);setTimeout(function(){d.remove()},3500);
 }
 function finishLesson(){
   const rev=L.review||L.hifzTest;
