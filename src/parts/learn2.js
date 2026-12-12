@@ -61,7 +61,7 @@
     if(!pts.length)qs.slice(0,3).forEach(function(q){pts.push(strip(q.q))});
     const types={};qs.forEach(function(q){types[q.t||'mc']=1});
     if(l.id===(window.NF_INTRO2||'a1')){
-      const ttl=p.u?p.u.title:'',st=[['❓',N(qs.length)+' أسئلة'],['⏱️',N(mins(qs.length))+' دقائق'],['❤️',N(S.kids?99:5)+' قلوب']],tint=['#1F7A6B','#C8962E','#B8572E'];
+      const ttl=p.u?p.u.title:'',st=[['❓',N(qs.length)+' أسئلة'],['⏱️',N(mins(qs.length))+' دقائق'],['❤️',N(S.kids?99:5)+' قلوب']],tint=['#2A7F73','#BF9334','#B5603A'];
       $('#lesson').innerHTML='<div class="ltop li2-top"><button class="xbtn" data-act="leave" aria-label="رجوع">'+IC.x+'</button></div>'+
         '<div class="lmain li-main li2"><div class="li2-sky"><svg viewBox="0 0 390 150" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><g fill="#FFF3C4"><circle cx="40" cy="30" r="1.6" class="tw"/><circle cx="120" cy="60" r="1.2" class="tw"/><circle cx="210" cy="24" r="1.8" class="tw"/><circle cx="300" cy="70" r="1.3" class="tw"/><circle cx="352" cy="36" r="1.6" class="tw"/><circle cx="170" cy="90" r="1" class="tw"/></g><path d="M300 28a22 22 0 1 0 14 38a18 18 0 1 1-14-38z" fill="#FFE9A8"/><path d="M0 150V118h36V104q14-20 28 0v14h26V88h5V66l3-8 3 8v22h5v30h44V108q22-30 44 0v10h34V96h5V70l3-9 3 9v26h5v22h48v-24q14-16 28 0v24h56v-16h30v16z" fill="#0E3A3A"/></svg>'+
         '<div class="li2-bird">'+(window.hoopoe?hoopoe('cheer',92):'')+'</div><small>الدرس '+N(p.i+1)+' من '+N(p.n)+' · '+esc(ttl)+'</small><h2>'+l.title+'</h2></div>'+
