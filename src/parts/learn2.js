@@ -60,12 +60,23 @@
     qs.forEach(function(q){const t=strip(q.n);if(t&&!seen[t]&&pts.length<4){seen[t]=1;pts.push(t.length>130?t.slice(0,127)+'…':t)}});
     if(!pts.length)qs.slice(0,3).forEach(function(q){pts.push(strip(q.q))});
     const types={};qs.forEach(function(q){types[q.t||'mc']=1});
+    if(l.id===(window.NF_INTRO2||'a1')){
+      const ttl=p.u?p.u.title:'',st=[['❓',N(qs.length)+' أسئلة'],['⏱️',N(mins(qs.length))+' دقائق'],['❤️',N(S.kids?99:5)+' قلوب']],tint=['#1F7A6B','#C8962E','#B8572E'];
+      $('#lesson').innerHTML='<div class="ltop li2-top"><button class="xbtn" data-act="leave" aria-label="رجوع">'+IC.x+'</button></div>'+
+        '<div class="lmain li-main li2"><div class="li2-sky"><svg viewBox="0 0 390 150" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><g fill="#FFF3C4"><circle cx="40" cy="30" r="1.6" class="tw"/><circle cx="120" cy="60" r="1.2" class="tw"/><circle cx="210" cy="24" r="1.8" class="tw"/><circle cx="300" cy="70" r="1.3" class="tw"/><circle cx="352" cy="36" r="1.6" class="tw"/><circle cx="170" cy="90" r="1" class="tw"/></g><path d="M300 28a22 22 0 1 0 14 38a18 18 0 1 1-14-38z" fill="#FFE9A8"/><path d="M0 150V118h36V104q14-20 28 0v14h26V88h5V66l3-8 3 8v22h5v30h44V108q22-30 44 0v10h34V96h5V70l3-9 3 9v26h5v22h48v-24q14-16 28 0v24h56v-16h30v16z" fill="#0E3A3A"/></svg>'+
+        '<div class="li2-bird">'+(window.hoopoe?hoopoe('cheer',92):'')+'</div><small>الدرس '+N(p.i+1)+' من '+N(p.n)+' · '+esc(ttl)+'</small><h2>'+l.title+'</h2></div>'+
+        '<div class="li2-sheet"><div class="li2-chips">'+st.map(function(x,i){return '<span style="--c:'+tint[i]+'"><i>'+x[0]+'</i>'+x[1]+'</span>'}).join('')+'</div>'+
+        '<h3>ما ستتعلّمه</h3><ul class="li2-pts">'+pts.map(function(t,i){return '<li style="--c:'+tint[i%3]+'"><b>'+N(i+1)+'</b>'+esc(t)+'</li>'}).join('')+'</ul>'+
+        '<h3>كيف يسير الدرس</h3><ol class="li2-how"><li><i>🎯</i>أجب عن الأسئلة</li><li><i>💡</i>اقرأ الشرح بعد كل إجابة</li><li><i>🔁</i>الخاطئة تعود لك</li></ol></div></div>'+
+        '<div class="lfoot li2-foot"><div class="in"><button class="btn" data-lbegin="1">هيّا نبدأ ←</button></div></div>';
+      return;
+    }
     $('#lesson').innerHTML='<div class="ltop"><button class="xbtn" data-act="leave" aria-label="رجوع">'+IC.x+'</button><div class="lt-t">'+(p.u?p.u.title:'')+'</div></div>'+
-      '<div class="lmain li-main"><div class="li-hero"><div class="li-bird" aria-hidden="true">'+(window.hoopoe?hoopoe('cheer',84):'')+'</div><div class="li-no"><small>الدرس</small>'+N(p.i+1)+'</div><h2>'+l.title+'</h2><p class="muted">من '+N(p.n)+' دروس في «'+(p.u?p.u.title:'')+'»</p></div>'+
+      '<div class="lmain li-main"><div class="li-hero"><div class="li-no"><small>الدرس</small>'+N(p.i+1)+'</div><h2>'+l.title+'</h2><p class="muted">من '+N(p.n)+' دروس في «'+(p.u?p.u.title:'')+'»</p></div>'+
       '<div class="li-stats"><div><b>'+N(qs.length)+'</b><span>سؤال</span></div><div><b>'+N(mins(qs.length))+'</b><span>دقائق</span></div><div><b>'+N(S.kids?99:5)+'</b><span>قلوب</span></div></div>'+
       '<h3 class="li-h">ما ستتعلّمه</h3><ul class="li-pts">'+pts.map(function(t){return '<li>'+esc(t)+'</li>'}).join('')+'</ul>'+
-      '<h3 class="li-h">كيف يسير الدرس</h3><ol class="li-how"><li><i>🎯</i>أجب عن الأسئلة واحدًا واحدًا</li><li><i>💡</i>بعد كل إجابة شرح مختصر</li><li><i>🔁</i>الخاطئة تعود إليك في الآخر</li></ol></div>'+
-      '<div class="lfoot"><div class="in"><button class="btn" data-lbegin="1">ابدأ الدرس 🚀</button></div></div>';
+      '<h3 class="li-h">كيف يسير الدرس</h3><ol class="li-how"><li>تجيب عن الأسئلة واحدًا واحدًا.</li><li>بعد كل إجابة يظهر شرح مختصر.</li><li>الأسئلة الخاطئة تعود إليك في آخر الدرس.</li></ol></div>'+
+      '<div class="lfoot"><div class="in"><button class="btn" data-lbegin="1">ابدأ الدرس</button></div></div>';
   }
   document.addEventListener('click',function(e){
     const b=e.target.closest('[data-lbegin]');if(!b||!L)return;

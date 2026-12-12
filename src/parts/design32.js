@@ -12,14 +12,19 @@
    '.ptcard .pbar{display:block!important;width:100%;height:10px;margin:14px 0 8px}'+
    '.ptcard .pt-m{font-size:.85rem;opacity:.8;margin-bottom:10px;text-align:start}'+
    '.ptcard>.btn{width:100%;margin:0!important;min-height:48px}.ptcard .pt-m{text-align:start}'+
-   '#lesson .li-hero{position:relative;margin:6px 0 16px;padding:54px 16px 18px;border-radius:120px 120px 24px 24px;text-align:center;background:linear-gradient(180deg,color-mix(in srgb,var(--gold) 20%,transparent),color-mix(in srgb,var(--gold) 5%,transparent));border:2px solid color-mix(in srgb,var(--gold) 55%,transparent)}'+
-   '#lesson .li-bird{position:absolute;top:-22px;left:50%;transform:translateX(-50%);filter:drop-shadow(0 4px 6px rgba(0,0,0,.25))}'+
-   '#lesson .li-no{display:inline-grid;place-items:center;width:64px;height:64px;margin-top:34px;border-radius:50%;font:800 1.6rem/1 var(--display);box-shadow:0 0 0 6px color-mix(in srgb,var(--gold) 25%,transparent)}#lesson .li-no small{font-size:.6rem;font-weight:700}'+
-   '#lesson .li-hero h2{font-family:"Amiri Quran",var(--display);font-size:1.7rem;margin:10px 0 4px}'+
-   '#lesson .li-stats{display:flex;gap:8px}#lesson .li-stats>div{flex:1;padding:10px 4px;border-radius:16px;display:flex;flex-direction:column;align-items:center}#lesson .li-stats b{font-size:1.3rem}'+
-   '#lesson .li-h{display:flex;align-items:center;gap:8px}#lesson .li-h::before{content:"✦";color:var(--gold)}'+
-   '#lesson .li-pts{counter-reset:p;list-style:none;padding:0;display:grid;gap:8px}#lesson .li-pts li{counter-increment:p;position:relative;padding:12px 46px 12px 12px;border-radius:16px;line-height:1.9}#lesson .li-pts li::before{content:counter(p);position:absolute;right:12px;top:12px;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font:800 .85rem var(--display);background:var(--gold);color:#2b2100}'+
-   '#lesson .li-how{list-style:none;padding:0;display:flex;gap:8px}#lesson .li-how li{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 6px;border-radius:16px;text-align:center;font-size:.85rem;line-height:1.6}#lesson .li-how i{font-style:normal;font-size:1.5rem}#lesson .li-how li::before{display:none!important}'+
+   '.li2-top{position:absolute!important;inset:0 0 auto 0;z-index:3;background:none!important;border:0!important}'+
+   '.li2{padding:0!important}.li2-sky{position:relative;min-height:330px;padding:84px 20px 70px;text-align:center;color:#FFF6DC;background:linear-gradient(180deg,#1B2A5C 0%,#2A6F8F 58%,#F2B66D 100%);overflow:hidden}'+
+   '.li2-sky svg{position:absolute;inset:auto 0 0 0;width:100%;height:150px}.li2-sky .tw{animation:li2tw 2.4s ease-in-out infinite alternate}@keyframes li2tw{to{opacity:.2}}'+
+   '.li2-sky small{position:relative;display:inline-block;padding:4px 14px;border-radius:99px;background:rgba(255,246,220,.16);font-size:.85rem}'+
+   '.li2-sky h2{position:relative;margin:12px 0 0;font:700 2.1rem/1.4 "Amiri Quran",var(--display);text-shadow:0 2px 10px rgba(0,0,0,.35)}'+
+   '.li2-bird{position:absolute;z-index:2;width:92px;height:92px;left:12px;bottom:34px;filter:drop-shadow(0 4px 6px rgba(0,0,0,.3))}'+
+   '.li2-sheet{position:relative;margin-top:-26px;padding:20px 16px 110px;border-radius:28px 28px 0 0;background:#FBF3DC;color:#2B2410}'+
+   '.li2-chips{display:flex;gap:8px;margin-bottom:6px}.li2-chips span{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;padding:10px 4px;border-radius:14px;font-weight:700;font-size:.85rem;color:var(--c);background:color-mix(in srgb,var(--c) 12%,#FBF3DC);border:1.5px solid color-mix(in srgb,var(--c) 35%,transparent)}.li2-chips i{font-style:normal}'+
+   '.li2-sheet h3{margin:18px 0 8px;font:800 1.05rem var(--display);color:#1B3D36}'+
+   '.li2-pts,.li2-how{list-style:none;margin:0;padding:0}.li2-pts{display:grid;gap:8px}.li2-pts li{display:flex;gap:12px;align-items:flex-start;padding:12px;border-radius:16px;line-height:1.9;background:#fff;border-inline-start:5px solid var(--c);box-shadow:0 2px 6px rgba(80,60,10,.08)}'+
+   '.li2-pts b{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;color:#fff;background:var(--c);font-size:.85rem}'+
+   '.li2-how{display:flex;gap:8px}.li2-how li{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;padding:12px 6px;text-align:center;font-size:.82rem;line-height:1.6;border-radius:16px;background:#F3E6BE}.li2-how i{font-style:normal;font-size:1.5rem}'+
+   '.li2-foot{background:linear-gradient(0deg,#FBF3DC 70%,transparent)!important;border:0!important}.li2-foot .btn{background:#1F7A6B!important;color:#fff!important;box-shadow:0 4px 0 #14574C!important}.li2-top .xbtn{background:rgba(0,0,0,.28)!important;border-radius:50%!important}'+
    '.hm-go{border-radius:22px}.hm>#ptcard{display:none!important}'+
    '.l3-top{flex-wrap:wrap;gap:8px}.l3-top>*{min-width:0}'+
    '.ptcard>.btn.sm{width:100%;justify-content:center}';
