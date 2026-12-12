@@ -20,7 +20,7 @@
       var keep=c.classList.contains('hm-hero')||c.classList.contains('hm-go')||c.classList.contains('hm-quick');
       if(keep)c.classList.remove('kx-hide');else c.classList.add('kx-hide');
     });
-    [].forEach.call(hm.parentElement.children,function(c){if(c!==hm)c.classList.add('kx-hide')});
+    [].forEach.call(hm.parentElement.children,function(c){if(c!==hm&&!c.classList.contains('crd-ft'))c.classList.add('kx-hide')});
     var q=hm.querySelector('.hm-quick');if(!q)return;
     [].forEach.call(q.querySelectorAll('.hmt:not(.kx-t)'),function(t){
       var d=t.getAttribute('data-d17')||'',act=t.getAttribute('data-act')||'';
