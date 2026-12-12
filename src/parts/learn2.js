@@ -61,11 +61,11 @@
     if(!pts.length)qs.slice(0,3).forEach(function(q){pts.push(strip(q.q))});
     const types={};qs.forEach(function(q){types[q.t||'mc']=1});
     $('#lesson').innerHTML='<div class="ltop"><button class="xbtn" data-act="leave" aria-label="رجوع">'+IC.x+'</button><div class="lt-t">'+(p.u?p.u.title:'')+'</div></div>'+
-      '<div class="lmain li-main"><div class="li-hero"><div class="li-no"><small>الدرس</small>'+N(p.i+1)+'</div><h2>'+l.title+'</h2><p class="muted">من '+N(p.n)+' دروس في «'+(p.u?p.u.title:'')+'»</p></div>'+
+      '<div class="lmain li-main"><div class="li-hero"><div class="li-bird" aria-hidden="true">'+(window.hoopoe?hoopoe('cheer',84):'')+'</div><div class="li-no"><small>الدرس</small>'+N(p.i+1)+'</div><h2>'+l.title+'</h2><p class="muted">من '+N(p.n)+' دروس في «'+(p.u?p.u.title:'')+'»</p></div>'+
       '<div class="li-stats"><div><b>'+N(qs.length)+'</b><span>سؤال</span></div><div><b>'+N(mins(qs.length))+'</b><span>دقائق</span></div><div><b>'+N(S.kids?99:5)+'</b><span>قلوب</span></div></div>'+
       '<h3 class="li-h">ما ستتعلّمه</h3><ul class="li-pts">'+pts.map(function(t){return '<li>'+esc(t)+'</li>'}).join('')+'</ul>'+
-      '<h3 class="li-h">كيف يسير الدرس</h3><ol class="li-how"><li>تجيب عن الأسئلة واحدًا واحدًا.</li><li>بعد كل إجابة يظهر شرح مختصر.</li><li>الأسئلة الخاطئة تعود إليك في آخر الدرس.</li></ol></div>'+
-      '<div class="lfoot"><div class="in"><button class="btn" data-lbegin="1">ابدأ الدرس</button></div></div>';
+      '<h3 class="li-h">كيف يسير الدرس</h3><ol class="li-how"><li><i>🎯</i>أجب عن الأسئلة واحدًا واحدًا</li><li><i>💡</i>بعد كل إجابة شرح مختصر</li><li><i>🔁</i>الخاطئة تعود إليك في الآخر</li></ol></div>'+
+      '<div class="lfoot"><div class="in"><button class="btn" data-lbegin="1">ابدأ الدرس 🚀</button></div></div>';
   }
   document.addEventListener('click',function(e){
     const b=e.target.closest('[data-lbegin]');if(!b||!L)return;
