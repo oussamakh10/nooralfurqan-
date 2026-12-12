@@ -29,7 +29,6 @@
     });
     if(!q.querySelector('.kx-t')){
       q.insertBefore(tile(['data-sn','open'],'👂',tt(['اسمع وانظر','Listen & look','Écoute et regarde']),tt(['أسئلة بالصوت والصور','Sound & pictures','Sons et images'])),q.firstChild);
-      q.insertBefore(tile(['data-gm','open'],'🎮',tt(['ألعاب','Games','Jeux']),tt(['رتّب القصة وتحدَّ عائلتك','Order the story, family challenge','Histoire et défi en famille'])),q.firstChild);
       q.appendChild(tile(['data-mn','open'],'🤝',tt(['ركن الآداب','Manners corner','Coin des manières']),''));
     }
   }
