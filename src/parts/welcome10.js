@@ -1,7 +1,7 @@
 /* 22: رحلة البداية الموحّدة — ترحيب + موافقة + أسئلة + ملخص، بقيادة الهدهد وبتصميم واحد */
 (function(){
   function tt(a){try{return g3(a)}catch(e){return a[0]}}
-  var STEPS=['hi','try','name','age','parent','goal','lvl','mins','rem','end'];
+  var STEPS=['hi','try','name','age','parent','goal','mins','rem','end'];
   var W={step:'hi',a:{},edit:false,hist:[]};
   var TM=0,BT=0;
   function rm(){try{return !!S.rm||matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){return false}}
@@ -10,9 +10,9 @@
   function running(){return !!document.getElementById('wl')}
 
   var Q={
-    name:{say:['ما اسمك؟ يكفي اسم مستعار، ولا تكتب اسمك الكامل.','What is your name? A nickname is enough; no need for your full name.','Comment vous appelez-vous ? Un pseudo suffit, pas besoin de votre nom complet.']},
-    age:{say:['كم عمرك؟ أضبط لك الواجهة المناسبة، وللصغار وضع آمن خاص.','How old are you? I set the right look for you, with a safe mode for kids.','Quel âge avez-vous ? J’adapte l’interface, avec un mode sûr pour les enfants.']},
-    goal:{say:['ما هدفك الأول؟ يمكنك تغييره لاحقًا.','What is your first goal? You can change it later.','Quel est votre premier objectif ? Vous pourrez le changer.'],
+    name:{say:['بماذا أناديك؟ يكفي اسم مستعار، لا حاجة لاسمك الكامل.','What should I call you? A nickname is enough, no full name needed.','Comment puis-je vous appeler ? Un pseudo suffit, pas besoin du nom complet.']},
+    age:{say:['كم عمرك؟ لأهيّئ لك الواجهة المناسبة، وللصغار وضع آمن خاص بهم.','How old are you? So I can set things up for you, with a safe mode for kids.','Quel âge avez-vous ? Pour adapter l’app, avec un mode sûr pour les enfants.']},
+    goal:{say:['من أين تحب أن تبدأ؟ يمكنك تغيير ذلك في أي وقت.','Where would you like to start? You can change it any time.','Par où voulez-vous commencer ? Vous pourrez changer à tout moment.'],
       o:[['learn','🎓',['أتعلّم الأساسيات','Learn the basics','Apprendre les bases'],['دروس قصيرة خطوة بخطوة','Short step-by-step lessons','Leçons courtes pas à pas']],
          ['khatma','📖',['أختم القرآن','Complete the Qur’an','Terminer le Coran'],['ورد يومي يوصلك للختم','A daily portion to the end','Un passage par jour']],
          ['hifz','🌟',['أحفظ القرآن','Memorise the Qur’an','Mémoriser le Coran'],['تكرار ومراجعة منتظمة','Repetition and review','Répétition et révision']],
@@ -22,12 +22,12 @@
       o:[['b','🌙',['مبتدئ','Beginner','Débutant'],['أبدأ من الصفر','Starting from zero','Je pars de zéro']],
          ['m','📖',['متوسط','Intermediate','Intermédiaire'],['أعرف الأساسيات','I know the basics','Je connais les bases']],
          ['a','🎓',['متقدم','Advanced','Avancé'],['أريد التعمّق','I want to go deeper','Je veux approfondir']]]},
-    mins:{say:['كم تريد أن تخصّص كل يوم؟ القليل المنتظم خير من الكثير المنقطع.','How much time each day? A little, regularly, beats a lot, rarely.','Combien de temps par jour ? Peu mais régulier vaut mieux que beaucoup et rarement.'],
+    mins:{say:['كم دقيقة تناسبك كل يوم؟ القليل الدائم خير من الكثير المنقطع.','How many minutes suit you each day? A little, steadily, beats a lot, rarely.','Combien de minutes par jour ? Peu mais régulier vaut mieux que beaucoup et rarement.'],
       o:[[5,'⚡',['5 دقائق','5 minutes','5 minutes'],['بداية خفيفة','A light start','Un début léger']],
          [10,'🌟',['10 دقائق','10 minutes','10 minutes'],['إيقاع مريح','A comfortable pace','Un rythme confortable']],
          [20,'🔥',['20 دقيقة','20 minutes','20 minutes'],['تقدّم أسرع','Faster progress','Progression plus rapide']],
          [30,'🎯',['30 دقيقة أو أكثر','30 minutes or more','30 minutes ou plus'],['لمن يريد التفرّغ','For the dedicated','Pour les motivés']]]},
-    rem:{say:['متى أذكّرك كل يوم؟ تذكير لطيف يحفظ لك سلسلتك، وأهديتُك درعًا يحمي سلسلتك ليلةً واحدة.','When should I remind you each day? A gentle nudge to keep your streak, and I gift you one streak shield.','Quand vous rappeler chaque jour ? Un rappel doux pour garder votre série, et je vous offre un bouclier de série.'],
+    rem:{say:['متى أذكّرك؟ تذكير لطيف يحفظ سلسلتك، ومعه هديتي: درعٌ يحميها ليلةً واحدة.','When should I nudge you? A gentle reminder keeps your streak, plus my gift: a shield that protects it for one night.','Quand vous rappeler ? Un rappel doux garde votre série, plus mon cadeau : un bouclier pour une nuit.'],
       o:[['07:00','🌅',['صباحًا · 7:00','Morning · 7:00','Matin · 7h00'],['ابدأ يومك بنور','Start your day with light','Commencez la journée avec lumière']],
          ['13:00','☀️',['ظهرًا · 1:00','Noon · 1:00 pm','Midi · 13h00'],['استراحة قصيرة','A short break','Une courte pause']],
          ['17:00','🌇',['بعد العصر · 5:00','Afternoon · 5:00 pm','Après-midi · 17h00'],['قبل المغرب','Before sunset','Avant le coucher du soleil']],
@@ -37,8 +37,7 @@
 
   var TRY=[
     {q:['كم عدد أركان الإسلام؟','How many pillars does Islam have?','Combien de piliers compte l’islam ?'],o:[['3','3','3'],['4','4','4'],['5','5','5'],['6','6','6']],c:2},
-    {q:['ما اسم أول سورة في ترتيب المصحف؟','Which surah comes first in the Mushaf?','Quelle est la première sourate du Coran ?'],o:[['الفاتحة','Al-Fatiha','Al-Fâtiha'],['البقرة','Al-Baqarah','Al-Baqara'],['الإخلاص','Al-Ikhlas','Al-Ikhlâs'],['الناس','An-Nas','An-Nâs']],c:0},
-    {q:['كم عدد سور القرآن الكريم؟','How many surahs are in the Qur’an?','Combien de sourates compte le Coran ?'],o:[['110','110','110'],['114','114','114'],['100','100','100'],['120','120','120']],c:1}
+    {q:['ما اسم أول سورة في ترتيب المصحف؟','Which surah comes first in the Mushaf?','Quelle est la première sourate du Coran ?'],o:[['الفاتحة','Al-Fatiha','Al-Fâtiha'],['البقرة','Al-Baqarah','Al-Baqara'],['الإخلاص','Al-Ikhlas','Al-Ikhlâs'],['الناس','An-Nas','An-Nâs']],c:0}
   ];
   function tState(){return W.t||(W.t={i:0,ok:0,sel:null,done:false})}
   function tSay(){
@@ -47,8 +46,8 @@
       var ok=t.sel===q.c,ans=tt(q.o[q.c]);
       return ok?tt(['أحسنت! إجابة صحيحة.','Well done! Correct.','Bravo ! Bonne réponse.']):tt(['ليس تمامًا، والصحيح: '+ans,'Not quite, the answer is: '+ans,'Pas tout à fait, la réponse est : '+ans]);
     }
-    if(t.i===0)return tt(['جرّب معي سؤالًا سريعًا قبل أن نتعارف، دون أي ضغط!','Try a quick question with me before we get to know each other, no pressure!','Essayez une question rapide avant de faire connaissance, sans pression !']);
-    return tt(['السؤال '+(t.i+1)+' من 3','Question '+(t.i+1)+' of 3','Question '+(t.i+1)+' sur 3']);
+    if(t.i===0)return tt(['جرّب سؤالًا سريعًا؟ بلا درجات وبلا ضغط، فقط لنشعر بالجوّ.','Try a quick question? No scores, no pressure, just to get the feel.','Une question rapide ? Sans note ni pression, juste pour essayer.']);
+    return tt(['السؤال '+(t.i+1)+' من '+TRY.length,'Question '+(t.i+1)+' of '+TRY.length,'Question '+(t.i+1)+' sur '+TRY.length]);
   }
   function tBody(){
     var t=tState(),q=TRY[t.i],L=LANG==='ar'?['أ','ب','ج','د']:['A','B','C','D'];
@@ -92,20 +91,20 @@
     return '<div class="wl-lang" role="group" aria-label="Language">'+[['ar','ع'],['en','EN'],['fr','FR']].map(function(x){
       return '<button class="wl-l'+(LANG===x[0]?' on':'')+'" data-wl-lang="'+x[0]+'" aria-pressed="'+(LANG===x[0])+'" aria-label="'+({ar:'العربية',en:'English',fr:'Français'})[x[0]]+'">'+x[1]+'</button>'}).join('')+'</div>';
   }
-  function qIndex(){return ['name','age','goal','lvl','mins','rem'].indexOf(W.step)}
+  function qIndex(){return ['name','age','goal','mins','rem'].indexOf(W.step)}
   function top(){
-    var qi=qIndex(),n=6,h='<div class="wl-top">';
+    var qi=qIndex(),n=5,h='<div class="wl-top">';
     h+=(W.hist.length&&W.step!=='hi'?'<button class="wl-back" data-wl="back" aria-label="'+esc(tt(['رجوع','Back','Retour']))+'"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>':'<span class="wl-back ph"></span>');
     h+=(qi>=0?'<div class="wl-prog" role="progressbar" aria-valuemin="0" aria-valuemax="'+n+'" aria-valuenow="'+(qi+1)+'"><i style="width:'+((qi+1)/n*100)+'%"></i></div>':'<span class="wl-prog ph"></span>');
     return h+langs()+'</div>';
   }
   function nm(){return (W.a.name||'').trim()}
   function sayFor(step){
-    if(step==='hi')return tt(['السلام عليكم! أنا الهدهد، رفيقك في هذه الرحلة. سأرافقك خطوة بخطوة.','Peace be upon you! I am the Hoopoe, your companion on this journey. I will be with you every step.','Salam ! Je suis le Hudhud, votre compagnon de route. Je serai là à chaque pas.']);
-    if(step==='end'){var n=nm();return tt(['رائع'+(n?' يا '+n:'')+'! جهّزتُ لك مسارك، وهذا ملخّصه.','Wonderful'+(n?', '+n:'')+'! Your path is ready, here is the summary.','Magnifique'+(n?', '+n:'')+' ! Votre parcours est prêt, voici le résumé.'])}
+    if(step==='hi')return tt(['السلام عليكم! أنا الهدهد، رفيقك في تعلّم دينك. دقيقة واحدة فقط ونبدأ.','Peace be upon you! I am the Hoopoe, your companion in learning your faith. Just one minute and we begin.','Salam ! Je suis le Hudhud, votre compagnon pour apprendre votre foi. Une minute et on commence.']);
+    if(step==='end'){var n=nm();return tt(['مسارك جاهز'+(n?' يا '+n:'')+'! أول درس لن يستغرق أكثر من 3 دقائق.','Your path is ready'+(n?', '+n:'')+'! The first lesson takes under 3 minutes.','Votre parcours est prêt'+(n?', '+n:'')+' ! La première leçon dure moins de 3 minutes.'])}
     if(step==='try')return tSay();
     if(step==='parent')return tt(['أحتاج وليّ أمرك لحظة، فهو من يحمي رحلتك.','I need a parent for a moment — they keep your journey safe.','Il me faut un parent un instant : il protège ton parcours.']);
-    if(step==='name'&&W.t&&W.t.done)return tt(['ما شاء الله! أجبتَ عن '+W.t.ok+' من 3. الآن عرّفني بنفسك: ما اسمك؟','Wonderful! You got '+W.t.ok+' of 3. Now tell me about you: what is your name?','Magnifique ! '+W.t.ok+' sur 3. Maintenant, présentez-vous : quel est votre prénom ?']);
+    if(step==='name'&&W.t&&W.t.done)return tt([(W.t.ok===TRY.length?'ما شاء الله! أجبتَ إجابتين صحيحتين. والآن، بماذا أناديك؟':'أحسنت! هكذا نتعلّم. والآن، بماذا أناديك؟'),(W.t.ok===TRY.length?'Wonderful! Both correct. Now, what should I call you?':'Well done! That is how we learn. Now, what should I call you?'),(W.t.ok===TRY.length?'Magnifique ! Deux bonnes réponses. Comment puis-je vous appeler ?':'Bravo ! C’est ainsi qu’on apprend. Comment puis-je vous appeler ?')]);
     return tt(Q[step].say);
   }
   function optsHtml(step){
@@ -132,7 +131,8 @@
     var mood=hi?'wow':end?'love':s==='try'?'happy':(qIndex()%2?'happy':'cheer');
     var body='',foot='';
     if(hi){
-      body='<div class="wl-title"><div class="wl-h" role="heading" aria-level="2">'+esc(tt(['نور الفرقان','Nur al-Furqan','Nûr al-Furqân']))+'</div><p>'+esc(tt(['رفيقك لتعلّم الدين خطوة خطوة','Learn your faith step by step','Apprenez votre foi pas à pas']))+'</p></div>';
+      body='<div class="wl-title"><div class="wl-h" role="heading" aria-level="2">'+esc(tt(['نور الفرقان','Nur al-Furqan','Nûr al-Furqân']))+'</div><p>'+esc(tt(['رفيقك لتعلّم الدين خطوة خطوة','Learn your faith step by step','Apprenez votre foi pas à pas']))+'</p></div>'+
+        '<ul class="wl-vals">'+[['📖',['دروس قصيرة بأسئلة متنوعة','Short lessons, varied questions','Leçons courtes, questions variées']],['🕌',['قرآن وأذكار ومواقيت الصلاة','Qur’an, adhkar and prayer times','Coran, adhkar et heures de prière']],['🔥',['تقدّم يومًا بعد يوم واحفظ سلسلتك','Grow day by day and keep your streak','Progressez chaque jour, gardez votre série']]].map(function(v){return '<li>'+ico(v[0])+'<span>'+esc(tt(v[1]))+'</span></li>'}).join('')+'</ul>';
       foot='<button class="wl-cta" data-wl="next">'+esc(tt(['ابدأ','Begin','Commencer']))+'</button>'+
         '<p class="wl-legal">'+esc(tt(['بالمتابعة توافق على','By continuing you accept the','En continuant vous acceptez la']))+' <a href="privacy.html" target="_blank" rel="noopener">'+esc(tt(['سياسة الخصوصية','Privacy policy','politique de confidentialité']))+'</a> '+esc(tt(['و','and','et']))+' <a href="terms.html" target="_blank" rel="noopener">'+esc(tt(['شروط الاستخدام','Terms','conditions']))+'</a></p>'+
         '<div class="wl-pills" aria-hidden="true"><span>'+ico('🔒')+esc(tt(['تقدّمك على جهازك','Stays on your device','Reste sur votre appareil']))+'</span><span>'+ico('✅')+esc(tt(['بلا إعلانات','No ads','Sans pub']))+'</span><span>'+ico('🌟')+esc(tt(['وضع آمن للأطفال','Safe kids mode','Mode enfants']))+'</span></div>';
@@ -195,7 +195,7 @@
     if(W.step==='try'){
       var t=tState();if(t.sel==null)return;
       if(t.i<TRY.length-1){t.i++;t.sel=null;render();return}
-      if(!t.done){t.done=true;try{addXP(10)}catch(e){}}
+      if(!t.done){t.done=true;try{addXP(10)}catch(e){}if(W.a.lvl==null)W.a.lvl=(t.ok===TRY.length?'m':'b')}
       go('name');return;
     }
     if(!collect())return;
