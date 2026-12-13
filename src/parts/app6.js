@@ -75,7 +75,7 @@ function obFinish(){
   if(p.goal==='hifz')LTAB='hifz';
   save();pushNow();renderTop();
   const nm=S.prof.name?(' يا '+esc(S.prof.name)):'';
-  celebrate('أهلًا بك'+nm,(p.lvl==='a'?'بما أنك متقدم، جرّب «اختبار تحديد المستوى» من صفحة التعلّم.':'ابدأ من أول درس، وأنا معك خطوة بخطوة.'),'cheer');
+  celebrate('أهلًا بك'+nm,(p.lvl==='a'?'بما أنك متقدم، يمكنك فتح أي وحدة من صفحة التعلّم.':'ابدأ من أول درس، وأنا معك خطوة بخطوة.'),'cheer');
   renderPage();
 }
 
