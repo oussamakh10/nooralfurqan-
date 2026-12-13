@@ -48,7 +48,12 @@
   '#page .rar{font-size:.74rem!important}'+
   '.h18-edit,.btn.sm,#page button.tag{min-height:38px}'+
   '#cele a[href],.setcard a[href]{display:inline-block;padding:11px 6px;min-height:40px;box-sizing:border-box}'+
-  'input#asrh{width:22px;height:22px}';
+  'input#asrh{width:22px;height:22px}'+
+  '#page .rar{color:color-mix(in srgb,currentColor 58%,var(--fg))!important;font-weight:900}'+
+  ':root[data-theme="dark"] .pt21-go{color:#FFE9A0!important}'+
+  '@keyframes t38in{from{opacity:0;transform:translateY(10px)}}'+
+  '#page>*{animation:t38in .34s cubic-bezier(.2,.8,.2,1) backwards}'+
+  '@media (prefers-reduced-motion:reduce){#page>*{animation:none}}';
   var st3=document.createElement('style');st3.id='t38css3';st3.textContent=css3;document.head.appendChild(st3);
   (function(){var last=0,busy=0;
     function tick(){busy=0;var t=document.getElementById('top');if(!t)return;
@@ -65,7 +70,7 @@
     _rt();
     var bs=document.querySelector('#top .brand span');
     if(bs&&!bs.querySelector('b')){var nm=(S.prof&&S.prof.name)?(' '+(typeof esc==='function'?esc(S.prof.name):'')):'';
-      bs.innerHTML='<small>'+g3(['السلام عليكم','Peace be upon you','As-salamu alaykum'])+nm+'</small><b>نور الفرقان</b>'}
+      bs.innerHTML='<small>'+g3(['رفيقك لتعلّم الدين','Your companion to learn the faith','Votre compagnon pour apprendre'])+'</small><b>نور الفرقان</b>'}
     var g=document.querySelector('#top [data-act=settings] svg');if(g)g.innerHTML=GEAR;
     var s=document.querySelector('#top .shopchip');
     if(s){var sp=s.querySelectorAll(':scope>span');if(sp.length>1){sp[1].className='t38p';sp[1].removeAttribute('style');sp[1].innerHTML='+'}}
