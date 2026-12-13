@@ -3,12 +3,14 @@
   if(window.__nfT38)return;window.__nfT38=1;
   var GEAR='<path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/>';
   var css=
-  '#top.top{background:linear-gradient(180deg,color-mix(in srgb,var(--arch) 82%,#000) 0%,var(--arch) 100%)!important;border-radius:0 0 22px 22px!important;padding:10px 14px 12px!important;gap:8px!important;box-shadow:0 10px 24px -16px rgba(0,0,0,.6),inset 0 -2px 0 rgba(230,196,115,.75)!important;overflow:visible!important}'+
-  '#top.top::before{background:radial-gradient(70% 140% at 85% -40%,rgba(230,196,115,.22),transparent 65%)!important;border-radius:inherit}'+
+  '#top.top{background:linear-gradient(160deg,color-mix(in srgb,var(--arch) 70%,#000) 0%,var(--arch) 55%,var(--arch2,var(--arch)) 100%)!important;border-radius:0 0 28px 28px!important;margin-inline:calc(50% - 50vw)!important;padding:12px max(16px,calc(50vw - 50% + 14px)) 14px!important;gap:8px!important;box-shadow:0 10px 24px -16px rgba(0,0,0,.6),inset 0 -2px 0 rgba(230,196,115,.75)!important;overflow:visible!important}'+
+  '#top.top::before{background:radial-gradient(60% 130% at 88% -30%,rgba(230,196,115,.26),transparent 62%),radial-gradient(50% 120% at 0% 120%,rgba(255,255,255,.07),transparent 60%)!important;border-radius:inherit}'+
   '#top.top::after{content:none!important;display:none!important}'+
   '#top .brand{display:flex;align-items:center;gap:10px;min-width:0;flex:1 1 auto}'+
-  '#top .brand svg{display:block!important;width:36px!important;height:36px!important;padding:3px;border-radius:50%;background:rgba(255,255,255,.1);border:1.5px solid rgba(230,196,115,.7);box-sizing:content-box;flex:none}'+
-  '#top .brand span{font-family:"Amiri Quran","Amiri",serif;font-size:1.45rem!important;font-weight:700;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:none!important;-webkit-background-clip:initial!important;color:#FFE9A0!important;text-shadow:0 2px 6px rgba(0,0,0,.4)}'+
+  '#top .brand svg{display:block!important;width:40px!important;height:40px!important;padding:3px;box-shadow:0 0 0 3px rgba(230,196,115,.18);border-radius:50%;background:rgba(255,255,255,.1);border:1.5px solid rgba(230,196,115,.7);box-sizing:content-box;flex:none}'+
+  '#top .brand span{display:flex;flex-direction:column;gap:1px;min-width:0;line-height:1.15;background:none!important;-webkit-background-clip:initial!important;color:#FFE9A0!important;text-shadow:none;font-size:1rem!important}'+
+  '#top .brand span small{font:600 .74rem/1.2 var(--text);color:rgba(255,241,194,.72);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}'+
+  '#top .brand span b{font:800 1.32rem/1.25 var(--display,var(--text));color:#FFE9A0;letter-spacing:0;white-space:nowrap;text-shadow:0 2px 8px rgba(0,0,0,.35)}'+
   '#top .chips{display:flex;align-items:center;gap:6px;flex:none}'+
   '#top .chip,#top .sharebtn,#top .iconbtn.sm{height:38px;min-height:38px;border-radius:19px;border:1px solid rgba(230,196,115,.45);background:rgba(255,255,255,.1);color:#FFF1C2;display:inline-flex;align-items:center;justify-content:center;gap:5px;padding:0 11px;font:800 1rem/1 inherit;box-shadow:none}'+
   '#top .sharebtn,#top .iconbtn.sm{width:38px;padding:0}'+
@@ -39,6 +41,9 @@
   var _rt=renderTop;
   renderTop=function(){
     _rt();
+    var bs=document.querySelector('#top .brand span');
+    if(bs&&!bs.querySelector('b')){var nm=(S.prof&&S.prof.name)?(' '+(typeof esc==='function'?esc(S.prof.name):'')):'';
+      bs.innerHTML='<small>'+g3(['السلام عليكم','Peace be upon you','As-salamu alaykum'])+nm+'</small><b>نور الفرقان</b>'}
     var g=document.querySelector('#top [data-act=settings] svg');if(g)g.innerHTML=GEAR;
     var s=document.querySelector('#top .shopchip');
     if(s){var sp=s.querySelectorAll(':scope>span');if(sp.length>1){sp[1].className='t38p';sp[1].removeAttribute('style');sp[1].innerHTML='+'}}
