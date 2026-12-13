@@ -17559,6 +17559,28 @@ window.NF_DOCS={"privacy.html": "<!doctype html><html lang=\"ar\" dir=\"rtl\"><h
   C+'.opts2 .tag{flex:1 1 0;min-width:0;min-height:38px;white-space:nowrap;font-size:.9rem!important;border:0!important;border-radius:12px!important;background:transparent!important;font-weight:800;padding:0 6px!important}'+
   C+'.opts2 .tag[aria-pressed=true]{background:var(--c34,#2A7F73)!important;color:#fff!important;box-shadow:0 2px 8px -2px rgba(0,0,0,.35)}';
   var st2=document.createElement('style');st2.id='t38css2';st2.textContent=css2;document.head.appendChild(st2);
+  /* ===== إخفاء الترويسة عند النزول وإظهارها عند الصعود + ملاءمة الجوال ===== */
+  var css3=
+  '#top.top{transition:transform .28s ease,box-shadow .28s ease;will-change:transform}'+
+  '#top.top.t38h{transform:translateY(calc(-100% - 8px));box-shadow:none!important}'+
+  '@media (prefers-reduced-motion:reduce){#top.top{transition:none}}'+
+  '#nav button span,#nav button>*:not(svg){font-size:.76rem!important}'+
+  '#page small{font-size:.76rem!important}'+
+  '#page .rar{font-size:.74rem!important}'+
+  '.h18-edit,.btn.sm,#page button.tag{min-height:38px}'+
+  '#cele a[href],.setcard a[href]{display:inline-block;padding:11px 6px;min-height:40px;box-sizing:border-box}'+
+  'input#asrh{width:22px;height:22px}';
+  var st3=document.createElement('style');st3.id='t38css3';st3.textContent=css3;document.head.appendChild(st3);
+  (function(){var last=0,busy=0;
+    function tick(){busy=0;var t=document.getElementById('top');if(!t)return;
+      var y=window.pageYOffset||document.documentElement.scrollTop||0;
+      if(Math.abs(y-last)<8&&y>0)return;
+      if(y<=40)t.classList.remove('t38h');
+      else if(y>last&&y>110)t.classList.add('t38h');
+      else if(y<last)t.classList.remove('t38h');
+      last=y}
+    window.addEventListener('scroll',function(){if(!busy){busy=1;requestAnimationFrame(tick)}},{passive:true});
+  })();
   var _rt=renderTop;
   renderTop=function(){
     _rt();
