@@ -5,10 +5,10 @@
            python3 tools/mkcur.py --check (تحقق فقط)"""
 import json, os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from cur import base, c1, c2, c3a, c3b, c3c, c3d, c4a, c4b, tweak
+from cur import base, c1, c2, c3a, c3b, c3c, c3d, c4a, c4b, c5, tweak
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-MODS = [c1, c2, c3a, c3b, c3c, c3d, c4a, c4b]
+MODS = [c1, c2, c3a, c3b, c3c, c3d, c4a, c4b, c5]
 NUM = re.compile(r'\d+(?:[.,]\d+)?')
 
 

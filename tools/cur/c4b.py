@@ -72,12 +72,12 @@ A(e('dua_times',
 
 A(e('salah_count',
     ['كم صلاة في اليوم', 'كم عدد الصلوات المفروضة', 'كم صلاة نصلي في اليوم والليلة'],
-    [['كم', 'عدد', 'كام', 'مره', 'مرات'], ['صلاه', 'صلوات', 'الصلوات', 'نصلي', 'اصلي']],
+    [['كم', 'عدد', 'كام', 'مره', 'مرات'], ['صلاه', 'صلوات', 'الصلوات', 'نصلي', 'اصلي', 'يصلي', 'تصلي']],
     'الصلوات المفروضة خمس في اليوم والليلة: الفجر، والظهر، والعصر، والمغرب، والعشاء، وهي الركن الثاني من أركان الإسلام. قال تعالى: ﴿إِنَّ الصَّلَاةَ كَانَتْ عَلَى الْمُؤْمِنِينَ كِتَابًا مَّوْقُوتًا﴾ (النساء 103).',
     'The obligatory prayers are five every day and night: Fajr, Dhuhr, Asr, Maghrib and Isha. They are the second pillar of Islam. Allah says: “Indeed, prayer has been decreed upon the believers at specified times” (An-Nisa 103).',
     'Les prières obligatoires sont au nombre de cinq par jour et par nuit : Fajr, Dhouhr, Asr, Maghrib et Icha. Elles sont le deuxième pilier de l’islam. Allah dit : « La prière est, pour les croyants, une prescription à temps déterminé » (An-Nisa 103).',
     ['القرآن الكريم، النساء 103', 'The Noble Quran, An-Nisa 103', 'Le Noble Coran, An-Nissa 103'],
-    n=['ركعه', 'ركعات', 'سنه', 'سنن', 'نافله', 'وسطي', 'الوسطي', 'قضاء', 'اقضي', 'استغفار', 'ذكر', 'تسبيح']))
+    n=['ركعه', 'ركعات', 'سنه', 'سنن', 'نافله', 'وسطي', 'الوسطي', 'قضاء', 'اقضي', 'استغفار', 'ذكر', 'تسبيح', 'نسبح', 'بعد', 'سبح', 'نكبر', 'نحمد']))
 
 A(e('istighfar_count',
     ['كم مرة أستغفر في اليوم', 'كم مرة يجب الاستغفار', 'كم عدد مرات الاستغفار'],
