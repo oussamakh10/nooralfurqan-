@@ -15,12 +15,20 @@ function limited(ip) {
 }
 exports.handler = async (event) => {
   const H = { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' };
-  const org = process.env.NF_ORIGIN;
-  if (org) H['Access-Control-Allow-Origin'] = org;
-  if (event.httpMethod === 'OPTIONS') return { statusCode: 204, headers: H, body: '' };
+  const allowed = (process.env.NF_ORIGIN || '').split(',').map(x => x.trim()).filter(Boolean);
+  const reqOrigin = (event.headers && (event.headers.origin || event.headers.Origin)) || '';
+  const org = allowed.length ? allowed[0] : '';
+  if (allowed.length && allowed.includes(reqOrigin)) H['Access-Control-Allow-Origin'] = reqOrigin;
+  H['Vary'] = 'Origin';
+  if (event.httpMethod === 'OPTIONS') {
+    H['Access-Control-Allow-Methods'] = 'POST, OPTIONS';
+    H['Access-Control-Allow-Headers'] = 'content-type';
+    H['Access-Control-Max-Age'] = '86400';
+    return { statusCode: 204, headers: H, body: '' };
+  }
   if (event.httpMethod !== 'POST') return { statusCode: 405, headers: H, body: '{"error":"method"}' };
   H['X-Content-Type-Options'] = 'nosniff';
-  if (org && event.headers && event.headers.origin && event.headers.origin !== org) return { statusCode: 403, headers: H, body: '{"error":"origin"}' };
+  if (allowed.length && reqOrigin && !allowed.includes(reqOrigin)) return { statusCode: 403, headers: H, body: '{"error":"origin"}' };
   if ((event.body || '').length > 20000) return { statusCode: 413, headers: H, body: '{"error":"size"}' };
   const key = process.env.ANTHROPIC_API_KEY;
   if (!key) return { statusCode: 503, headers: H, body: '{"error":"not_configured"}' };
