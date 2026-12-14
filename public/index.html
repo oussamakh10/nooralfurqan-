@@ -8497,8 +8497,9 @@ function askLocal(q,more,bad){
     /* 3) محتوى التطبيق */
     let res=qt.length?kbScore(KB.docs,KB.df,KB.avg,qt,nq):[];
     const lim=shortS?0:more?5:(used?2:3);const pv=more?(AS.filter(function(m){return m.r==='a'}).slice(-1)[0]||{t:''}).t:'';
-    const TH=qt.length>=2?.5:.34;
+    const TH=qt.length>=2?.5:.34;let weak=false;
     if(res.length&&res[0].cov>=TH){
+      weak=!parts.length&&res[0].cov<.6;
       const seen={};let n=0;
       for(let i=0;i<res.length&&n<lim;i++){
         const r=res[i];if(r.cov<TH)break;if(!HINT&&r.x.s==='عن التطبيق')continue;if(more&&pv.indexOf(r.x.d.slice(0,40))>=0)continue;if(bad&&bad.indexOf(r.x.d.slice(0,60))>=0)continue;const key=r.x.s+'|'+r.x.d.slice(0,30);if(seen[key])continue;seen[key]=1;
@@ -8522,7 +8523,7 @@ function askLocal(q,more,bad){
   if(wm&&!/اللهم|الله|النبي|رسول|الصحاب|سوره|ايه/.test(wm[1])){const nt=aNorm(wm[1].split(' ')[0]);
     if(nt&&nt.length>2){const rg=new RegExp('(^|[^ء-ي])'+nt);const okp=parts.filter(function(p){return rg.test(aNorm(p.c))});if(!okp.length){parts.length=0;ctx.length=0;used=false}else{const k=parts.map(function(p){return rg.test(aNorm(p.c))});for(let i=parts.length-1;i>=0;i--)if(!k[i]){parts.splice(i,1);ctx.splice(i,1)}}}}
     if(HINT&&parts.some(function(p){return /\[عن التطبيق\]$/.test(p.c)})){for(let i=parts.length-1;i>=0;i--){if(!/\[عن التطبيق\]$/.test(parts[i].c)){parts.splice(i,1);ctx.splice(i,1)}}}
-    return {parts:parts,ctx:ctx,used:used,ruling:RULING.test(nq),keys:res.slice(0,6).map(function(x){return x.x.d.slice(0,60)})};
+    return {parts:parts,ctx:ctx,used:used,weak:weak&&used,ruling:RULING.test(nq),keys:res.slice(0,6).map(function(x){return x.x.d.slice(0,60)})};
   });
 }
 function localHtml(r){
@@ -8846,7 +8847,7 @@ function askSend(txt,retry){
     };
     const done=function(h,t){AS.push({r:'a',t:t,h:h,k:qk,p:r.keys||[]});if(!r.used){S.askMiss=S.askMiss||[];if(!S.askMiss.some(function(x){return x.q===q})){S.askMiss.push({q:q,d:today()});if(S.askMiss.length>60)S.askMiss.shift();save()}}renderAssistant();try{SND.coin()}catch(e){}setTimeout(askReveal,30)};
     const intro=r.used?'<p style="margin:0 0 6px"><b>'+esc(fu?'تتمةً لسؤالك:':['وجدتُ لك هذا:','إليك ما وجدته:','هذا ما عندي في الأمر:'][Math.floor(Math.random()*3)])+'</b></p>':'';
-    const lh=intro+localHtml(r)+(r.used?askSpice():'')+chips()+(r.used?'':''),lt=r.used?r.ctx.join('\n'):'لم أجد جوابًا في محتوى التطبيق.';
+    const lh=intro+localHtml(r)+(r.weak?'<p class="muted" style="margin:8px 0 0">'+esc(g3(['هذا أقرب ما وجدته، وقد لا يطابق سؤالك تمامًا. جرّب صياغة أخرى أو اذكر الموضوع بكلمات أوضح.','This is the closest I found and may not match your question exactly. Try rephrasing or naming the topic more clearly.','Voici ce que j’ai trouvé de plus proche, cela peut ne pas correspondre exactement à votre question. Reformulez ou précisez le sujet.']))+'</p>':'')+(r.used?askSpice():'')+chips()+(r.used?'':''),lt=r.used?r.ctx.join('\n'):'لم أجد جوابًا في محتوى التطبيق.';
     const viaClaude=function(){
     if(!S.kids&&window.claude&&claude.use){
       return claude.use('sample').then(function(sm){
