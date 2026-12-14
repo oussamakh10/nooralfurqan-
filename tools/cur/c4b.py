@@ -69,3 +69,30 @@ A(e('dua_times',
     'Parmi les moments où l’invocation est exaucée : le dernier tiers de la nuit, entre l’appel à la prière et l’iqama, pendant la prosternation (le Prophète ﷺ a dit : « Le serviteur est au plus près de son Seigneur lorsqu’il est prosterné ; multipliez donc les invocations »), la dernière heure du vendredi après l’Asr selon de nombreux savants, le jour d’Arafa, lorsque le jeûneur rompt son jeûne, en voyage, l’invocation de l’opprimé et celle du père pour son enfant. Les règles de l’invocation : la sincérité, la bonne opinion d’Allah, la persévérance sans impatience, commencer par la louange d’Allah et les bénédictions sur le Prophète ﷺ, et la nourriture licite.',
     ['رواه مسلم • رواه أبو داود والترمذي', 'Narrated by Muslim • Narrated by Abu Dawud and at-Tirmidhi', 'Rapporté par Muslim • Rapporté par Abu Dawud et at-Tirmidhi'],
     n=['النهي', 'نهي']))
+
+A(e('salah_count',
+    ['كم صلاة في اليوم', 'كم عدد الصلوات المفروضة', 'كم صلاة نصلي في اليوم والليلة'],
+    [['كم', 'عدد', 'كام', 'مره', 'مرات'], ['صلاه', 'صلوات', 'الصلوات', 'نصلي', 'اصلي']],
+    'الصلوات المفروضة خمس في اليوم والليلة: الفجر، والظهر، والعصر، والمغرب، والعشاء، وهي الركن الثاني من أركان الإسلام. قال تعالى: ﴿إِنَّ الصَّلَاةَ كَانَتْ عَلَى الْمُؤْمِنِينَ كِتَابًا مَّوْقُوتًا﴾ (النساء 103).',
+    'The obligatory prayers are five every day and night: Fajr, Dhuhr, Asr, Maghrib and Isha. They are the second pillar of Islam. Allah says: “Indeed, prayer has been decreed upon the believers at specified times” (An-Nisa 103).',
+    'Les prières obligatoires sont au nombre de cinq par jour et par nuit : Fajr, Dhouhr, Asr, Maghrib et Icha. Elles sont le deuxième pilier de l’islam. Allah dit : « La prière est, pour les croyants, une prescription à temps déterminé » (An-Nisa 103).',
+    ['القرآن الكريم، النساء 103', 'The Noble Quran, An-Nisa 103', 'Le Noble Coran, An-Nissa 103'],
+    n=['ركعه', 'ركعات', 'سنه', 'سنن', 'نافله', 'وسطي', 'الوسطي', 'قضاء', 'اقضي', 'استغفار', 'ذكر', 'تسبيح']))
+
+A(e('istighfar_count',
+    ['كم مرة أستغفر في اليوم', 'كم مرة يجب الاستغفار', 'كم عدد مرات الاستغفار'],
+    [['كم', 'عدد', 'مره', 'مرات', 'كام'], ['استغفار', 'الاستغفار', 'استغفر', 'استغفره']],
+    'ليس للاستغفار عدد محدد يجب الالتزام به، والإكثار منه سنّة. قال النبي ﷺ: «والله إني لأستغفر الله وأتوب إليه في اليوم أكثر من سبعين مرة».',
+    'There is no fixed number of times you must seek forgiveness; doing it often is a sunnah. The Prophet ﷺ said: “By Allah, I seek Allah’s forgiveness and turn to Him in repentance more than seventy times a day.”',
+    'Il n’existe aucun nombre fixe d’istighfar obligatoire ; en faire beaucoup est une sunna. Le Prophète ﷺ a dit : « Par Allah, je demande pardon à Allah et je reviens à Lui en repentir plus de soixante-dix fois par jour. »',
+    ['رواه البخاري', 'Narrated by al-Bukhari', 'Rapporté par al-Boukhari'],
+    ))
+
+A(e('hijri_months',
+    ['كم شهر في السنة الهجرية', 'ما هي الأشهر الهجرية', 'كم عدد الأشهر القمرية'],
+    [['كم', 'عدد', 'ما', 'ماهي', 'اسماء', 'اشهر', 'ترتيب'], ['اشهر', 'الاشهر', 'شهر', 'الشهور', 'شهور']],
+    'عدد الشهور اثنا عشر شهرًا، قال تعالى: ﴿إِنَّ عِدَّةَ الشُّهُورِ عِندَ اللَّهِ اثْنَا عَشَرَ شَهْرًا فِي كِتَابِ اللَّهِ﴾ (التوبة 36). وهي: المحرّم، وصفر، وربيع الأول، وربيع الآخر، وجمادى الأولى، وجمادى الآخرة، ورجب، وشعبان، ورمضان، وشوال، وذو القعدة، وذو الحجة.',
+    'The number of months is twelve. Allah says: “Indeed, the number of months with Allah is twelve months in the register of Allah” (At-Tawbah 36). They are: Muharram, Safar, Rabi al-Awwal, Rabi al-Thani, Jumada al-Ula, Jumada al-Akhirah, Rajab, Shaban, Ramadan, Shawwal, Dhu al-Qadah and Dhu al-Hijjah.',
+    'Le nombre de mois est de douze. Allah dit : « Le nombre des mois auprès d’Allah est de douze mois dans le Livre d’Allah » (At-Tawba 36). Ce sont : Mouharram, Safar, Rabi al-Awwal, Rabi ath-Thani, Joumada al-Oula, Joumada ath-Thania, Rajab, Chaaban, Ramadan, Chawwal, Dhou al-Qida et Dhou al-Hijja.',
+    ['القرآن الكريم، التوبة 36', 'The Noble Quran, At-Tawbah 36', 'Le Noble Coran, At-Tawba 36'],
+    n=['هجره', 'حرم', 'حرام', 'رمضان كم', 'صيام']))
