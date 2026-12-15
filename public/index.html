@@ -14237,7 +14237,34 @@ window.NF_DOCS={"privacy.html": "<!doctype html><html lang=\"ar\" dir=\"rtl\"><h
   var W={step:'hi',a:{},edit:false,hist:[]};
   var BT=0,FIRST=true;
   function rm(){try{return !!S.rm||matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){return false}}
-  function ico(n){try{return icoSvg(n)}catch(e){return ''}}
+  var P=function(b){return '<svg class="w2-i" viewBox="0 0 48 48" aria-hidden="true">'+b+'</svg>'};
+  function pie(f,c){return '<circle cx="24" cy="24" r="19" fill="#fff"/><circle cx="24" cy="24" r="19" fill="none" stroke="'+c+'" stroke-opacity=".3" stroke-width="2"/><circle cx="24" cy="24" r="9.5" fill="none" stroke="'+c+'" stroke-width="19" stroke-dasharray="'+(f*59.7).toFixed(1)+' 59.7" transform="rotate(-90 24 24)"/>'}
+  var OI={
+   'i-learn':P('<path d="M24 8 3 19l21 11 21-11z" fill="#0E6B57"/><path d="M12 25v9c0 3.5 5.4 6.5 12 6.5S36 37.5 36 34v-9l-12 6z" fill="#18A184"/><path d="M43 20v13" stroke="#F2B94B" stroke-width="3.4" stroke-linecap="round"/><circle cx="43" cy="35" r="3.4" fill="#F2B94B"/>'),
+   'i-quran':P('<path d="M4 11c7-2.4 14-1.4 20 3v27c-6-4.4-13-5.4-20-3z" fill="#F7D277"/><path d="M44 11c-7-2.4-14-1.4-20 3v27c6-4.4 13-5.4 20-3z" fill="#EDAE3C"/><path d="M24 14v27" stroke="#0E6B57" stroke-width="3"/><path d="M9 17c4-.8 8-.4 11 1.2M9 23c4-.8 8-.4 11 1.2M28 18.2c3-1.6 7-2 11-1.2M28 24.2c3-1.6 7-2 11-1.2" stroke="#B7791F" stroke-width="2" stroke-linecap="round" fill="none"/>'),
+   'i-hifz':P('<rect x="9" y="9" width="30" height="30" rx="5" fill="#E8744F"/><rect x="9" y="9" width="30" height="30" rx="5" fill="#F4A07F" transform="rotate(45 24 24)"/><circle cx="24" cy="24" r="6.5" fill="#FFF3D6"/><circle cx="24" cy="24" r="2.8" fill="#E8744F"/>'),
+   'i-review':P('<circle cx="24" cy="24" r="19" fill="#4F9BC4"/><path d="M14.5 25l7 7 12.5-14.5" stroke="#fff" stroke-width="5.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'),
+   'i-all':P('<circle cx="24" cy="24" r="20" fill="#8B7CC8"/><circle cx="24" cy="24" r="13" fill="#fff"/><circle cx="24" cy="24" r="7" fill="#8B7CC8"/><circle cx="24" cy="24" r="2.6" fill="#fff"/>'),
+   'i-seed':P('<path d="M24 41V24" stroke="#7A5230" stroke-width="4" stroke-linecap="round"/><path d="M24 26C12 26 8 18 8 11c10 0 16 5 16 15z" fill="#58C28F"/><path d="M24 30c10 0 15-6.5 15-12.5-9.5 0-15 3.5-15 12.5z" fill="#2E9E62"/><ellipse cx="24" cy="41" rx="10" ry="2.6" fill="#C9A26B"/>'),
+   'i-sapling':P('<path d="M24 42V20" stroke="#7A5230" stroke-width="4.2" stroke-linecap="round"/><path d="M24 24C12 24 7 16 7 8c11 0 17 6 17 16z" fill="#58C28F"/><path d="M24 29c11 0 17-7 17-14-10.5 0-17 4-17 14z" fill="#2E9E62"/><path d="M24 20c-5-1-8-5-8-10 5 0 8 3 8 10z" fill="#8EDDB4"/><ellipse cx="24" cy="42" rx="11" ry="2.8" fill="#C9A26B"/>'),
+   'i-tree':P('<rect x="21" y="26" width="6" height="16" rx="2.5" fill="#7A5230"/><circle cx="24" cy="19" r="14" fill="#2E9E62"/><circle cx="16" cy="22" r="8" fill="#58C28F"/><circle cx="32" cy="14" r="6" fill="#58C28F"/><circle cx="31" cy="24" r="5" fill="#1F7F4E"/>'),
+   'i-compass':P('<circle cx="24" cy="24" r="19" fill="#4F9BC4"/><circle cx="24" cy="24" r="14.5" fill="#fff"/><path d="M31 17l-5 10-10 5 5-10z" fill="#E8744F"/><path d="M31 17l-5 10-4.5-4.5z" fill="#F4A07F"/><circle cx="24" cy="24" r="2.2" fill="#fff"/>'),
+   'i-pie5':P(pie(1/6,'#17A184')),'i-pie10':P(pie(1/3,'#E7A92F')),'i-pie20':P(pie(2/3,'#E8744F')),'i-pie30':P(pie(1,'#4F9BC4')),
+   'i-sunrise':P('<path d="M6 34a18 18 0 0 1 36 0z" fill="#F7B545"/><path d="M6 38h36" stroke="#E8744F" stroke-width="3.6" stroke-linecap="round"/><path d="M24 6v6M9 14l4 4M39 14l-4 4" stroke="#F7B545" stroke-width="3.6" stroke-linecap="round"/>'),
+   'i-sun':P('<circle cx="24" cy="24" r="10" fill="#F7B545"/><path d="M24 4v6M24 38v6M4 24h6M38 24h6M10 10l4 4M34 34l4 4M38 10l-4 4M14 34l-4 4" stroke="#F2A230" stroke-width="3.6" stroke-linecap="round"/>'),
+   'i-sunset':P('<path d="M8 36a16 16 0 0 1 32 0z" fill="#E8744F"/><path d="M4 40h40" stroke="#8B7CC8" stroke-width="3.6" stroke-linecap="round"/><path d="M12 28l-4-3M36 28l4-3M24 16V10" stroke="#F4A07F" stroke-width="3.6" stroke-linecap="round"/>'),
+   'i-moon':P('<path d="M38 28A16 16 0 1 1 20 8a13 13 0 0 0 18 20z" fill="#F2C94C"/><circle cx="35" cy="12" r="2.6" fill="#F2C94C"/><circle cx="41" cy="20" r="1.8" fill="#F2C94C"/>'),
+   'i-bell':P('<path d="M24 6a12 12 0 0 0-12 12v8l-4 6h32l-4-6V18A12 12 0 0 0 24 6z" fill="#F2B94B"/><path d="M19 36a5 5 0 0 0 10 0z" fill="#C9951A"/><circle cx="24" cy="6" r="2.6" fill="#C9951A"/>'),
+   'i-bellx':P('<path d="M24 6a12 12 0 0 0-12 12v8l-4 6h32l-4-6V18A12 12 0 0 0 24 6z" fill="#B9B3C9"/><path d="M19 36a5 5 0 0 0 10 0z" fill="#8F88A5"/><path d="M8 8l32 32" stroke="#E8744F" stroke-width="4.4" stroke-linecap="round"/>'),
+   'i-q':P('<rect x="6" y="6" width="36" height="36" rx="9" fill="#17A184"/><path d="M15 25l6.5 6.5L34 17" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'),
+   'i-fire':P('<path d="M24 44c9 0 15-6 15-14 0-6-4-10-6-16-3 3-5 5-6 9-2-5-2-9 1-13-9 4-15 11-15 20 0 8 5 14 11 14z" fill="#E8744F"/><path d="M24 44c5 0 8-3.5 8-8 0-4-3-6-4-9-3 2.5-4 4.5-4 8-2-2-2-4-1-7-4 3-7 6-7 10 0 4 3 6 8 6z" fill="#F7B545"/>'),
+   'i-lock':P('<path d="M24 5l16 6v12c0 10-7 17-16 20C15 40 8 33 8 23V11z" fill="#17A184"/><path d="M24 5l16 6v12c0 10-7 17-16 20z" fill="#0E6B57"/><rect x="17" y="21" width="14" height="11" rx="3" fill="#fff"/><path d="M20 21v-3a4 4 0 0 1 8 0v3" stroke="#fff" stroke-width="3" fill="none"/>'),
+   'i-book':P('<rect x="9" y="6" width="28" height="36" rx="4" fill="#4F9BC4"/><rect x="13" y="6" width="24" height="36" rx="3" fill="#7DBBDD"/><path d="M19 15h13M19 22h13M19 29h8" stroke="#fff" stroke-width="3" stroke-linecap="round"/>'),
+   'i-sound':P('<path d="M7 18h8l10-8v28l-10-8H7z" fill="#8B7CC8"/><path d="M31 17c3 3 3 11 0 14M36 12c6 6 6 18 0 24" stroke="#B3A7E0" stroke-width="3.6" stroke-linecap="round" fill="none"/>'),
+   'i-star':P('<path d="M24 4l6 12.5 13.5 1.8-9.8 9.5 2.4 13.7L24 35l-12.1 6.5 2.4-13.7-9.8-9.5L18 16.5z" fill="#F2B94B"/><path d="M24 4l6 12.5 13.5 1.8-9.8 9.5L24 35z" fill="#E9A32A"/>')
+  };
+  function ico(n){return OI[n]||(function(){try{return icoSvg(n)}catch(e){return ''}})()}
+  function icoOf(step,v){var o=Q[step].o.filter(function(x){return String(x[0])===String(v)})[0];return o?o[1]:''}
   function isNew(){return !(S.prof&&S.prof.done)&&!S.welcomed}
   function running(){return !!document.getElementById('wl')}
   function nm(){return (W.a.name||'').trim()}
@@ -14246,30 +14273,30 @@ window.NF_DOCS={"privacy.html": "<!doctype html><html lang=\"ar\" dir=\"rtl\"><h
   var Q={
     goal:{h:['ما الذي تريده من نور الفرقان؟','What do you want from Nur al-Furqan?','Que voulez-vous de Nûr al-Furqân ?'],
       say:['اختر ما يهمّك الآن، ويمكنك تغييره في أي وقت.','Pick what matters now. You can change it any time.','Choisissez ce qui compte maintenant. Vous pourrez changer à tout moment.'],
-      o:[['learn','🎓',['أتعلّم الأساسيات','Learn the basics','Apprendre les bases'],['دروس قصيرة خطوة بخطوة','Short step-by-step lessons','Leçons courtes pas à pas'],'a'],
-         ['khatma','📖',['أختم القرآن','Complete the Qur’an','Terminer le Coran'],['ورد يومي يوصلك للختم','A daily portion to the end','Un passage par jour'],'b'],
-         ['hifz','🌟',['أحفظ القرآن','Memorise the Qur’an','Mémoriser le Coran'],['تكرار ومراجعة منتظمة','Repetition and steady review','Répétition et révision régulière'],'c'],
-         ['review','✅',['أراجع ما أعرفه','Review what I know','Réviser mes acquis'],['أسئلة تعيد لك ما نسيت','Questions that bring back what faded','Des questions qui rappellent ce qui s’oublie'],'d'],
-         ['all','🎯',['كل ذلك','A bit of everything','Un peu de tout'],['مزيج متوازن','A balanced mix','Un mélange équilibré'],'e']]},
+      o:[['learn','i-learn',['أتعلّم الأساسيات','Learn the basics','Apprendre les bases'],['دروس قصيرة خطوة بخطوة','Short step-by-step lessons','Leçons courtes pas à pas'],'a'],
+         ['khatma','i-quran',['أختم القرآن','Complete the Qur’an','Terminer le Coran'],['ورد يومي يوصلك للختم','A daily portion to the end','Un passage par jour'],'b'],
+         ['hifz','i-hifz',['أحفظ القرآن','Memorise the Qur’an','Mémoriser le Coran'],['تكرار ومراجعة منتظمة','Repetition and steady review','Répétition et révision régulière'],'c'],
+         ['review','i-review',['أراجع ما أعرفه','Review what I know','Réviser mes acquis'],['أسئلة تعيد لك ما نسيت','Questions that bring back what faded','Des questions qui rappellent ce qui s’oublie'],'d'],
+         ['all','i-all',['كل ذلك','A bit of everything','Un peu de tout'],['مزيج متوازن','A balanced mix','Un mélange équilibré'],'e']]},
     lvl:{h:['كيف تقيّم معرفتك بالدين؟','How well do you know your faith?','Comment jugez-vous vos connaissances ?'],
       say:['لا حرج أبدًا، سنبدأ من حيث أنت.','No worries at all, we start where you are.','Aucun souci, on part de votre niveau.'],
-      o:[['b','🌙',['مبتدئ','Beginner','Débutant'],['أبدأ من الصفر','Starting from zero','Je pars de zéro'],'a'],
-         ['m','📖',['متوسط','Intermediate','Intermédiaire'],['أعرف الأساسيات','I know the basics','Je connais les bases'],'b'],
-         ['a','🎓',['متقدم','Advanced','Avancé'],['أريد التعمّق','I want to go deeper','Je veux approfondir'],'c'],
-         ['test','🧭',['لا أدري، اختبرني','Not sure, test me','Je ne sais pas, testez-moi'],['سؤالان سريعان بلا درجات','Two quick questions, no scores','Deux questions rapides, sans note'],'d']]},
+      o:[['b','i-seed',['مبتدئ','Beginner','Débutant'],['أبدأ من الصفر','Starting from zero','Je pars de zéro'],'a'],
+         ['m','i-sapling',['متوسط','Intermediate','Intermédiaire'],['أعرف الأساسيات','I know the basics','Je connais les bases'],'b'],
+         ['a','i-tree',['متقدم','Advanced','Avancé'],['أريد التعمّق','I want to go deeper','Je veux approfondir'],'c'],
+         ['test','i-compass',['لا أدري، اختبرني','Not sure, test me','Je ne sais pas, testez-moi'],['سؤالان سريعان بلا درجات','Two quick questions, no scores','Deux questions rapides, sans note'],'d']]},
     mins:{h:['كم دقيقة تناسبك كل يوم؟','How many minutes a day suit you?','Combien de minutes par jour ?'],
       say:['القليل الدائم خير من الكثير المنقطع.','A little, steadily, beats a lot, rarely.','Peu mais régulier vaut mieux que beaucoup, rarement.'],
-      o:[[5,'⚡',['5','5','5'],['بداية خفيفة','Light start','Début léger'],'a'],
-         [10,'🌟',['10','10','10'],['إيقاع مريح','Comfortable','Confortable'],'b'],
-         [20,'🔥',['20','20','20'],['تقدّم أسرع','Faster','Plus rapide'],'c'],
-         [30,'🎯',['30+','30+','30+'],['للمتفرّغ','Dedicated','Motivé'],'d']]},
+      o:[[5,'i-pie5',['5','5','5'],['بداية خفيفة','Light start','Début léger'],'a'],
+         [10,'i-pie10',['10','10','10'],['إيقاع مريح','Comfortable','Confortable'],'b'],
+         [20,'i-pie20',['20','20','20'],['تقدّم أسرع','Faster','Plus rapide'],'c'],
+         [30,'i-pie30',['30+','30+','30+'],['للمتفرّغ','Dedicated','Motivé'],'d']]},
     rem:{h:['متى أذكّرك بلطف؟','When shall I give you a gentle nudge?','Quand vous rappeler, en douceur ?'],
       say:['التذكير يحفظ سلسلتك، ومعه هديتي: درعٌ يحميها ليلةً واحدة.','A reminder protects your streak, plus my gift: a shield that guards it for one night.','Un rappel protège votre série, et mon cadeau : un bouclier pour une nuit.'],
-      o:[['07:00','🌅',['صباحًا · 7:00','Morning · 7:00','Matin · 7h00'],['ابدأ يومك بنور','Start the day with light','Commencez dans la lumière'],'a'],
-         ['13:00','☀️',['ظهرًا · 1:00','Noon · 1:00 pm','Midi · 13h00'],['استراحة قصيرة','A short break','Une courte pause'],'b'],
-         ['17:00','🌇',['بعد العصر · 5:00','Afternoon · 5:00 pm','Après-midi · 17h00'],['قبل المغرب','Before sunset','Avant le coucher du soleil'],'c'],
-         ['20:00','🌙',['مساءً · 8:00','Evening · 8:00 pm','Soir · 20h00'],['ختام اليوم','End of the day','Fin de journée'],'d'],
-         ['none','🔕',['لا تذكير','No reminder','Pas de rappel'],['يمكنك تفعيله لاحقًا','Turn it on later in Settings','À activer plus tard'],'e']]}
+      o:[['07:00','i-sunrise',['صباحًا · 7:00','Morning · 7:00','Matin · 7h00'],['ابدأ يومك بنور','Start the day with light','Commencez dans la lumière'],'a'],
+         ['13:00','i-sun',['ظهرًا · 1:00','Noon · 1:00 pm','Midi · 13h00'],['استراحة قصيرة','A short break','Une courte pause'],'b'],
+         ['17:00','i-sunset',['بعد العصر · 5:00','Afternoon · 5:00 pm','Après-midi · 17h00'],['قبل المغرب','Before sunset','Avant le coucher du soleil'],'c'],
+         ['20:00','i-moon',['مساءً · 8:00','Evening · 8:00 pm','Soir · 20h00'],['ختام اليوم','End of the day','Fin de journée'],'d'],
+         ['none','i-bellx',['لا تذكير','No reminder','Pas de rappel'],['يمكنك تفعيله لاحقًا','Turn it on later in Settings','À activer plus tard'],'e']]}
   };
   var TRY=[
     {q:['كم عدد أركان الإسلام؟','How many pillars does Islam have?','Combien de piliers compte l’islam ?'],o:[['3','3','3'],['4','4','4'],['5','5','5'],['6','6','6']],c:2},
@@ -14298,7 +14325,7 @@ window.NF_DOCS={"privacy.html": "<!doctype html><html lang=\"ar\" dir=\"rtl\"><h
   function pvHtml(){
     var r=W.a.rem;if(!r||r==='none')return '';
     var o=Q.rem.o.filter(function(x){return x[0]===r})[0],tm=o?tt(o[2]).split('·')[1]||r:r;
-    return '<div class="w2-pv" aria-hidden="true"><i>'+ico('🔔')+'</i><div><b>'+esc(tt(['نور الفرقان','Nur al-Furqan','Nûr al-Furqân']))+' <em>'+esc(tm.trim())+'</em></b><span>'+esc(tt(['حان موعد درسك. دقائق قليلة تكفي.','Time for your lesson. A few minutes is enough.','C’est l’heure de votre leçon. Quelques minutes suffisent.']))+'</span></div></div>';
+    return '<div class="w2-pv" aria-hidden="true"><i>'+ico('i-bell')+'</i><div><b>'+esc(tt(['نور الفرقان','Nur al-Furqan','Nûr al-Furqân']))+' <em>'+esc(tm.trim())+'</em></b><span>'+esc(tt(['حان موعد درسك. دقائق قليلة تكفي.','Time for your lesson. A few minutes is enough.','C’est l’heure de votre leçon. Quelques minutes suffisent.']))+'</span></div></div>';
   }
 
   /* ---------- رسم ---------- */
@@ -14329,7 +14356,7 @@ window.NF_DOCS={"privacy.html": "<!doctype html><html lang=\"ar\" dir=\"rtl\"><h
   function minsGrid(){
     return '<div class="w2-mgrid" role="radiogroup">'+Q.mins.o.map(function(o){
       var on=String(W.a.mins)===String(o[0]);
-      return '<button class="w2-m t-'+o[4]+(on?' on':'')+'" role="radio" aria-checked="'+on+'" data-wl-opt="'+o[0]+'"><b>'+esc(tt(o[2]))+'</b><span>'+esc(tt(['دقيقة','min','min']))+'</span><small>'+esc(tt(o[3]))+'</small></button>'}).join('')+'</div><div id="w2est" aria-live="polite">'+estHtml()+'</div>';
+      return '<button class="w2-m t-'+o[4]+(on?' on':'')+'" role="radio" aria-checked="'+on+'" data-wl-opt="'+o[0]+'">'+ico(o[1])+'<b>'+esc(tt(o[2]))+'</b><span>'+esc(tt(['دقيقة','min','min']))+'</span><small>'+esc(tt(o[3]))+'</small></button>'}).join('')+'</div><div id="w2est" aria-live="polite">'+estHtml()+'</div>';
   }
   function tBody(){
     var t=tState(),q=TRY[t.i],L=LANG==='ar'?['أ','ب','ج','د']:['A','B','C','D'];
@@ -14346,11 +14373,12 @@ window.NF_DOCS={"privacy.html": "<!doctype html><html lang=\"ar\" dir=\"rtl\"><h
   function summaryRows(){
     function lab(step,v){var o=Q[step].o.filter(function(x){return String(x[0])===String(v)})[0];return o?tt(o[2]):''}
     var m=W.a.mins?(tt([W.a.mins+' دقيقة يوميًا',W.a.mins+' min a day',W.a.mins+' min par jour'])):'';
-    var rows=[['🎯',tt(['هدفك','Your goal','Votre objectif']),lab('goal',W.a.goal)],
-      ['⚡',tt(['وردك اليومي','Daily time','Temps quotidien']),m],
-      ['🌙',tt(['مستواك','Your level','Votre niveau']),lab('lvl',W.a.lvl)],
-      ['🔔',tt(['تذكيرك','Your reminder','Votre rappel']),lab('rem',W.a.rem)]].filter(function(r){return r[2]});
-    if(!rows.length)rows=[['🌟',tt(['مسارك','Your path','Votre parcours']),tt(['جاهز للبدء','Ready to begin','Prêt à commencer'])]];
+    var mk=W.a.mins?'i-pie'+W.a.mins:'i-star';
+    var rows=[[icoOf('goal',W.a.goal)||'i-all',tt(['هدفك','Your goal','Votre objectif']),lab('goal',W.a.goal)],
+      [mk,tt(['وردك اليومي','Daily time','Temps quotidien']),m],
+      [icoOf('lvl',W.a.lvl)||'i-seed',tt(['مستواك','Your level','Votre niveau']),lab('lvl',W.a.lvl)],
+      [icoOf('rem',W.a.rem)||'i-bell',tt(['تذكيرك','Your reminder','Votre rappel']),lab('rem',W.a.rem)]].filter(function(r){return r[2]});
+    if(!rows.length)rows=[['i-star',tt(['مسارك','Your path','Votre parcours']),tt(['جاهز للبدء','Ready to begin','Prêt à commencer'])]];
     return '<div class="w2-sum">'+rows.map(function(r,i){return '<div class="w2-sr" style="animation-delay:'+(.15+i*.12)+'s"><span class="w2-oi">'+ico(r[0])+'</span><span class="w2-ot"><small>'+esc(r[1])+'</small><b>'+esc(r[2])+'</b></span></div>'}).join('')+'</div>';
   }
   function ctaEnd(){var g=W.a.goal;return (g==='khatma'||g==='hifz')?tt(['افتح المصحف','Open the Qur’an','Ouvrir le Coran']):tt(['ابدأ أول درس','Start the first lesson','Commencer la première leçon'])}
@@ -14381,15 +14409,15 @@ window.NF_DOCS={"privacy.html": "<!doctype html><html lang=\"ar\" dir=\"rtl\"><h
     var title='',sub='',body='',foot='';
     if(hi){
       title=tt(['تعلّم دينك في دقائق كل يوم','Learn your faith in minutes a day','Apprenez votre foi en quelques minutes par jour']);
-      sub=tt(['نور الفرقان: دروس قصيرة، قرآن، أذكار ومواقيت الصلاة، برفقة الهدهد.','Nur al-Furqan: short lessons, Qur’an, adhkar and prayer times, with the Hoopoe.','Nûr al-Furqân : leçons courtes, Coran, adhkar et heures de prière, avec le Hudhud.']);
-      body='<ul class="w2-vals">'+[['📖',['أسئلة متنوعة بتصحيح وشرح فوري','Varied questions with instant feedback','Des questions variées, corrigées et expliquées']],['🔥',['سلسلة أيام تحفّزك كل يوم','A daily streak that keeps you going','Une série quotidienne qui motive']],['🔒',['تقدّمك على جهازك، بلا إعلانات','Your progress stays on your device, no ads','Votre progression reste sur votre appareil, sans pub']]].map(function(v){return '<li><span class="w2-oi">'+ico(v[0])+'</span><span>'+esc(tt(v[1]))+'</span></li>'}).join('')+'</ul>';
+      sub=tt(['دروس قصيرة، قرآن، أذكار ومواقيت الصلاة.','Short lessons, Qur’an, adhkar and prayer times.','Leçons courtes, Coran, adhkar et heures de prière.']);
+      body='<ul class="w2-vals">'+[['i-q',['أسئلة متنوعة بتصحيح وشرح فوري','Varied questions with instant feedback','Des questions variées, corrigées et expliquées']],['i-fire',['سلسلة أيام تحفّزك كل يوم','A daily streak that keeps you going','Une série quotidienne qui motive']],['i-lock',['تقدّمك على جهازك، بلا إعلانات','Your progress stays on your device, no ads','Votre progression reste sur votre appareil, sans pub']]].map(function(v){return '<li><span class="w2-oi">'+ico(v[0])+'</span><span>'+esc(tt(v[1]))+'</span></li>'}).join('')+'</ul>';
       foot='<button class="w2-cta" data-wl="next">'+esc(tt(['ابدأ','Begin','Commencer']))+'</button>'+
         '<p class="w2-legal">'+esc(tt(['بالمتابعة توافق على','By continuing you accept the','En continuant vous acceptez la']))+' <a href="privacy.html" target="_blank" rel="noopener">'+esc(tt(['سياسة الخصوصية','Privacy policy','politique de confidentialité']))+'</a> '+esc(tt(['و','and','et']))+' <a href="terms.html" target="_blank" rel="noopener">'+esc(tt(['شروط الاستخدام','Terms of use','conditions d’utilisation']))+'</a></p>';
     }else if(s==='facts'){
       title=tt(['كل هذا بين يديك','All of this is yours','Tout cela est à vous']);
       var n=function(v){try{return N(v)}catch(e){return String(v)}};
       body='<div class="w2-stats">'+[[units(),['وحدة','units','unités']],[lessons(),['درسًا قصيرًا','short lessons','leçons courtes']],[qcount(),['سؤالًا مشروحًا','explained questions','questions expliquées']]].map(function(x,i){return '<div class="w2-st t-'+'abc'[i]+'"><b>'+esc(n(x[0]))+'</b><span>'+esc(tt(x[1]))+'</span></div>'}).join('')+'</div>'+
-        '<ul class="w2-vals">'+[['📖',['من أركان الإسلام إلى السيرة والأخلاق','From the pillars of Islam to the Seerah and manners','Des piliers de l’islam à la Sîra et aux bonnes manières']],['🔊',['مصحف وتفسير وتلاوة وحفظ','Mushaf, tafsir, recitation and memorisation','Mushaf, tafsir, récitation et mémorisation']],['🌟',['أذكار ومواقيت الصلاة وألعاب للمراجعة','Adhkar, prayer times and review games','Adhkar, heures de prière et jeux de révision']]].map(function(v){return '<li><span class="w2-oi">'+ico(v[0])+'</span><span>'+esc(tt(v[1]))+'</span></li>'}).join('')+'</ul>';
+        '<ul class="w2-vals">'+[['i-book',['من أركان الإسلام إلى السيرة والأخلاق','From the pillars of Islam to the Seerah and manners','Des piliers de l’islam à la Sîra et aux bonnes manières']],['i-sound',['مصحف وتفسير وتلاوة وحفظ','Mushaf, tafsir, recitation and memorisation','Mushaf, tafsir, récitation et mémorisation']],['i-star',['أذكار ومواقيت الصلاة وألعاب للمراجعة','Adhkar, prayer times and review games','Adhkar, heures de prière et jeux de révision']]].map(function(v){return '<li><span class="w2-oi">'+ico(v[0])+'</span><span>'+esc(tt(v[1]))+'</span></li>'}).join('')+'</ul>';
       foot='<button class="w2-cta" data-wl="next">'+esc(tt(['متابعة','Continue','Continuer']))+'</button>';
     }else if(s==='try'){
       body=tBody();var t0=tState();
@@ -14406,7 +14434,7 @@ window.NF_DOCS={"privacy.html": "<!doctype html><html lang=\"ar\" dir=\"rtl\"><h
     }else if(s==='end'){
       title=tt(['خطتك الأولى','Your first plan','Votre premier plan']);
       body=summaryRows()+(W.a.goal==='khatma'||W.a.goal==='hifz'?'':'<div class="w2-est end"><b>'+esc(tt(['الوجهة','Destination','Destination']))+'</b><span>'+esc(tt(['منهج كامل من '+lessons()+' درسًا، تنهيه في '+est(W.a.mins||10)+'.','A full path of '+lessons()+' lessons, finished in '+est(W.a.mins||10)+'.','Un parcours de '+lessons()+' leçons, terminé en '+est(W.a.mins||10)+'.']))+'</span></div>')+
-        '<div class="w2-gift">'+ico('🔥')+'<span>'+esc(tt(['هديتي: درع يحمي سلسلتك ليلةً واحدة إن غبتَ يومًا.','My gift: a shield that protects your streak for one night if you miss a day.','Mon cadeau : un bouclier qui protège votre série une nuit si vous manquez un jour.']))+'</span></div>';
+        '<div class="w2-gift">'+ico('i-fire')+'<span>'+esc(tt(['هديتي: درع يحمي سلسلتك ليلةً واحدة إن غبتَ يومًا.','My gift: a shield that protects your streak for one night if you miss a day.','Mon cadeau : un bouclier qui protège votre série une nuit si vous manquez un jour.']))+'</span></div>';
       foot='<button class="w2-cta" data-wl="finish">'+esc(ctaEnd())+'</button><button class="w2-sec" data-wl="explore">'+esc(tt(['أستكشف التطبيق أولًا','Explore the app first','Explorer d’abord']))+'</button>';
     }else{
       title=tt(Q[s]?Q[s].h:['','','']);
@@ -14621,6 +14649,36 @@ window.NF_DOCS={"privacy.html": "<!doctype html><html lang=\"ar\" dir=\"rtl\"><h
    '.w2-cta{height:56px;border-radius:18px;border:0;border-bottom:4px solid #0A4A3D;background:var(--br);color:#FFF6DB;font-weight:800;font-size:1.12rem;font-family:inherit;cursor:pointer;transition:transform .1s}.w2-cta:active:not(:disabled){transform:translateY(3px);border-bottom-width:1px}.w2-cta:disabled{background:var(--line);border-bottom-color:#CFC6AA;color:var(--mute);cursor:not-allowed}',
    '.w2-sec{height:44px;border:0;background:transparent;color:var(--br);font-weight:800;font-size:.98rem;font-family:inherit;cursor:pointer}html[data-theme=dark] .w2-sec{color:var(--gold)}',
    '.w2-legal{margin:0;text-align:center;font-size:.8rem;color:var(--mute);line-height:1.7}.w2-legal a{color:var(--br);font-weight:700}',
+   /* ملء الهاتف: أحجام تتبع ارتفاع الشاشة */
+   '.w2-band{padding-bottom:44px}.w2-art{height:clamp(112px,17vh,176px)}.w2-bird svg{height:clamp(96px,14.5vh,150px)!important}.w2-sun{width:clamp(170px,26vh,250px)}',
+   '.big .w2-art{height:clamp(170px,24vh,250px)}.big .w2-bird svg{height:clamp(140px,20vh,206px)!important}.big .w2-sun{width:clamp(240px,34vh,340px)}.w2-band.big{padding-bottom:50px}',
+   '.w2-back,.w2-l{height:46px}.w2-back{width:46px}.w2-l{min-width:44px;font-size:.92rem}',
+   '.w2-bub{font-size:1.1rem;padding:11px 16px;border-radius:18px}',
+   '.w2-sheet{margin-top:-28px;border-radius:30px 30px 0 0}.w2-scroll{padding:24px 18px 10px;gap:clamp(10px,1.6vh,16px)}',
+   '.w2-h{font-size:clamp(1.55rem,3.6vh,2.05rem)}.s-hi .w2-h{font-size:clamp(1.65rem,3.8vh,2.15rem)}.w2-sub{font-size:1.06rem}',
+   '.w2-oi{width:clamp(52px,7.2vh,66px);height:clamp(52px,7.2vh,66px);border-radius:19px}.w2-oi .w2-i{width:74%;height:74%}.w2-oi .ei{width:70%;height:70%}',
+   '.w2-i{display:block}',
+   '.w2-opts{gap:clamp(9px,1.5vh,14px)}',
+   '.w2-o{min-height:clamp(74px,9.8vh,98px);padding:10px 14px;gap:14px;border-radius:22px;border-width:2px;border-bottom-width:5px;box-shadow:0 2px 0 rgba(0,0,0,.02)}',
+   '.w2-o .w2-ot b{font-size:clamp(1.12rem,2.4vh,1.3rem)}.w2-o .w2-ot small{font-size:1rem}',
+   '.w2-o.on{border-color:var(--br);background:var(--sage);transform:translateY(-1px);box-shadow:0 0 0 3px rgba(14,107,87,.16)}',
+   '.w2-o.on .w2-oi{box-shadow:0 0 0 3px #fff inset}',
+   '.w2-ck{width:30px;height:30px;border-width:2.5px}',
+   '.w2-m{min-height:clamp(128px,17vh,164px);border-radius:24px;border-bottom-width:5px;gap:2px}.w2-m .w2-i{width:clamp(42px,6vh,54px);height:clamp(42px,6vh,54px);margin-bottom:2px}.w2-m b{font-size:clamp(2.1rem,4.6vh,2.7rem)}.w2-m span{font-size:1.02rem}.w2-m small{font-size:.98rem}',
+   '.w2-m.on{background:var(--sage);border-color:var(--br);box-shadow:0 0 0 3px rgba(14,107,87,.16)}',
+   '.w2-vals li{min-height:clamp(60px,8vh,76px);border-radius:20px;border-bottom-width:4px;font-size:1.05rem}',
+   '.w2-st{padding:clamp(16px,2.6vh,26px) 4px;border-radius:22px}.w2-st b{font-size:clamp(1.8rem,4vh,2.4rem)}',
+   '.w2-sr{border-radius:20px;border-bottom-width:4px;padding:10px 14px}',
+   '.w2-cta{height:clamp(58px,7.4vh,70px);border-radius:20px;border-bottom-width:5px;border-bottom-color:#08392F;background:linear-gradient(180deg,#16886E,#0E6B57);font-size:clamp(1.15rem,2.4vh,1.3rem);box-shadow:inset 0 2px 0 rgba(255,255,255,.22)}',
+   '.w2-cta:active:not(:disabled){border-bottom-width:2px;transform:translateY(3px)}.w2-cta:disabled{background:var(--line);box-shadow:none;border-bottom-color:#CFC6AA}',
+   '.w2-sec{height:50px;border-radius:16px;border:2px solid var(--line);border-bottom-width:4px;background:var(--card);color:var(--br);font-size:1rem}.w2-sec:active{transform:translateY(2px);border-bottom-width:2px}',
+   '.w2-foot{gap:9px;padding-top:12px}',
+   '.w2-pv{border-radius:20px}',
+   /* شاشات الأسئلة: الهدهد بجانب فقاعته لتتّسع الورقة */
+   '.w2-band:not(.big){display:grid;grid-template-columns:auto 1fr;column-gap:10px;align-items:center;padding-bottom:40px}.w2-band:not(.big) .w2-top{grid-column:1/-1}',
+   '.w2-band:not(.big) .w2-art{width:clamp(96px,14vh,124px);height:clamp(92px,13vh,116px);margin:0}.w2-band:not(.big) .w2-bird svg{height:clamp(84px,12vh,108px)!important}.w2-band:not(.big) .w2-sun{width:clamp(120px,17vh,150px)}',
+   '.w2-band:not(.big) .w2-bub{margin:0;align-self:center}.w2-band:not(.big) .w2-bub:before{top:50%;inset-inline-start:-6px;margin-top:-6px;transform:rotate(-45deg)}',
+   '.w2-band:not(.big) .w2-art:last-child{grid-column:1/-1;margin:0 auto}',
    '@media (max-height:700px){.big .w2-art{height:min(24vh,170px)}.big .w2-bird svg{height:min(21vh,150px)!important}.w2-art{height:92px}.w2-bird svg{height:80px!important}.w2-h{font-size:1.4rem}}',
    '@media (max-height:600px){.w2-art{display:none}.w2-band{padding-bottom:30px}.w2-sun,.w2-arch{display:none}}',
    '@media (prefers-reduced-motion:reduce){.w2-bird,.w2-scroll,.w2-sr,.w2-est,.w2-pv,.w2-bub.pop{animation:none!important}.w2-build li{animation:none;opacity:1}.w2-bk{animation:none;background:#2E9E62;border-color:#2E9E62;color:#fff}.w2-prog i{transition:none}}'
