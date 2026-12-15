@@ -22,7 +22,8 @@
   /* حركة: احترام «تقليل الحركة» في كل مكان */
   '@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}'+
   /* إعدادات: صفوف الخيارات العمودية (لغة/مظهر) لا تمدّد التسمية الفارغة 150px */
-  '#cele .setrow:has(>.opts2>.tag:nth-child(3))>span:first-child{flex:none!important}#cele .setrow>span:empty{display:none!important}'+
+  '.wfoot .btn.sm{min-height:44px!important}'+
+   '#cele .setrow:has(>.opts2>.tag:nth-child(3))>span:first-child{flex:none!important}#cele .setrow>span:empty{display:none!important}'+
   /* خط نظام كبير: لا قصّ ولا تداخل */
   '#page .btn,#page .tag,#page .chip{overflow-wrap:anywhere}';
   var s=document.createElement('style');s.id='d43css';s.textContent=css;document.head.appendChild(s);
