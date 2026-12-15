@@ -349,6 +349,9 @@
     return start(true);
   };
   try{openOnboard=window.openOnboard}catch(e){}
+  /* v173: the legacy question-asking onboarding is gone; any old caller opens the new flow */
+  window.renderOnboard=function(){window.openOnboard()};
+  try{renderOnboard=window.renderOnboard}catch(e){}
   (function boot(){
     if(!isNew())return;
     var w=function(){if(document.getElementById('splash'))return setTimeout(w,120);var m=document.getElementById('lgm');if(m)m.hidden=true;start(false)};
