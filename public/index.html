@@ -14466,8 +14466,16 @@ window.NF_DOCS={"privacy.html": "<!doctype html><html lang=\"ar\" dir=\"rtl\"><h
     if(inp){var go1=function(e){if(e.key==='Enter')next()};inp.addEventListener('keydown',go1);var i2=document.getElementById('wlin2');if(i2)i2.addEventListener('keydown',go1);if(!rm())setTimeout(function(){try{inp.focus({preventScroll:true})}catch(e){}},600)}
     if(s==='end'){try{confetti()}catch(e){}}
     FIRST=false;
+    fit();
     if(!W.edit){S.ws=s;S.wa=W.a;try{save()}catch(e){}}
   }
+  function fit(){
+    var r=document.getElementById('wl');if(!r)return;
+    r.classList.remove('f1','f2','f3');
+    var chk=function(){var s=r.querySelector('.w2-scroll');return s&&s.scrollHeight>s.clientHeight+2};
+    ['f1','f2','f3'].some(function(k){if(!chk())return true;r.classList.add(k);return false});
+  }
+  window.addEventListener('resize',function(){if(running())fit()});
   function collect(){
     var a=document.getElementById('wlin');if(!a)return true;
     if(W.step==='who'){
@@ -14542,11 +14550,15 @@ window.NF_DOCS={"privacy.html": "<!doctype html><html lang=\"ar\" dir=\"rtl\"><h
   }
   function go2(t){try{window.go?window.go(t):0}catch(e){}}
 
-  var RAF=0,LT=0,LV=-1;
+  var RAF=0,LT=0,LV=-1,LI=-1,PEN=[0,2,4,7,9];
   function ageTick(v){
     if(v===LV)return;var now=Date.now(),cross=(LV>=0&&((LV<13)!==(v<13)));LV=v;
-    if(now-LT<45&&!cross)return;LT=now;
-    try{var f=392*Math.pow(2,(v-3)/77*1.25);if(cross){tone(f,0,.09,'sine',.09);tone(f*1.5,.07,.14,'sine',.07);buzz(14)}else{tone(f,0,.04,'sine',.055);buzz(4)}}catch(e){}
+    var idx=Math.min(14,Math.floor((v-3)/77*15));
+    try{
+      if(cross){var g=261.63*Math.pow(2,(PEN[idx%5]+12*Math.floor(idx/5))/12);tone(g,0,.22,'sine',.1);tone(g*1.5,.08,.3,'sine',.08);tone(g*2,.08,.2,'sine',.03);buzz(16);LT=now;LI=idx;return}
+      buzz(3);
+      if(idx!==LI&&now-LT>55){LI=idx;LT=now;var f0=261.63*Math.pow(2,(PEN[idx%5]+12*Math.floor(idx/5))/12);tone(f0,0,.2,'sine',.085);tone(f0*2,0,.09,'sine',.02)}
+    }catch(e){}
   }
   document.addEventListener('input',function(e){
     var t=e.target;if(!t||!running())return;
@@ -14714,6 +14726,9 @@ window.NF_DOCS={"privacy.html": "<!doctype html><html lang=\"ar\" dir=\"rtl\"><h
    '@media (min-width:900px){.w2{max-width:520px;margin:0 auto}#cele.wl-full{background:#06120F!important}}',
    '@media (max-height:700px){.big .w2-art{height:min(24vh,170px)}.big .w2-bird svg{height:min(21vh,150px)!important}.w2-art{height:92px}.w2-bird svg{height:80px!important}.w2-h{font-size:1.4rem}}',
    '@media (max-height:600px){.w2-art{display:none}.w2-band{padding-bottom:30px}.w2-sun,.w2-arch{display:none}}',
+   '.w2.f1 .w2-scroll{padding-top:16px;gap:8px}.w2.f1 .w2-h{font-size:1.35rem}.w2.f1 .w2-o{min-height:60px;padding:6px 12px;gap:10px}.w2.f1 .w2-o .w2-ot b{font-size:1.05rem}.w2.f1 .w2-o .w2-ot small{font-size:.9rem}.w2.f1 .w2-oi{width:40px;height:40px}.w2.f1 .w2-band{padding-bottom:34px}.w2.f1 .w2-band:not(.big) .w2-art{width:84px;height:80px}.w2.f1 .w2-band:not(.big) .w2-bird svg{height:72px!important}.w2.f1 .big .w2-art{height:130px}.w2.f1 .big .w2-bird svg{height:112px!important}.w2.f1 .w2-ageval{font-size:2.1rem}.w2.f1 .w2-nc{padding:10px 14px}.w2.f1 .w2-av b{width:50px;height:50px;font-size:1.5rem}.w2.f1 .w2-st{padding:10px 4px}.w2.f1 .w2-st b{font-size:1.5rem}.w2.f1 .w2-vals li{padding:7px 10px}',
+   '.w2.f2 .w2-sub,.w2.f2 .w2-note,.w2.f2 .w2-gr,.w2.f2 .w2-tk{display:none}.w2.f2 .w2-h{font-size:1.25rem}.w2.f2 .w2-scroll{padding-top:12px;gap:6px}.w2.f2 .w2-o{min-height:50px;padding:4px 10px}.w2.f2 .w2-oi{width:34px;height:34px}.w2.f2 .w2-cta{height:52px}.w2.f2 .w2-sec{height:42px}.w2.f2 .w2-foot{gap:6px;padding-top:8px}.w2.f2 .w2-sr{padding:5px 10px}.w2.f2 .w2-gift{padding:7px 12px}.w2.f2 .big .w2-art{height:96px}.w2.f2 .big .w2-bird svg{height:84px!important}.w2.f2 .w2-range{height:36px}.w2.f2 .w2-st i{display:none}',
+   '.w2.f3 .w2-o .w2-ot small,.w2.f3 .w2-sr .w2-ot small,.w2.f3 .w2-gift{display:none}.w2.f3 .w2-o{min-height:44px}.w2.f3 .w2-art{display:none}.w2.f3 .w2-band{padding-bottom:28px}.w2.f3 .w2-ageval{font-size:1.7rem}.w2.f3 .w2-al,.w2.f3 .w2-rt{display:none}',
    '@media (prefers-reduced-motion:reduce){.w2-bird,.w2-scroll,.w2-sr,.w2-est,.w2-pv,.w2-bub.pop{animation:none!important}.w2-build li{animation:none;opacity:1}.w2-bk{animation:none;background:#2E9E62;border-color:#2E9E62;color:#fff}.w2-prog i{transition:none}}'
   ].join('');
   document.head.appendChild(st);
