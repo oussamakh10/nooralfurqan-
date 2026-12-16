@@ -30,7 +30,7 @@
     if(t==='mix')return shuffle(_bq('mix',lv).slice(0,4).concat(_bq('tf',lv).slice(0,2),ords(2),types(2),matches(1)));
     return _bq(t,lv);
   };
-  const nrm=function(s){return aNorm(String(s||'').replace(/[ً-ٟ]/g,'')).replace(/[^ء-ي0-9 ]+/g,' ').replace(/\s+/g,' ').trim()};
+  const nrm=function(s){return (typeof qtNum==='function'?qtNum:function(x){return x})(aNorm(qtDigits(String(s||'')).replace(/[ً-ٟ]/g,'')).replace(/[^ء-ي0-9 ]+/g,' ').replace(/\s+/g,' ').trim())};
   function st(){const q=DU.qs[DU.i];if(!DU.ts||DU.ts.i!==DU.i){DU.ts={i:DU.i,pick:[],val:'',sel:-1,map:{},bad:0,pool:null,right:null,focus:false};
     if(q.t==='ord'){let p;do{p=shuffle(q.items.map(function(x,i){return i}))}while(p.join()===q.items.map(function(x,i){return i}).join()&&q.items.length>1);DU.ts.pool=p}
     if(q.t==='match')DU.ts.right=shuffle(q.pairs.map(function(p){return p[1]}))}

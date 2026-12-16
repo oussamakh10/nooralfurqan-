@@ -7,7 +7,10 @@ function qtShow(q){
   }
   return q.q;
 }
-function qtNorm(s){const f=(typeof aNorm==='function')?aNorm:function(x){return String(x)};return f(s).replace(/[^ء-ي0-9a-z ]+/gi,' ').replace(/\s+/g,' ').trim().replace(/^ال/,'').replace(/ ال/g,' ')}
+var QN_W={'واحد':1,'واحده':1,'اثنان':2,'اثنين':2,'اثنتان':2,'اثنتين':2,'ثلاثه':3,'ثلاث':3,'اربعه':4,'اربع':4,'خمسه':5,'خمس':5,'سته':6,'ست':6,'سبعه':7,'سبع':7,'ثمانيه':8,'ثماني':8,'ثمان':8,'تسعه':9,'تسع':9,'عشره':10,'عشر':10,'عشرون':20,'عشرين':20,'ثلاثون':30,'ثلاثين':30,'اربعون':40,'اربعين':40,'خمسون':50,'خمسين':50,'ستون':60,'ستين':60,'سبعون':70,'سبعين':70,'ثمانون':80,'ثمانين':80,'تسعون':90,'تسعين':90,'مئه':100,'مائه':100,'ماءه':100,'الف':1000};
+function qtDigits(s){return String(s).replace(/[٠-٩]/g,function(d){return d.charCodeAt(0)-1632}).replace(/[۰-۹]/g,function(d){return d.charCodeAt(0)-1776})}
+function qtNum(s){return s.split(' ').map(function(w){return QN_W.hasOwnProperty(w)?String(QN_W[w]):w}).join(' ')}
+function qtNorm(s){const f=(typeof aNorm==='function')?aNorm:function(x){return String(x)};const r=f(qtDigits(s)).replace(/[^ء-ي0-9a-z ]+/gi,' ').replace(/\s+/g,' ').trim().replace(/^ال/,'').replace(/ ال/g,' ');return qtNum(r)}
 function qtLev(a,b){if(a===b)return 0;const m=a.length,n=b.length;if(!m||!n)return Math.max(m,n);let p=[];for(let j=0;j<=n;j++)p[j]=j;for(let i=1;i<=m;i++){let c=[i];for(let j=1;j<=n;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=c}return p[n]}
 const QT={
  match:{

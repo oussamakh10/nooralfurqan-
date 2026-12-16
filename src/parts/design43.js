@@ -23,6 +23,7 @@
   '@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}'+
   /* إعدادات: صفوف الخيارات العمودية (لغة/مظهر) لا تمدّد التسمية الفارغة 150px */
   '.wfoot .btn.sm{min-height:44px!important}'+
+   '.lmain.rs{grid-template-columns:minmax(0,1fr)!important;justify-content:stretch!important}#lesson .tyw{margin-top:16px}#lesson .say{margin-bottom:4px}'+
    '#cele .setrow:has(>.opts2>.tag:nth-child(3))>span:first-child{flex:none!important}#cele .setrow>span:empty{display:none!important}'+
   /* خط نظام كبير: لا قصّ ولا تداخل */
   '#page .btn,#page .tag,#page .chip{overflow-wrap:anywhere}';
