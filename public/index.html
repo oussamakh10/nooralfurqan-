@@ -10252,8 +10252,39 @@ function botLobbyHTML(){
     ['blank','أكمل الفراغ','اختر الكلمة الناقصة'],
     ['where','من أين الآية؟','حدّد السورة'],
     ['tf','صح أم خطأ','حسم سريع بالوقت'],
-    ['race','سباق الحسنات','أسئلة تتسارع وثلاث فرص']
+    ['race','سباق الحسنات','أسئلة تتسارع وثلاث فرص'],
+    ['tafsir','تطابق التفسير','اختر المعنى الصحيح للآية'],
+    ['who','من أنا؟','نبي أو صحابي من تلميحات']
   ];
+  /* ترتيب محطات الرحلة (من الأسهل إلى الأصعب) */
+  const JR=['match','blank','where','order','tafsir','tf','who','race'];
+  const CH=[{g:[0,1,2],need:4,r:20},{g:[3,4,5],need:5,r:30},{g:[6,7],need:4,r:50}];
+  function tt(a){try{return g3(a)}catch(e){return a[0]}}
+  const KN={match:['تطابق الأدلة','Match the proofs','Associer les preuves'],order:['رتّب الآية','Order the verse','Remettre le verset'],blank:['أكمل الفراغ','Fill the blank','Compléter le blanc'],where:['من أين الآية؟','Which surah?','De quelle sourate ?'],tf:['صح أم خطأ','True or false','Vrai ou faux'],race:['سباق الحسنات','Good-deeds race','Course des bonnes actions'],tafsir:['تطابق التفسير','Match the meaning','Associer le sens'],who:['من أنا؟','Who am I?','Qui suis-je ?']};
+  const KD={match:['صِل كل دليل بما يناسبه','Pair each proof with its topic','Associez chaque preuve à son thème'],order:['أعد ترتيب كلمات الآية','Put the words in order','Remettez les mots dans l’ordre'],blank:['اختر الكلمة الناقصة','Pick the missing word','Choisissez le mot manquant'],where:['حدّد السورة','Name the surah','Trouvez la sourate'],tf:['حسم سريع بالوقت','Quick, against the clock','Décidez vite, contre la montre'],race:['أسئلة تتسارع وثلاث فرص','Faster questions, three lives','Questions de plus en plus rapides, 3 vies'],tafsir:['اختر المعنى الصحيح للآية','Choose the verse’s meaning','Choisissez le sens du verset'],who:['نبي أو صحابي من تلميحات','A prophet or companion from clues','Un prophète ou compagnon d’après des indices']};
+  function kn(k){return tt(KN[k])}
+  function kd(k){return tt(KD[k])}
+  /* من أنا؟ : [النوع، الاسم(ع،إ،ف)، تلميحات ع، إ، ف] */
+  const WHO=[
+    ['p',['آدم','Adam','Adam'],['أول البشر وأول الأنبياء','خلقه الله بيده وأسجد له الملائكة','أُسكن الجنة مع زوجه','أكل من الشجرة ثم تاب الله عليه'],['The first human and first prophet','Allah created him by His hand and the angels bowed to him','He lived in Paradise with his wife','He ate from the tree, then Allah accepted his repentance'],['Le premier être humain et premier prophète','Allah l’a créé de Sa main et les anges se sont prosternés devant lui','Il a vécu au Paradis avec son épouse','Il a mangé de l’arbre, puis Allah a accepté son repentir']],
+    ['p',['نوح','Noah','Noé'],['بنى سفينة بأمر الله','لبث في قومه ألف سنة إلا خمسين عامًا','أُغرق قومه بالطوفان','من أولي العزم من الرسل'],['He built an ark by Allah’s command','He stayed among his people 950 years','His people were drowned in the Flood','One of the greatest messengers'],['Il a construit une arche sur ordre d’Allah','Il est resté 950 ans parmi son peuple','Son peuple fut noyé par le Déluge','L’un des plus grands messagers']],
+    ['p',['إبراهيم','Abraham','Abraham'],['لقبه خليل الرحمن','ألقاه قومه في النار فكانت بردًا وسلامًا','حطّم أصنام قومه','رفع قواعد الكعبة مع ابنه إسماعيل'],['He is called the Friend of the Most Merciful','His people threw him in the fire and it became cool and safe','He broke his people’s idols','He raised the foundations of the Kaaba with his son Ishmael'],['Il est surnommé l’Ami du Tout-Miséricordieux','Son peuple l’a jeté au feu qui devint fraîcheur et paix','Il a brisé les idoles de son peuple','Il a élevé les fondations de la Kaaba avec son fils Ismaël']],
+    ['p',['موسى','Moses','Moïse'],['من أكثر الأنبياء ذكرًا في القرآن','كلّمه الله تكليمًا','ألقته أمه في اليمّ','شقّ الله له البحر بعصاه'],['Among the most mentioned prophets in the Quran','Allah spoke to him directly','His mother placed him in the river','Allah split the sea for him with his staff'],['L’un des prophètes les plus cités dans le Coran','Allah lui a parlé directement','Sa mère l’a confié au fleuve','Allah a fendu la mer pour lui avec son bâton']],
+    ['p',['عيسى','Jesus','Jésus'],['وُلد من غير أب','كلّم الناس في المهد','أُنزل عليه الإنجيل','رفعه الله إليه'],['He was born without a father','He spoke to people in the cradle','The Injil was revealed to him','Allah raised him up to Himself'],['Il est né sans père','Il a parlé aux gens dans le berceau','L’Évangile lui a été révélé','Allah l’a élevé auprès de Lui']],
+    ['p',['يوسف','Joseph','Joseph'],['رأى أحد عشر كوكبًا ساجدة له','ألقاه إخوته في البئر','لبث في السجن سنين','تولّى خزائن مصر'],['He saw eleven stars bowing to him','His brothers threw him into the well','He spent years in prison','He was put in charge of Egypt’s storehouses'],['Il a vu onze étoiles se prosterner devant lui','Ses frères l’ont jeté dans le puits','Il a passé des années en prison','Il fut chargé des greniers d’Égypte']],
+    ['p',['يونس','Jonah','Jonas'],['ذهب مغاضبًا','التقمه الحوت','نادى في الظلمات: لا إله إلا أنت سبحانك','لقبه ذو النون'],['He left in anger','The whale swallowed him','He called out in the darkness: there is no god but You, glory be to You','He is called the One of the Whale'],['Il est parti en colère','La baleine l’a avalé','Il a appelé dans les ténèbres : il n’y a de dieu que Toi, gloire à Toi','On l’appelle l’homme à la baleine']],
+    ['p',['سليمان','Solomon','Salomon'],['سُخّرت له الريح','فهم منطق الطير','كلّم الهدهد','ورث الحكم عن أبيه داود'],['The wind was made to serve him','He understood the speech of birds','He spoke with the hoopoe','He inherited rule from his father David'],['Le vent fut mis à son service','Il comprenait le langage des oiseaux','Il a parlé à la huppe','Il a hérité du pouvoir de son père David']],
+    ['p',['داود','David','David'],['قتل جالوت','آتاه الله الزبور','ألان الله له الحديد','كان أبًا لسليمان'],['He defeated Goliath','Allah gave him the Zabur','Allah softened iron for him','He was the father of Solomon'],['Il a vaincu Goliath','Allah lui a donné les Psaumes','Allah a assoupli le fer pour lui','Il était le père de Salomon']],
+    ['p',['أيوب','Job','Job'],['يُضرب به المثل في الصبر','ابتُلي في جسده وماله','نادى ربه: أني مسّني الضر','كشف الله ضرّه ورزقه الخير'],['He is the example of patience','He was tested in his body and wealth','He called: affliction has touched me','Allah removed his harm and blessed him'],['Il est l’exemple de la patience','Il fut éprouvé dans son corps et ses biens','Il a invoqué : le mal m’a touché','Allah a levé son épreuve et l’a comblé']],
+    ['c',['أبو بكر الصديق','Abu Bakr as-Siddiq','Abou Bakr as-Siddiq'],['رفيق النبي ﷺ في الهجرة وفي الغار','أول الخلفاء الراشدين','جُمع القرآن في عهده','لُقّب بالصدّيق'],['The Prophet’s ﷺ companion on the Hijra and in the cave','The first rightly guided caliph','The Quran was compiled in his time','He was named as-Siddiq'],['Compagnon du Prophète ﷺ durant l’Hégire et dans la grotte','Premier calife bien guidé','Le Coran a été compilé de son temps','Surnommé as-Siddiq']],
+    ['c',['عمر بن الخطاب','Umar ibn al-Khattab','Omar ibn al-Khattab'],['لقبه الفاروق','ثاني الخلفاء الراشدين','فُتحت القدس في عهده','أسلم فعزّ الإسلام بإسلامه'],['His title was al-Faruq','The second rightly guided caliph','Jerusalem was opened in his time','Islam grew stronger when he accepted it'],['Surnommé al-Farouq','Deuxième calife bien guidé','Jérusalem fut ouverte de son temps','L’islam s’est fortifié par sa conversion']],
+    ['c',['عثمان بن عفان','Uthman ibn Affan','Othmane ibn Affan'],['لقبه ذو النورين','جهّز جيش العسرة','جمع الناس على مصحف واحد','ثالث الخلفاء الراشدين'],['His title was Dhun-Nurayn','He equipped the army of hardship','He united people on one copy of the Quran','The third rightly guided caliph'],['Surnommé Dhoun-Nourayn','Il a équipé l’armée de la difficulté','Il a unifié les gens sur un seul exemplaire du Coran','Troisième calife bien guidé']],
+    ['c',['علي بن أبي طالب','Ali ibn Abi Talib','Ali ibn Abi Talib'],['ابن عم النبي ﷺ','نام في فراش النبي ليلة الهجرة','زوج فاطمة رضي الله عنها','رابع الخلفاء الراشدين'],['The Prophet’s ﷺ cousin','He slept in the Prophet’s bed on the night of the Hijra','Husband of Fatima, may Allah be pleased with her','The fourth rightly guided caliph'],['Cousin du Prophète ﷺ','Il a dormi dans le lit du Prophète la nuit de l’Hégire','Époux de Fatima, qu’Allah l’agrée','Quatrième calife bien guidé']],
+    ['c',['بلال بن رباح','Bilal ibn Rabah','Bilal ibn Rabah'],['حبشي الأصل','صبر على التعذيب وهو يقول: أحدٌ أحد','أول من أذّن في الإسلام','مؤذّن النبي ﷺ'],['Of Abyssinian origin','He endured torture saying: One, One','The first to call the adhan in Islam','The Prophet’s ﷺ muezzin'],['D’origine abyssine','Il a enduré la torture en disant : Unique, Unique','Premier à avoir appelé à la prière en islam','Muezzin du Prophète ﷺ']],
+    ['c',['خالد بن الوليد','Khalid ibn al-Walid','Khalid ibn al-Walid'],['أسلم قبل فتح مكة','قاد الجيوش في الشام والعراق','شارك في معركة اليرموك','لقبه سيف الله المسلول'],['He accepted Islam before the conquest of Makkah','He led armies in Syria and Iraq','He took part in the Battle of Yarmouk','His title was the Drawn Sword of Allah'],['Il s’est converti avant la conquête de La Mecque','Il a mené des armées en Syrie et en Irak','Il a participé à la bataille du Yarmouk','Surnommé l’Épée dégainée d’Allah']],
+    ['c',['حمزة بن عبد المطلب','Hamza ibn Abd al-Muttalib','Hamza ibn Abd al-Muttalib'],['عمّ النبي ﷺ','لقبه أسد الله','أسلم فقوّى الله به المسلمين','استُشهد في غزوة أُحد'],['The Prophet’s ﷺ uncle','His title was the Lion of Allah','He accepted Islam and Muslims grew stronger','He was martyred at the Battle of Uhud'],['Oncle du Prophète ﷺ','Surnommé le Lion d’Allah','Sa conversion a fortifié les musulmans','Il est tombé en martyr à Ouhoud']]
+  ];
+
   const HAD=[
     ['«إنما الأعمال بالنيات»','النية'],
     ['«الدين النصيحة»','النصيحة'],
@@ -10298,7 +10329,18 @@ function botLobbyHTML(){
     ['يجوز الأكل في نهار رمضان لغير عذر',0,'الصيام فرض على المسلم القادر المقيم.'],
     ['الصدقة تُطفئ الخطيئة كما يُطفئ الماء النار',1,'جاء في الحديث الشريف.']
   ];
-  let M=null,QQ=null;
+  let M=null,QQ=null,TP=null;
+  /* تقدّم الرحلة: نجوم كل لعبة وصناديق المكافآت */
+  function mgp(k){S.mgp=S.mgp||{};return S.mgp[k]||(S.mgp[k]={s:0,n:0})}
+  function starsOf(k,ok,total){
+    if(k==='race')return ok>=10?3:ok>=6?2:ok>=3?1:0;
+    const r=ok/Math.max(1,total);return r>=.9?3:r>=.6?2:r>=.3?1:0;
+  }
+  function chestHave(c){return c.g.reduce(function(a,i){return a+mgp(JR[i]).s},0)}
+  function dailyKind(){return JR[Math.floor(new Date(today()).getTime()/864e5)%JR.length]}
+  function dailyDone(){return S.mgd===today()}
+  function hit(){M.st=(M.st||0)+1;M.bs=Math.max(M.bs||0,M.st);if(M.st===3||M.st===5||M.st===8){try{tone(660,0,.12,'sine',.1);tone(880,.1,.16,'sine',.1);buzz&&buzz(20)}catch(e){}}}
+  function miss(){M.st=0}
   window.MGS=function(){return M};
   window.MGTFB=TFB;
   function rnd(n){return Math.floor(Math.random()*n)}
@@ -10326,21 +10368,34 @@ function botLobbyHTML(){
       try{clearT()}catch(e){}
       M={kind:kind,i:0,ok:0,bad:0,total:0,lock:false,timer:0,state:'play'};
       openOverlay();
-      ({match:startMatch,order:startOrder,blank:startBlank,where:startWhere,tf:startTF,race:startRace})[kind]();
+      M.st=0;M.bs=0;
+      if(kind==='tafsir'){loadTF(tfKey()).then(function(){if(M&&M.kind==='tafsir')startTafsir()}).catch(function(){M=null;closeOverlay();toast(tt(['تعذّر تحميل التفسير','Could not load the tafsir','Impossible de charger le tafsir']))});return}
+      ({match:startMatch,order:startOrder,blank:startBlank,where:startWhere,tf:startTF,race:startRace,who:startWho})[kind]();
     }).catch(function(){toast('تعذّر تحميل المصحف')});
   }
   function frame(inner,prog,extra){
-    $('#lesson').innerHTML='<div class="ltop mgtop"><button class="xbtn" data-mg="quit" aria-label="خروج">'+IC.x+'</button><div class="bar'+(M.kind==='tf'||M.kind==='race'?' tm':'')+'" role="progressbar"><i id="mgbar" style="width:'+prog+'%"></i></div>'+(extra||'')+'</div><div class="lmain mgmain">'+inner+'</div>';
+    $('#lesson').innerHTML='<div class="ltop mgtop"><button class="xbtn" data-mg="quit" aria-label="خروج">'+IC.x+'</button><div class="bar'+(M.kind==='tf'||M.kind==='race'?' tm':'')+'" role="progressbar"><i id="mgbar" style="width:'+prog+'%"></i></div>'+(extra||'')+(M.st>=2?'<div class="chip mgcb"><span>×'+N(M.st)+'</span></div>':'')+'</div><div class="lmain mgmain">'+inner+'</div>';
   }
   function say(mood){return '<div class="say" style="margin:0"><div class="mas">'+hoopoe(mood||'happy',56)+'</div></div>'}
   function clearT(){if(M&&M.timer){clearInterval(M.timer);M.timer=0}}
   function finish(title){
     clearT();
-    const pts=M.kind==='race'?Math.min(30,M.ok*2):pct15(M.ok,M.total||M.rounds||1);
-    addXP(pts);S.games=(S.games||0)+1;act('game');save();
-    const good=M.kind==='race'?M.ok>=5:M.ok/(M.total||1)>=.5;
-    good?SND.win():SND.lose();
-    $('#lesson').innerHTML='<div class="lmain"><div class="center"><div class="mas">'+hoopoe(good?'cheer':'sad',140)+'</div><h2>'+title+'</h2><div class="statr"><div class="stat"><b>'+N(M.ok)+(M.kind==='race'?'':'/'+N(M.total))+'</b><span>إجابات صحيحة</span></div><div class="stat"><b>+'+N(pts)+'</b><span>نقاط الحساب</span></div></div></div></div>'+
+    const k=M.kind,tot=M.total||M.rounds||1;
+    let pts=k==='race'?Math.min(30,M.ok*2):pct15(M.ok,tot);
+    if((M.bs||0)>=5&&k!=='match')pts+=2;
+    const st=starsOf(k,M.ok,tot),pr=mgp(k);pr.n++;if(st>pr.s)pr.s=st;
+    let dbl=false;
+    if(k===dailyKind()&&!dailyDone()&&st>=1){dbl=true;pts*=2;S.mgd=today()}
+    addXP(pts);
+    const opened=[];S.mgc=S.mgc||{};
+    CH.forEach(function(c,i){if(!S.mgc[i]&&chestHave(c)>=c.need){S.mgc[i]=1;addXP(c.r);opened.push(c.r)}});
+    S.games=(S.games||0)+1;act('game');save();
+    st>=1?SND.win():SND.lose();
+    const stars='<div class="fsr" aria-label="'+N(st)+'/3">'+[0,1,2].map(function(i){return '<i class="'+(i<st?'on':'')+'" style="--n:'+i+'">★</i>'}).join('')+'</div>';
+    const pills=(dbl?'<span class="mgpill">'+tt(['لعبة اليوم: النقاط ×2','Game of the day: points ×2','Jeu du jour : points ×2'])+'</span>':'')+
+      ((M.bs||0)>=3?'<span class="mgpill">'+tt(['أفضل تتابع','Best streak','Meilleure série'])+' ×'+N(M.bs)+'</span>':'')+
+      opened.map(function(r){return '<span class="mgpill">'+tt(['فتحتَ صندوقًا','You opened a chest','Vous avez ouvert un coffre'])+' +'+N(r)+'</span>'}).join('');
+    $('#lesson').innerHTML='<div class="lmain"><div class="center"><div class="mas">'+hoopoe(st>=1?'cheer':'sad',130)+'</div><h2>'+title+'</h2>'+stars+'<div class="statr"><div class="stat"><b>'+N(M.ok)+(k==='race'?'':'/'+N(tot))+'</b><span>'+(k==='who'?tt(['نقاط','Points','Points']):'إجابات صحيحة')+'</span></div><div class="stat"><b>+'+N(pts)+'</b><span>نقاط الحساب</span></div></div><div style="margin-top:10px">'+pills+'</div></div></div>'+
       '<div class="lfoot"><div class="in" style="display:grid;gap:10px"><button class="btn" data-mg="again">العب مرة أخرى</button><button class="btn ghost" data-mg="quit">العودة إلى الألعاب</button></div></div>';
     try{confetti()}catch(e){}
     M.state='done';
@@ -10396,13 +10451,17 @@ function botLobbyHTML(){
   function renderOrder(){
     const placed=M.placed.map(function(i){return '<span class="chipw ok">'+M.v.w[i]+'</span>'}).join('');
     const chips=M.chips.map(function(c){const used=M.placed.includes(c.i);return '<button class="chipw'+(used?' used':'')+'" data-mg="c:'+c.i+'"'+(used?' disabled':'')+'>'+c.w+'</button>'}).join('');
-    frame('<h2 class="qtext">رتّب كلمات الآية<small class="muted" style="display:block;font-size:.8rem">من سورة '+SN[M.v.s-1]+'</small></h2>'+say(M.mood)+'<div class="mgans">'+(placed||'<span class="muted">اضغط الكلمات بالترتيب</span>')+'</div><div class="mgchips">'+chips+'</div>',Math.round(M.i/M.rounds*100),'<div class="chip"><span>'+N(M.i+1)+'/'+N(M.rounds)+'</span></div>');
+    frame('<h2 class="qtext">رتّب كلمات الآية<small class="muted" style="display:block;font-size:.8rem">من سورة '+SN[M.v.s-1]+'</small></h2>'+say(M.mood)+'<div class="mgans">'+(placed||'<span class="muted">اضغط الكلمات بالترتيب</span>')+'</div><div class="mgchips">'+chips+'</div>'+(M.pos<M.v.w.length?'<button class="btn ghost sm" data-mg="hint">'+tt(['تلميح: أظهر الكلمة التالية','Hint: show the next word','Indice : montrer le mot suivant'])+'</button>':''),Math.round(M.i/M.rounds*100),'<div class="chip"><span>'+N(M.i+1)+'/'+N(M.rounds)+'</span></div>');
+  }
+  function hintOrder(){
+    if(M.lock||M.pos>=M.v.w.length)return;M.hit=false;miss();
+    const el=document.querySelector('[data-mg="c:'+M.pos+'"]');if(el){el.classList.add('mgpulse');SND.tap()}
   }
   function tapChip(i){
     if(M.lock)return;
     if(i===M.pos){M.placed.push(i);M.pos++;M.mood='happy';SND.tap();
-      if(M.pos===M.v.w.length){if(M.hit)M.ok++;SND.correct();renderOrder();M.i++;return next(900,nextOrder)}}
-    else{M.hit=false;M.mood='sad';SND.wrong();toast('ليست الكلمة التالية')}
+      if(M.pos===M.v.w.length){if(M.hit){M.ok++;hit()}else miss();SND.correct();renderOrder();M.i++;return next(900,nextOrder)}}
+    else{M.hit=false;miss();M.mood='sad';SND.wrong();toast('ليست الكلمة التالية')}
     renderOrder();
   }
 
@@ -10428,7 +10487,7 @@ function botLobbyHTML(){
   function answerBlank(i){
     if(M.lock||M.answered)return;
     M.answered=true;M.sel=i;const ok=M.opts[i]===M.c;
-    if(ok){M.ok++;M.mood='happy';SND.correct()}else{M.mood='sad';SND.wrong()}
+    if(ok){M.ok++;M.mood='happy';SND.correct();hit()}else{M.mood='sad';SND.wrong();miss()}
     renderBlank();M.i++;next(1100,nextBlank);
   }
   function hintBlank(){
@@ -10452,7 +10511,7 @@ function botLobbyHTML(){
   function answerWhere(i){
     if(M.lock||M.answered)return;
     M.answered=true;M.sel=i;const ok=M.opts[i]===M.c;
-    if(ok){M.ok++;M.mood='happy';SND.correct()}else{M.mood='sad';SND.wrong()}
+    if(ok){M.ok++;M.mood='happy';SND.correct();hit()}else{M.mood='sad';SND.wrong();miss()}
     renderWhere();M.i++;next(1500,nextWhere);
   }
 
@@ -10475,7 +10534,7 @@ function botLobbyHTML(){
   }
   function answerTF(v){
     if(M.answered)return;clearT();M.answered=true;M.sel=v;
-    if(v===M.cur[1]){M.ok++;M.mood='happy';SND.correct()}else{M.mood='sad';SND.wrong()}
+    if(v===M.cur[1]){M.ok++;M.mood='happy';SND.correct();hit()}else{M.mood='sad';SND.wrong();miss()}
     renderTF();M.i++;next(1500,nextTF);
   }
 
@@ -10505,9 +10564,75 @@ function botLobbyHTML(){
   function answerRace(i){
     if(M.answered)return;clearT();M.answered=true;M.sel=i;M.total++;
     const q=M.cur;
-    if(i>=0&&q.opts[i]===q.c){M.ok++;M.mood='happy';SND.correct();M.dur=Math.max(6,M.dur-.5)}
-    else{M.lives--;M.mood='sad';SND.wrong()}
+    if(i>=0&&q.opts[i]===q.c){M.ok++;M.mood='happy';SND.correct();hit();M.dur=Math.max(6,M.dur-.5)}
+    else{M.lives--;M.mood='sad';SND.wrong();miss()}
     renderRace();M.i++;next(1100,nextRace);
+  }
+
+
+  /* 7) تطابق التفسير (العربية: الميسر، غيرها: ترجمة Pickthall) */
+  function tfKey(){return LANG==='ar'?'muy':'en'}
+  function cleanT(t){if(!t)return'';const i=t.indexOf('[التفسير]');if(i>=0)t=t.slice(i+9);return String(t).replace(/\s+/g,' ').trim()}
+  function buildTP(){
+    if(TP&&TP.k===tfKey())return TP.l;
+    const T=TF[tfKey()],u=uniq(),l=[];
+    for(let s=67;s<=114;s++){
+      const arr=T&&T[s-1],vs=QQ.v[s-1];if(!arr)continue;
+      const c={};arr.forEach(function(x,i){x=cleanT(x);c[x]=(c[x]||0)+1});
+      arr.forEach(function(x,i){
+        x=cleanT(x);const w=words(vs[i]||'').length;
+        if(c[x]===1&&x.length>=22&&x.length<=(LANG==='ar'?200:170)&&w>=3&&w<=14&&u[vs[i]]===1)l.push({s:s,a:i,v:vs[i],t:x});
+      });
+    }
+    TP={k:tfKey(),l:l};return l;
+  }
+  function startTafsir(){M.rounds=6;M.total=6;M.i=0;M.used={};nextTafsir()}
+  function nextTafsir(){
+    if(M.i>=M.rounds)return finish('انتهت الجولة!');
+    const pool=buildTP();if(pool.length<10){toast(tt(['لا تتوفر بيانات كافية','Not enough data','Données insuffisantes']));return finish('انتهت الجولة')}
+    let it,g=0;do{it=pick(pool)}while(M.used[it.s+':'+it.a]&&g++<50);
+    M.used[it.s+':'+it.a]=1;
+    const ds=shuffle(pool.filter(function(x){return x.s!==it.s})).slice(0,60).sort(function(a,b){return Math.abs(a.t.length-it.t.length)-Math.abs(b.t.length-it.t.length)}).slice(0,3);
+    M.v=it;M.opts=shuffle([it.t].concat(ds.map(function(x){return x.t})));M.c=it.t;M.sel=-1;M.answered=false;
+    renderTafsir();
+  }
+  function renderTafsir(){
+    const sub=LANG==='ar'?'التفسير الميسر':(LANG==='fr'?'Traduction anglaise (Pickthall)':'Pickthall translation');
+    frame('<h2 class="qtext">'+tt(['ما معنى هذه الآية؟','What does this verse mean?','Que signifie ce verset ?'])+'<small class="muted" style="display:block;font-size:.8rem">'+sub+'</small></h2>'+say(M.mood)+'<div class="mgverse">﴿ '+M.v.v+' ﴾</div><div class="mgtafs">'+optBtns(M.opts,M.answered,M.sel,M.opts.indexOf(M.c))+'</div>'+(M.answered?'<p class="muted" style="text-align:center">'+tt(['سورة','Surah','Sourate'])+' '+(LANG==='ar'?SN[M.v.s-1]:SN[M.v.s-1])+' · '+N(M.v.a+1)+'</p>':''),Math.round(M.i/M.rounds*100),'<div class="chip"><span>'+N(M.i+1)+'/'+N(M.rounds)+'</span></div>');
+  }
+  function answerTafsir(i){
+    if(M.lock||M.answered)return;
+    M.answered=true;M.sel=i;
+    if(M.opts[i]===M.c){M.ok++;M.mood='happy';SND.correct();hit()}else{M.mood='sad';SND.wrong();miss()}
+    renderTafsir();M.i++;next(2000,nextTafsir);
+  }
+
+  /* 8) من أنا؟ */
+  function startWho(){M.rounds=6;M.total=18;M.i=0;M.sc=0;M.qs=shuffle(WHO).slice(0,6);nextWho()}
+  function nextWho(){
+    if(M.i>=M.rounds){M.ok=M.sc;return finish('انتهت الجولة!')}
+    const q=M.qs[M.i];
+    const ds=shuffle(WHO.filter(function(x){return x!==q&&x[0]===q[0]})).slice(0,3);
+    M.cur=q;M.hn=1;M.answered=false;M.sel=-1;
+    M.opts=shuffle([q].concat(ds));M.ci=M.opts.indexOf(q);
+    renderWho();
+  }
+  function whoVal(){return [3,2,1,1][M.hn-1]}
+  function renderWho(){
+    const q=M.cur,L=LANG==='fr'?4:(LANG==='en'?3:2);
+    let li='';for(let k=0;k<4;k++){if(k<M.hn||M.answered)li+='<li><b>'+N(k+1)+'</b>'+q[L][k]+'</li>'}
+    if(!M.answered&&M.hn<4)li+='<li class="lk">'+new Array(5-M.hn).join('؟ ')+'</li>';
+    frame('<h2 class="qtext">'+tt(['من أنا؟','Who am I?','Qui suis-je ?'])+'<small class="muted" style="display:block;font-size:.8rem">'+(q[0]==='p'?tt(['أنا نبي من أنبياء الله','I am a prophet of Allah','Je suis un prophète d’Allah']):tt(['أنا صحابي جليل','I am a noble companion','Je suis un noble compagnon']))+'</small></h2><ul class="whn">'+li+'</ul>'+
+      (M.answered?'':'<p class="whv">'+tt(['قيمة السؤال الآن','This question is worth','Valeur de la question'])+' ★ ×'+N(whoVal())+'</p>')+
+      '<div class="opts">'+M.opts.map(function(o,i){let c='';if(M.answered){if(i===M.ci)c=' right';else if(i===M.sel)c=' wrong'}return '<button class="opt'+c+'" data-mg="o:'+i+'"'+(M.answered?' disabled':'')+'><span class="k">'+N(i+1)+'</span><span>'+tt(o[1])+'</span></button>'}).join('')+'</div>'+
+      (M.answered?'':'<button class="btn ghost sm" data-mg="hint"'+(M.hn>=4?' disabled':'')+'>'+tt(['تلميح آخر (تقلّ القيمة)','Another clue (worth less)','Un autre indice (vaut moins)'])+'</button>'),Math.round(M.i/M.rounds*100),'<div class="chip"><span>'+N(M.i+1)+'/'+N(M.rounds)+'</span></div>');
+  }
+  function moreWho(){if(M.answered||M.hn>=4)return;M.hn++;SND.tap();renderWho()}
+  function answerWho(i){
+    if(M.lock||M.answered)return;
+    M.answered=true;M.sel=i;
+    if(i===M.ci){M.sc+=whoVal();M.mood='happy';SND.correct();hit()}else{M.mood='sad';SND.wrong();miss()}
+    renderWho();M.i++;next(1900,nextWho);
   }
 
   /* ---- ربط الأحداث ---- */
@@ -10519,12 +10644,54 @@ function botLobbyHTML(){
     e.stopPropagation();
     if(v==='quit'){clearT();const k=M.kind;M=null;closeOverlay();return}
     if(v==='again'){const k=M.kind;clearT();return open(k)}
-    if(v==='hint')return hintBlank();
-    if(p[0]==='o'){const i=+p[1];return M.kind==='blank'?answerBlank(i):M.kind==='where'?answerWhere(i):answerRace(i)}
+    if(v==='hint')return M.kind==='order'?hintOrder():M.kind==='who'?moreWho():hintBlank();
+    if(p[0]==='o'){const i=+p[1];return M.kind==='blank'?answerBlank(i):M.kind==='where'?answerWhere(i):M.kind==='tafsir'?answerTafsir(i):M.kind==='who'?answerWho(i):answerRace(i)}
     if(p[0]==='t')return answerTF(+p[1]);
     if(p[0]==='c')return tapChip(+p[1]);
     if(p[0]==='m')return tapMatch(p[1],+p[2]);
   },true);
+
+
+  /* خريطة الرحلة + لعبة اليوم */
+  const CHEST='<svg viewBox="0 0 48 40" width="46" height="38" aria-hidden="true"><rect x="4" y="17" width="40" height="21" rx="5" fill="currentColor" opacity=".85"/><path d="M4 19a20 15 0 0 1 40 0z" fill="currentColor"/><rect x="21" y="19" width="6" height="9" rx="2" fill="#fff" opacity=".9"/></svg>';
+  function starsHTML(n){let h='';for(let i=0;i<3;i++)h+='<i class="'+(i<n?'on':'')+'">★</i>';return h}
+  function journeyHTML(){
+    const dk=dailyKind(),dd=dailyDone();let total=0,cur=-1;
+    JR.forEach(function(k,i){const s=mgp(k).s;total+=s;if(cur<0&&s===0)cur=i});
+    let h='<section class="jdaily'+(dd?' done':'')+'"><div><span class="jdt">'+tt(['لعبة اليوم','Game of the day','Jeu du jour'])+'</span><b>'+kn(dk)+'</b><small>'+(dd?tt(['أنجزتها اليوم، عُد غدًا للعبة جديدة','Done today, come back tomorrow','Terminé aujourd’hui, revenez demain']):tt(['نقاط مضاعفة ×2 عند أول فوز اليوم','Points ×2 on your first win today','Points ×2 dès la première réussite du jour']))+'</small></div><button class="btn" data-mg="open:'+dk+'">'+(dd?tt(['العب ثانيةً','Play again','Rejouer']):tt(['ابدأ','Start','Commencer']))+'</button></section>';
+    h+='<h3 class="gh3">'+tt(['رحلة الألعاب','Games journey','Parcours des jeux'])+'<span class="jtot">★ '+N(total)+'/'+N(JR.length*3)+'</span></h3><div class="jr">';
+    JR.forEach(function(k,i){
+      const pr=mgp(k);
+      h+='<button class="jn s'+pr.s+(i===cur?' cur':'')+'" data-mg="open:'+k+'"><span class="jc">'+N(i+1)+'</span><span class="jt"><b>'+kn(k)+'</b><small>'+kd(k)+'</small><em aria-label="'+N(pr.s)+'/3">'+starsHTML(pr.s)+'</em></span>'+(k===dk&&!dd?'<u class="jbad">×2</u>':'')+'</button>';
+      CH.forEach(function(c,ci){
+        if(c.g[c.g.length-1]!==i)return;
+        const got=S.mgc&&S.mgc[ci],have=chestHave(c),rdy=have>=c.need;
+        h+='<div class="jch'+(got?' got':rdy?' rdy':'')+'"><span class="jcs">'+CHEST+'</span><span>'+(got?tt(['صندوق مفتوح','Chest opened','Coffre ouvert'])+' · +'+N(c.r):tt(['اجمع','Collect','Récoltez'])+' ★ '+N(Math.min(have,c.need))+'/'+N(c.need)+' → +'+N(c.r))+'</span></div>';
+      });
+    });
+    return h+'</div>';
+  }
+  (function(){
+    const st=document.createElement('style');st.id='mg44css';
+    st.textContent='.jdaily{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 20px;padding:16px;border-radius:22px;background:linear-gradient(135deg,#FFF3D1,#FBE3A5);color:#5A4410;border:2px solid #E6C468}.jdaily b{display:block;font:800 1.2rem var(--display)}.jdaily small{display:block;margin-top:2px;font:600 .85rem/1.5 var(--text)}.jdt{font:700 .78rem var(--text);opacity:.8}.jdaily>div{flex:1;min-width:0}.jdaily .btn{flex:none;width:auto!important;min-width:96px;min-height:48px;padding:0 20px}.jdaily.done{background:linear-gradient(135deg,#E6F4EF,#D2EBE3);border-color:#8CC9BA;color:#1F5148}'+
+    '#page .gh h3.gh3 .jtot{float:inline-end;font:800 .9rem var(--text);color:#B8860B}'+
+    '.jr{position:relative;padding:4px 0 8px}.jr:before{content:"";position:absolute;inset-block:14px;inset-inline-start:26px;border-inline-start:4px dotted rgba(42,127,115,.4)}'+
+    '.jn{position:relative;display:flex;align-items:center;gap:14px;width:100%;margin:0 0 14px;padding:0;background:none;border:0;text-align:start;color:inherit;cursor:pointer;font:inherit}'+
+    '.jn .jc{flex:none;display:grid;place-items:center;width:56px;height:56px;border-radius:50%;font:800 1.2rem var(--display);background:var(--surface,#fff);border:4px solid #2A7F73;color:#1F5148;box-shadow:0 4px 0 rgba(31,95,85,.3);z-index:1}'+
+    '.jn.s1 .jc,.jn.s2 .jc{background:#2A7F73;color:#fff}.jn.s3 .jc{background:#E3B341;border-color:#C48F1E;color:#4A3508}'+
+    '.jn .jt{flex:1;min-width:0;padding:10px 14px;border-radius:18px;background:var(--surface,#fff);border:2px solid rgba(42,127,115,.28);box-shadow:0 3px 0 rgba(42,127,115,.2)}'+
+    '.jn:active .jt{transform:translateY(2px);box-shadow:none}.jt b{display:block;font:800 1.02rem var(--display)}.jt small{display:block;font:600 .8rem/1.5 var(--text);opacity:.8}'+
+    '.jt em{display:block;margin-top:2px;font-style:normal;letter-spacing:2px;line-height:1}.jt em i{font-style:normal;color:#CBD1D3}.jt em i.on{color:#D8A93B}'+
+    '.jn.cur .jc{animation:jpulse 1.8s ease-in-out infinite}@keyframes jpulse{0%,100%{box-shadow:0 0 0 0 rgba(42,127,115,.45)}50%{box-shadow:0 0 0 10px rgba(42,127,115,0)}}'+
+    '.jbad{position:absolute;inset-inline-end:10px;top:-8px;padding:2px 10px;border-radius:99px;background:#E3B341;color:#4A3508;font:800 .8rem var(--text);text-decoration:none}'+
+    '.jch{position:relative;display:flex;align-items:center;gap:14px;margin:0 0 14px;color:#B9BFC2;z-index:1}.jcs{flex:none;display:grid;place-items:center;width:56px;background:var(--bg,#fff);padding:4px 0}.jch>span:last-child{font:700 .85rem var(--text);color:#6B7B78}.jch.rdy{color:#D8A93B}.jch.got{color:#2A7F73}'+
+    '.fsr{display:flex;justify-content:center;gap:8px;margin:4px 0}.fsr i{font-style:normal;font-size:2.8rem;line-height:1;color:#D3D8DA}.fsr i.on{color:#E3B341;animation:fpop .5s cubic-bezier(.3,1.6,.5,1) both;animation-delay:calc(var(--n)*.25s)}@keyframes fpop{from{transform:scale(.2);opacity:0}to{transform:scale(1);opacity:1}}'+
+    '.mgpill{display:inline-block;margin:6px 4px 0;padding:6px 12px;border-radius:99px;font:700 .85rem var(--text);background:#FFF3D1;color:#5A4410}.mgcb{background:#FFE9A8!important;color:#5A4410!important}'+
+    '.mgpulse{outline:3px solid #E3B341;animation:jpulse 1s 3}.mgtafs .opt span:last-child{font:600 .92rem/1.8 var(--text);text-align:start}'+
+    '.whn{list-style:none;margin:0 0 10px;padding:0;display:grid;gap:8px}.whn li{padding:10px 14px;border-radius:16px;background:var(--surface,#fff);border:2px solid rgba(42,127,115,.28);font:700 .98rem/1.7 var(--text)}.whn li.lk{opacity:.45;border-style:dashed;text-align:center}.whn li b{color:#2A7F73;margin-inline-end:8px}.whv{text-align:center;margin:0 0 8px;font:700 .8rem var(--text);opacity:.8}'+
+    '@media (prefers-reduced-motion:reduce){.jn.cur .jc,.mgpulse,.fsr i.on{animation:none}}';
+    document.head.appendChild(st);
+  })();
 
   /* بطاقات الألعاب في صفحة الألعاب */
   const _pp=pagePlay;
@@ -10536,8 +10703,7 @@ function botLobbyHTML(){
     hd.innerHTML='<div class="ghh"><div class="mas">'+hoopoe('happy',72)+'</div><div><h2>الألعاب</h2><p class="muted">اختر لعبة وابدأ فورًا</p></div></div><div class="orn" aria-hidden="true"><i></i><b>۞</b><i></i></div>'+
       '<button class="gbig" data-act="duel-open"><span class="gbt"><b>تحدَّ الهدهد</b><small>بمستويات سهل ومتوسط وصعب، دون إنترنت</small></span><span class="gbi">'+hoopoe('cheer',56)+'</span></button>'+
       '<div class="gsm"><button data-act="duel-open"><b>مع صديق</b><small>غرفة برمز</small></button><button data-act="gblitz"><b>60 ثانية</b><small>سباق الوقت</small></button><button data-act="gfr"><b>أصدقاء</b><small>جهاز واحد</small></button></div>'+
-      '<div class="orn" aria-hidden="true"><i></i><b>۞</b><i></i></div><h3 class="gh3">ألعاب مصغّرة</h3><div class="mggrid">'+MG_LIST.map(function(g){
-        return '<button class="mgcard" data-mg="open:'+g[0]+'"><b>'+g[1]+'</b><small>'+g[2]+'</small></button>'}).join('')+'</div>'+
+      '<div class="orn" aria-hidden="true"><i></i><b>۞</b><i></i></div>'+journeyHTML()+
       '<div class="orn" aria-hidden="true"><i></i><b>۞</b><i></i></div><button class="btn ghost gcu" data-act="gcust" aria-expanded="'+(!!GS.cust)+'">اختبار مخصّص: الميدان والمستوى والعدد '+(GS.cust?'▴':'▾')+'</button>';
     if(form&&form.tagName==='SECTION'){
       if(GS.cust){const t=form.querySelector('h2');if(t)t.remove();form.style.marginTop='8px';pg.insertBefore(hd,form)}
