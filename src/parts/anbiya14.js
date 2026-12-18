@@ -59,7 +59,7 @@
   function dk(c,p){var n=parseInt(c.slice(1),16),r=n>>16&255,g=n>>8&255,b=n&255;r=Math.round(r*(1-p));g=Math.round(g*(1-p));b=Math.round(b*(1-p));return '#'+((1<<24)+(r<<16)+(g<<8)+b).toString(16).slice(1)}
   function person(x,y,s,o){
     o=o||{};var id='pp'+(++PGN),rb=o.robe||'#F4F0E4',ac=o.acc||'#3E9B5C',hd=o.head||'#FFFFFF',sk=SKIN[(PGN*3+(o.woman?1:0))%4],gl=!!o.glow,h='';
-    h+='<ellipse cx="'+x+'" cy="'+(y+1.5)+'" rx="'+(19*s)+'" ry="'+(4.2*s)+'" fill="#000" opacity=".18"/><g class="fg" style="animation-delay:-'+((PGN%5)*.7).toFixed(1)+'s"><g transform="translate('+x+' '+y+') scale('+s+')">';
+    h+='<ellipse cx="'+x+'" cy="'+(y+1.5)+'" rx="'+(19*s)+'" ry="'+(4.2*s)+'" fill="#000" opacity=".18"/><g class="fg'+(o.main?' fm':'')+'"'+(o.label?' data-lb="'+o.label+'"':'')+' style="animation-delay:-'+((PGN%5)*.7).toFixed(1)+'s"><g transform="translate('+x+' '+y+') scale('+s+')"><rect x="-26" y="-68" width="52" height="72" fill="#000" fill-opacity="0"/>';
     h+='<defs><linearGradient id="'+id+'r" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+lt(rb,.35)+'"/><stop offset=".55" stop-color="'+rb+'"/><stop offset="1" stop-color="'+dk(rb,.16)+'"/></linearGradient>'+
       '<linearGradient id="'+id+'c" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="'+lt(ac,.12)+'"/><stop offset="1" stop-color="'+dk(ac,.22)+'"/></linearGradient>'+
       '<radialGradient id="'+id+'s" cx=".4" cy=".35" r=".8"><stop offset="0" stop-color="'+lt(sk,.25)+'"/><stop offset="1" stop-color="'+dk(sk,.1)+'"/></radialGradient>'+
@@ -111,12 +111,12 @@
     return o}
   function figure(name,f,id){
     var a=ANCH[name],P=PAL[id%6];if(!f)return '';
-    if(f.k==='p'&&name==='fivestars'){var o='';[70,115,160,205,250].forEach(function(x,i){var q=PAL[i%6];o+=person(x,164,1.05,{glow:1,robe:q[0],acc:q[1],head:q[2]})});return o}
+    if(f.k==='p'&&name==='fivestars'){var o='';[70,115,160,205,250].forEach(function(x,i){var q=PAL[i%6];o+=person(x,164,1.05,{glow:1,label:'أحد أولي العزم من الرسل',robe:q[0],acc:q[1],head:q[2]})});return o}
     if(!a)return '';
     var ex=extras(name,a,id);
-    if(f.k==='p')return ex+person(a[0],a[1],a[2],{glow:1,robe:P[0],acc:P[1],head:P[2],staff:f.staff});
-    if(f.k==='w')return ex+person(a[0],a[1],a[2],{woman:1,robe:P[0],acc:P[1],head:P[1]});
-    return ex+person(a[0],a[1],a[2],{robe:P[0],acc:P[1],head:P[2],woman:f.w?1:0});
+    if(f.k==='p')return ex+person(a[0],a[1],a[2],{main:1,glow:1,robe:P[0],acc:P[1],head:P[2],staff:f.staff});
+    if(f.k==='w')return ex+person(a[0],a[1],a[2],{main:1,woman:1,robe:P[0],acc:P[1],head:P[1]});
+    return ex+person(a[0],a[1],a[2],{main:1,robe:P[0],acc:P[1],head:P[2],woman:f.w?1:0});
   }
 
   var SC={

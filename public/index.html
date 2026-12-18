@@ -15407,7 +15407,7 @@ window.NF_DOCS={"privacy.html": "<!doctype html><html lang=\"ar\" dir=\"rtl\"><h
   function dk(c,p){var n=parseInt(c.slice(1),16),r=n>>16&255,g=n>>8&255,b=n&255;r=Math.round(r*(1-p));g=Math.round(g*(1-p));b=Math.round(b*(1-p));return '#'+((1<<24)+(r<<16)+(g<<8)+b).toString(16).slice(1)}
   function person(x,y,s,o){
     o=o||{};var id='pp'+(++PGN),rb=o.robe||'#F4F0E4',ac=o.acc||'#3E9B5C',hd=o.head||'#FFFFFF',sk=SKIN[(PGN*3+(o.woman?1:0))%4],gl=!!o.glow,h='';
-    h+='<ellipse cx="'+x+'" cy="'+(y+1.5)+'" rx="'+(19*s)+'" ry="'+(4.2*s)+'" fill="#000" opacity=".18"/><g class="fg" style="animation-delay:-'+((PGN%5)*.7).toFixed(1)+'s"><g transform="translate('+x+' '+y+') scale('+s+')">';
+    h+='<ellipse cx="'+x+'" cy="'+(y+1.5)+'" rx="'+(19*s)+'" ry="'+(4.2*s)+'" fill="#000" opacity=".18"/><g class="fg'+(o.main?' fm':'')+'"'+(o.label?' data-lb="'+o.label+'"':'')+' style="animation-delay:-'+((PGN%5)*.7).toFixed(1)+'s"><g transform="translate('+x+' '+y+') scale('+s+')"><rect x="-26" y="-68" width="52" height="72" fill="#000" fill-opacity="0"/>';
     h+='<defs><linearGradient id="'+id+'r" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+lt(rb,.35)+'"/><stop offset=".55" stop-color="'+rb+'"/><stop offset="1" stop-color="'+dk(rb,.16)+'"/></linearGradient>'+
       '<linearGradient id="'+id+'c" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="'+lt(ac,.12)+'"/><stop offset="1" stop-color="'+dk(ac,.22)+'"/></linearGradient>'+
       '<radialGradient id="'+id+'s" cx=".4" cy=".35" r=".8"><stop offset="0" stop-color="'+lt(sk,.25)+'"/><stop offset="1" stop-color="'+dk(sk,.1)+'"/></radialGradient>'+
@@ -15459,12 +15459,12 @@ window.NF_DOCS={"privacy.html": "<!doctype html><html lang=\"ar\" dir=\"rtl\"><h
     return o}
   function figure(name,f,id){
     var a=ANCH[name],P=PAL[id%6];if(!f)return '';
-    if(f.k==='p'&&name==='fivestars'){var o='';[70,115,160,205,250].forEach(function(x,i){var q=PAL[i%6];o+=person(x,164,1.05,{glow:1,robe:q[0],acc:q[1],head:q[2]})});return o}
+    if(f.k==='p'&&name==='fivestars'){var o='';[70,115,160,205,250].forEach(function(x,i){var q=PAL[i%6];o+=person(x,164,1.05,{glow:1,label:'أحد أولي العزم من الرسل',robe:q[0],acc:q[1],head:q[2]})});return o}
     if(!a)return '';
     var ex=extras(name,a,id);
-    if(f.k==='p')return ex+person(a[0],a[1],a[2],{glow:1,robe:P[0],acc:P[1],head:P[2],staff:f.staff});
-    if(f.k==='w')return ex+person(a[0],a[1],a[2],{woman:1,robe:P[0],acc:P[1],head:P[1]});
-    return ex+person(a[0],a[1],a[2],{robe:P[0],acc:P[1],head:P[2],woman:f.w?1:0});
+    if(f.k==='p')return ex+person(a[0],a[1],a[2],{main:1,glow:1,robe:P[0],acc:P[1],head:P[2],staff:f.staff});
+    if(f.k==='w')return ex+person(a[0],a[1],a[2],{main:1,woman:1,robe:P[0],acc:P[1],head:P[1]});
+    return ex+person(a[0],a[1],a[2],{main:1,robe:P[0],acc:P[1],head:P[2],woman:f.w?1:0});
   }
 
   var SC={
@@ -15615,6 +15615,8 @@ window.NF_DOCS={"privacy.html": "<!doctype html><html lang=\"ar\" dir=\"rtl\"><h
    '.mp-t{font:800 .9rem var(--display);margin:14px 2px 0;opacity:.8}.mp-ch{margin-top:6px!important}'+
    '.mp-n{font:600 .95rem/1.9 var(--text);margin:4px 2px}.mp-s{font:600 .78rem var(--text);opacity:.7;margin:6px 2px}'+
    '.qart{max-width:210px;margin:0 auto 8px}.kids .qart{max-width:270px}.qart .sr-art{margin:0}'+
+   '.sr-nm{position:absolute;top:10px;inset-inline:10px;margin-inline:auto;width:max-content;max-width:calc(100% - 20px);display:grid;gap:2px;padding:8px 14px;border-radius:14px;background:rgba(14,32,27,.9);color:#FBF2CF;text-align:center;line-height:1.5;pointer-events:none;box-shadow:0 6px 16px rgba(0,0,0,.35);border:1px solid rgba(242,201,76,.45);animation:srnm .25s ease both}.sr-nm b{font:800 .98rem var(--display)}.sr-nm small{font:500 .78rem/1.5 var(--text);opacity:.85}@keyframes srnm{from{opacity:0;transform:translateY(-6px)}}@media (prefers-reduced-motion:reduce){.sr-nm{animation:none}}'+
+   '.sr-art .fg{cursor:pointer}.sr-art svg>rect{pointer-events:none}'+
    '.tap-hint{text-align:center;font:700 .8rem var(--text);opacity:.7;margin:-6px 0 8px}'+
    '@media (prefers-reduced-motion:reduce){.mp-svg .rt{animation:none;stroke-dashoffset:0}.stk-pop,.mp-ov{animation:none}}';
   document.head.appendChild(st);
@@ -15706,15 +15708,22 @@ window.NF_DOCS={"privacy.html": "<!doctype html><html lang=\"ar\" dir=\"rtl\"><h
   document.addEventListener('click',function(e){
     var a=e.target.closest&&e.target.closest('.sr-art');if(!a||e.target.closest('[data-sira],button'))return;
     a.classList.remove('tap');void a.offsetWidth;a.classList.add('tap');setTimeout(function(){a.classList.remove('tap')},600);
-    var t=null;
-    if(e.target.closest&&e.target.closest('.fg')){var nx=document.querySelector('.sr-rd [data-sira="pg"][data-id],.sr-rd [data-sira="quiz"][data-id]'),info=nx&&stInfo(+nx.getAttribute('data-id'));if(info)t=info.t.replace(' أم المؤمنين','')}
+    var t=null,fgEl=e.target.closest&&e.target.closest('.fg');
+    if(fgEl){
+      var nx=document.querySelector('.sr-rd [data-sira="pg"][data-id],.sr-rd [data-sira="quiz"][data-id]'),info=nx&&stInfo(+nx.getAttribute('data-id')),lb=fgEl.getAttribute('data-lb'),sub='',shown='';
+      if(lb){t=lb;shown=lb}
+      else if(fgEl.classList.contains('fm')&&info){t=info.t.replace(' أم المؤمنين','');shown=info.t;sub=info.s||''}
+      else{t=tt(['شخصية من أهل القصة','A person from the story','Un personnage de l’histoire']);shown=t}
+      var old=a.querySelector('.sr-nm');if(old)old.remove();
+      var c=document.createElement('div');c.className='sr-nm';c.innerHTML='<b>'+E(shown)+'</b>'+(sub&&!S.kids?'<small>'+E(sub)+'</small>':'');
+      a.appendChild(c);setTimeout(function(){try{c.remove()}catch(x){}},4200);
+    }
     if(!t&&SCN[a.getAttribute('data-sc')])t=tt(SCN[a.getAttribute('data-sc')]);
     if(t)speakTxt(t);
   });
   function hint(){
-    if(!S.kids)return;
-    var a=document.querySelector('.sr-rd .sr-art:not([data-h])');if(!a)return;a.setAttribute('data-h','1');
-    a.insertAdjacentHTML('afterend','<div class="tap-hint">'+tt(['المس الصورة لتسمع اسمها','Tap the picture to hear its name','Touche l\'image pour entendre son nom'])+'</div>');
+    var a=document.querySelector('.sr-rd .sr-art:not([data-h])');if(!a||!a.querySelector('.fg'))return;a.setAttribute('data-h','1');
+    a.insertAdjacentHTML('afterend','<div class="tap-hint">'+tt(['المس الشخصية لتعرف من هي','Tap a character to see who it is','Touche un personnage pour savoir qui c’est'])+'</div>');
   }
 
   /* ───── 4) رسوم الأسئلة ───── */
