@@ -202,8 +202,7 @@
    '.sr-art .wv{animation:srwv 4s ease-in-out infinite alternate}.sr-art .wv2{animation:srwv 5s ease-in-out infinite alternate-reverse}@keyframes srwv{to{transform:translateX(18px)}}'+
    '.sr-art .pls{animation:srpl 3.2s ease-in-out infinite;transform-box:fill-box;transform-origin:center}@keyframes srpl{50%{opacity:.5;transform:scale(1.12)}}'+
    '.sr-art .fg{transform-box:fill-box;transform-origin:50% 100%;animation:srsw 3.8s ease-in-out infinite alternate}@keyframes srsw{from{transform:rotate(-1.6deg)}to{transform:rotate(1.6deg)}}'+
-   '.sr-art.tap svg{animation:srtp .5s ease}@keyframes srtp{40%{transform:scale(1.04)}}'+
-   '@media (prefers-reduced-motion:reduce){.sr-art *,.sr-art.tap svg{animation:none!important}}';
+   '@media (prefers-reduced-motion:reduce){.sr-art *{animation:none!important}}';
   document.head.appendChild(st);
 
   function inject(){
