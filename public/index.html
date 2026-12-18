@@ -17647,7 +17647,7 @@ window.NF_DOCS={"privacy.html": "<!doctype html><html lang=\"ar\" dir=\"rtl\"><h
     if(mc.length<4)return out;
     /* كتابة: جواب قصير */
     var ti=mc.filter(function(i){var q=out[i];return words(q.c)<=2&&q.c.length<=16&&!/\d/.test(q.c)&&String(q.q).length<=90&&String(q.q).indexOf('___')<0})[0];
-    if(ti!=null){var q=out[ti];used[ti]=1;out[ti]=Object.assign({},q,{t:'type',alt:[],w:[]})}
+    if(ti!=null){var q=out[ti];used[ti]=1;out[ti]=Object.assign({},q,{t:'type',q:q.q+' (اكتب الإجابة)',alt:[],w:[]})}
     /* بطاقة قلب: سؤال له شرح */
     var ci=mc.filter(function(i){return !used[i]&&out[i].n&&i>0})[0];
     if(ci==null)ci=mc.filter(function(i){return !used[i]&&i>0})[0];
