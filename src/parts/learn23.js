@@ -89,8 +89,8 @@
       pt.insertAdjacentHTML('afterbegin','<svg class="pt23-c" aria-hidden="true"></svg>');
       if(u){
         var all=0;try{all=unitDone(u)===u.lessons.length}catch(e){}
-        var lbl=G(['شهادة الوحدة','Unit certificate','Certificat de l’unité']);
-        pt.insertAdjacentHTML('beforeend','<div class="pt21-s pt23-end'+(all?'':' lk')+'" role="listitem" style="--x:0px"><button class="pt21-n trophy '+(all?'done':'lock')+'" '+(all?'data-cert="'+ui+'"':'disabled')+' aria-label="'+E(lbl)+'">'+TROPHY+'</button><span class="pt21-t">'+E(lbl)+'</span></div>');
+        var ps=0;try{ps=examPassed(ui)}catch(e){}var lbl=ps?G(['شهادة الوحدة','Unit certificate','Certificat de l’unité']):G(['اختبار الوحدة','Unit exam','Examen de l’unité']);
+        pt.insertAdjacentHTML('beforeend','<div class="pt21-s pt23-end'+(all?'':' lk')+'" role="listitem" style="--x:0px"><button class="pt21-n trophy '+(all?(ps?'done':'done ex'):'lock')+'" '+(all?(ps?'data-cert="'+ui+'"':'data-exam="'+ui+'"'):'disabled')+' aria-label="'+E(lbl)+'">'+TROPHY+'</button><span class="pt21-t">'+E(lbl)+'</span></div>');
       }
       var go=function(){draw(pt)};
       if(window.ResizeObserver){try{new ResizeObserver(go).observe(pt)}catch(e){}}
