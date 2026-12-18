@@ -1,14 +1,11 @@
-/* 46: «المدرسية» تنتقل إلى قسم الأطفال + مظهر المتجر أبسط وأرقى */
+/* 46: مظهر المتجر أبسط وأرقى */
 (function(){
   if(window.__nfS46)return;window.__nfS46=1;
   function tt(a){try{return g3(a)}catch(e){return a[0]}}
   /* ---------- المدرسية للأطفال فقط ---------- */
   var st=document.createElement('style');st.id='s46css';
   st.textContent=
-   'body:not(.kids) [data-go="school"]{display:none!important}'+
-   'body.kids #moresheet [data-go="school"],body.kids .hm-quick [data-go="school"]{display:flex!important}'+
-   'body.kids .hm-quick .kx-s i svg{width:30px;height:30px;color:var(--gold-d,#8A5A00)}'+
-  /* ---------- المتجر ---------- */
+           /* ---------- المتجر ---------- */
    '.shp{--sp-line:color-mix(in srgb,var(--fg,#223) 12%,transparent)}'+
    '#page .shp-hero{grid-template-columns:auto 1fr;gap:10px 14px;padding:16px 18px;border:0;border-radius:24px;background:linear-gradient(160deg,#17493F,#0E3029);box-shadow:0 6px 18px rgba(8,31,22,.16)}'+
    '#page .shp-hero .hr-art{width:76px;height:76px;border:0;background:rgba(255,255,255,.07)}#page .shp-hero .hr-art svg{width:68px;height:68px}#page .shp-hero .fr-glow{display:none}'+
@@ -68,22 +65,6 @@
     if(g&&g.textContent.indexOf('\u{1F381}')>=0)g.textContent=g.textContent.replace(/\u{1F381}\s*/u,'').replace(/^هديتك اليوم:\s*/,'هدية اليوم: ');
     var n=document.querySelector('.shp .hr-main>small');if(n&&!n.dataset.s46){n.dataset.s46=1}
   }
-  /* بطاقة المدرسية في رئيسية الأطفال */
-  var GRAD='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c0 1.5 3 3 6 3s6-3 6-3v-5"/><path d="M22 9v6"/></svg>';
-  function kidTile(){
-    if(!document.body.classList.contains('kids'))return;
-    var q=document.querySelector('.hm .hm-quick');if(!q||q.querySelector('.kx-s'))return;
-    var b=document.createElement('button');b.className='hmt kx-t kx-s';b.setAttribute('data-go','school');
-    b.innerHTML='<i aria-hidden="true">'+GRAD+'</i><b>'+tt(['المدرسية','School','Scolaire'])+'</b><small>'+tt(['دروسك المدرسية','Your school lessons','Tes leçons scolaires'])+'</small>';
-    q.appendChild(b);
-  }
-  var r=0;new MutationObserver(function(){if(r)return;r=requestAnimationFrame(function(){r=0;try{tidyShop();kidTile()}catch(e){}})}).observe(document.body,{childList:true,subtree:true});
+  var r=0;new MutationObserver(function(){if(r)return;r=requestAnimationFrame(function(){r=0;try{tidyShop()}catch(e){}})}).observe(document.body,{childList:true,subtree:true});
 
-  /* لا وصول إلى المدرسية من الوضع العادي (رابط مباشر مثلًا) */
-  var _go=go;
-  go=function(t){
-    if(t==='school'&&!S.kids){t='home'}
-    return _go.apply(this,arguments.length?[t]:[]);
-  };
-  try{if(!S.kids&&TAB==='school'){TAB='home';renderNav();renderPage()}}catch(e){}
 })();
