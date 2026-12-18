@@ -3,7 +3,7 @@
   function tt(a){try{return g3(a)}catch(e){return a[0]}}
   var st=document.createElement('style');
   st.textContent=
-   'body.kids #nav [data-go="read"],body.kids #nav [data-go="listen"],body.kids .sharebtn,body.kids [data-go="school"],body.kids [data-go="play"],body.kids [data-go="pray"]{display:none!important}'+
+   'body.kids #nav [data-go="read"],body.kids #nav [data-go="listen"],body.kids .sharebtn,body.kids [data-go="play"],body.kids [data-go="pray"]{display:none!important}'+
    'body.kids .kx-hide{display:none!important}'+
    'body.kids .hm-quick{grid-template-columns:repeat(2,1fr)!important;gap:12px!important}'+
    'body.kids .hm-quick .hmt{min-height:122px!important;border-radius:24px!important;justify-content:center}'+
