@@ -107,12 +107,6 @@
   }
   var orig=window.nfShopV3;
   window.nfShopV3=function(A){var ok=orig?orig(A):false;if(ok){try{post(A)}catch(e){}}return ok};
-  /* الشريط السفلي يتقلّص عند التمرير للأسفل */
-  var lastY=0;
-  window.addEventListener('scroll',function(){
-    var b=document.querySelector('.s3bar');if(!b)return;
-    var y=window.scrollY||0;b.classList.toggle('mini',y>lastY&&y>80);lastY=y;
-  },{passive:true});
   var st=document.createElement('style');
   st.textContent=
    /* أداء: لا حركة دائمة لهدهد البطاقات، وتجاهل ما هو خارج الشاشة */
@@ -139,7 +133,7 @@
    '#s3box{position:fixed;inset:0;z-index:120;display:grid;place-items:center;background:rgba(5,25,28,.62);}'+
    '.s3bx{position:relative;display:grid;place-items:center}.s3bx svg{overflow:visible}.s3am{direction:ltr;position:absolute;top:-10px;display:flex;align-items:center;gap:6px;font:800 2.2rem var(--display);color:#FFE08A;opacity:0;text-shadow:0 3px 10px rgba(0,0,0,.5)}'+
    '.s3cf{position:absolute;width:9px;height:14px;border-radius:2px;pointer-events:none}'+
-   '.s3bar{transition:transform .25s,padding .2s}.s3bar.mini{padding:6px 10px}.s3bar.mini small{display:none}'+
+   '.s3bar small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}'+
    '@media (prefers-reduced-motion:no-preference){'+
    '.s3hp svg{filter:none!important;transform-origin:50% 100%;will-change:transform;animation:s3br 3.4s ease-in-out infinite}.s3hp{will-change:transform}.s3glow{box-shadow:0 16px 22px -10px rgba(0,0,0,.4)}@keyframes s3br{50%{transform:scale(1.015,1.03)}}'+
    '.s3hp{animation:s3tl 11s ease-in-out infinite}@keyframes s3tl{0%,62%,100%{transform:rotate(0)}68%{transform:rotate(-4deg)}76%{transform:rotate(3deg)}84%{transform:rotate(0)}}'+
