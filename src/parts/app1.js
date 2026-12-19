@@ -154,6 +154,7 @@ function openMore(){
 }
 function go(t){
   if(t==='more'){openMore();return}
+  try{const ms=document.getElementById('moresheet');if(ms)ms.remove()}catch(e){}
   if(t!==TAB)SND.nav();
   TAB=t;try{history.replaceState(null,'','#'+t)}catch(e){}
   renderNav();renderPage();window.scrollTo(0,0);
