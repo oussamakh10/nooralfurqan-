@@ -34,6 +34,7 @@
     bub.style.left=Math.min(innerWidth-110,Math.max(110,r.left+r.width/2))+'px';bub.style.top=Math.max(8,r.top-52)+'px';
     bub.classList.add('on');clearTimeout(bt);bt=setTimeout(function(){bub.classList.remove('on')},2400);
   }
+  addEventListener('scroll',function(){if(bub&&bub.classList.contains('on')){bub.classList.remove('on');clearTimeout(bt)}},{passive:true,capture:true});
   document.addEventListener('click',function(e){
     var s=e.target.closest&&e.target.closest('svg.hp-big');if(!s)return;
     try{SND.tap&&SND.tap()}catch(x){}
