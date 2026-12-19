@@ -51,7 +51,7 @@
     if(VTAB==='boost')sheet+=A.restoreHtml()+A.goalHtml();
     if(VTAB==='look'){
       var grp=[['colors','ألوان التطبيق'],['scenes','مشاهد المتجر'],['qbg','خلفيات الأسئلة'],['screens','شاشة الدخول']];
-      grp.forEach(function(g){var l=list.filter(function(i){return A.tabOf(i)===g[0]});if(l.length)sheet+='<h3 class="s3h">'+g[1]+'</h3><div class="s3g">'+l.map(function(i){return cell(A,i)}).join('')+'</div>'});
+      grp.forEach(function(g){var l=list.filter(function(i){return A.tabOf(i)===g[0]});if(l.length)sheet+='<h3 class="s3h">'+g[1]+'</h3><div class="s3g'+(g[0]==='colors'||g[0]==='qbg'?' s3sw':'')+'">'+l.map(function(i){return cell(A,i)}).join('')+'</div>'});
     }else if(VTAB==='mine'&&!list.length)sheet+='<p class="muted s3empty">'+tt(['لا مقتنيات بعد. اختر شيئًا من التبويبات واشتره بنقاطك.','Nothing yet. Pick something and buy it with your points.','Rien pour l\'instant. Choisissez un objet et achetez-le avec vos points.'])+'</p>';
     else sheet+='<div class="s3g">'+list.map(function(i){return cell(A,i)}).join('')+'</div>';
     if(VTAB==='boost')sheet+=A.earnHtml();
