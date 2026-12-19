@@ -265,8 +265,17 @@
     S.gift=today();S.xp+=g.n;save();try{SND.coin()}catch(e){}renderTop();toast('+'+N(g.n)+' نقطة، هدية اليوم');renderShop();
   }
   function dealLeft(){const n=new Date(),m=new Date(n);m.setHours(24,0,0,0);const t=Math.max(0,Math.floor((m-n)/60000));return N(Math.floor(t/60))+'س '+N(t%60)+'د'}
+  function earnHtml(){
+    const a=adS(),ready=adOK(),left=ADS_CFG.dailyCap-a.n;let h='';
+      h+='<section class="sec"><h2>اكسب نقاطًا</h2><div style="display:grid;gap:10px"><div class="card shopit"><div class="shi">▶</div><div class="shd"><b>شاهد إعلانًا قصيرًا</b><small>+'+ADS_CFG.reward+' نقطة'+(ready?' · المتبقي اليوم: '+N(Math.max(0,left))+'':'')+'</small></div>'+
+        (ready?'<button class="btn sm gold" data-shop="ad">شاهد</button>':'<button class="btn sm ghost" disabled>'+(S.kids?'للكبار':'قريبًا')+'</button>')+'</div>'+
+        (ready?'<div class="card shopit"><div class="shi">❄</div><div class="shd"><b>تجميد سلسلة مجاني</b><small>مرة كل يوم'+(a.fz?' · أُخذ اليوم':'')+'</small></div><button class="btn sm gold" data-shop="ad:freeze" '+(a.fz?'disabled':'')+'>شاهد</button></div><div class="card shopit"><div class="shi">⚡</div><div class="shd"><b>مضاعف ×2 لنصف ساعة</b><small>مرة كل يوم'+(a.bs?' · أُخذ اليوم':'')+'</small></div><button class="btn sm gold" data-shop="ad:boost" '+(a.bs?'disabled':'')+'>شاهد</button></div>':'')+
+        '<button class="card shopit" data-go="learn"><div class="shi">★</div><div class="shd"><b>تعلّم لتكسب</b><small>كل مرحلة تُتمّها تمنحك 15 نقطة</small></div><span class="btn sm">ابدأ</span></button></div></section>';
+    return h;
+  }
   function pageShop(){
     migrate();
+    if(window.nfShopV3&&window.NF_SHOP2&&window.nfShopV3(window.NF_SHOP2))return;
     const a=adS(),ready=adOK(),left=ADS_CFG.dailyCap-a.n,deal=dealItem();
     const tryIt=TRY&&ITEMS.find(function(x){return x.id===TRY});
     const tl=titleText(),gift=giftState();
@@ -283,10 +292,7 @@
       h+='<section class="sec"><h2>عرض اليوم</h2><div class="dealbox"><div class="dealtag">خصم 30% · ينتهي خلال '+dealLeft()+'</div>'+card(deal)+'</div></section>';
     }
     if(SHOPTAB==='all'||SHOPTAB==='boost'){
-      h+='<section class="sec"><h2>اكسب نقاطًا</h2><div style="display:grid;gap:10px"><div class="card shopit"><div class="shi">▶</div><div class="shd"><b>شاهد إعلانًا قصيرًا</b><small>+'+ADS_CFG.reward+' نقطة'+(ready?' · المتبقي اليوم: '+N(Math.max(0,left))+'':'')+'</small></div>'+
-        (ready?'<button class="btn sm gold" data-shop="ad">شاهد</button>':'<button class="btn sm ghost" disabled>'+(S.kids?'للكبار':'قريبًا')+'</button>')+'</div>'+
-        (ready?'<div class="card shopit"><div class="shi">❄</div><div class="shd"><b>تجميد سلسلة مجاني</b><small>مرة كل يوم'+(a.fz?' · أُخذ اليوم':'')+'</small></div><button class="btn sm gold" data-shop="ad:freeze" '+(a.fz?'disabled':'')+'>شاهد</button></div><div class="card shopit"><div class="shi">⚡</div><div class="shd"><b>مضاعف ×2 لنصف ساعة</b><small>مرة كل يوم'+(a.bs?' · أُخذ اليوم':'')+'</small></div><button class="btn sm gold" data-shop="ad:boost" '+(a.bs?'disabled':'')+'>شاهد</button></div>':'')+
-        '<button class="card shopit" data-go="learn"><div class="shi">★</div><div class="shd"><b>تعلّم لتكسب</b><small>كل مرحلة تُتمّها تمنحك 15 نقطة</small></div><span class="btn sm">ابدأ</span></button></div></section>';
+      h+=earnHtml();
     }
     if(SHOPTAB==='mine'){
       const mine=ITEMS.filter(function(i){return isOwned(i)});
@@ -380,6 +386,9 @@
   migrate();
   try{if(location.hash==='#shop'){TAB='shop';renderNav();renderPage()}}catch(e){}
   try{renderTop()}catch(e){}
+  const API={ITEMS:ITEMS,priceOf:priceOf,isOwned:isOwned,equipped:equipped,dealItem:dealItem,dealLeft:dealLeft,tabOf:tabOf,rar:rar,art:art,preview:preview,outfitSvg:outfitSvg,earnHtml:earnHtml,restoreHtml:restoreHtml,goalHtml:goalHtml,giftState:giftState,titleText:titleText,
+    getTry:function(){return TRY},setTry:function(v){TRY=v},getTab:function(){return SHOPTAB},setTab:function(v){SHOPTAB=v},boostLeft:boostLeft,render:renderShop};
+  window.NF_SHOP2=API;
   window.NF_SHOP={watchAd:watchAd,items:ITEMS,cfg:ADS_CFG,restoreCard:restoreHtml};
 })();
 /* أيقونات خطية موحّدة بدل الإيموجي */
