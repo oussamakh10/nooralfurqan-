@@ -23,6 +23,7 @@
   var st=document.createElement('style');
   st.textContent=
    '.sr-x.nar-b.on{background:var(--accent);color:#fff;border-color:var(--accent)}'+
+   '.nar-big{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:48px;margin:10px 0 4px;border:2px solid var(--line);border-radius:16px;background:var(--surface);color:var(--fg);font:800 .98rem var(--display);cursor:pointer}.nar-big.on{background:var(--accent);color:#fff;border-color:var(--accent)}'+
    '.nar-s{border-radius:6px;transition:background .25s,box-shadow .25s}.nar-s.nar-on{background:color-mix(in srgb,var(--gold) 38%,transparent);box-shadow:0 0 0 3px color-mix(in srgb,var(--gold) 38%,transparent)}'+
    '.stk{position:relative;width:76px;height:76px;border-radius:50%;overflow:hidden;border:3px solid var(--gold);box-shadow:0 4px 10px -4px rgba(0,0,0,.5);background:#234}'+
    '.stk .sr-art{position:absolute;inset:0;margin:0;border:0;border-radius:0;box-shadow:none}.stk .sr-art svg{position:absolute;left:50%;top:0;transform:translateX(-50%);width:auto!important;height:100%!important}'+
@@ -49,7 +50,7 @@
   /* ───── 1) سرد صوتي متزامن ───── */
   var NAR={on:false,el:null,pend:null,tok:0,tm:0};
   function nbtn(){return document.querySelector('.nar-b')}
-  function paint(){var b=nbtn();if(!b)return;b.classList.toggle('on',NAR.on);b.innerHTML=sv(NAR.on?IPAUSE:IPLAY,20);b.setAttribute('aria-pressed',NAR.on?'true':'false')}
+  function paint(){[].forEach.call(document.querySelectorAll('.nar-big'),function(x){x.classList.toggle('on',NAR.on);x.innerHTML=sv(NAR.on?IPAUSE:IPLAY,20)+'<span>'+(NAR.on?tt(['إيقاف الاستماع','Stop listening','Arrêter l\'écoute']):tt(['استمع للقصة','Listen to the story','Écouter l\'histoire']))+'</span>'});var b=nbtn();if(!b)return;b.classList.toggle('on',NAR.on);b.innerHTML=sv(NAR.on?IPAUSE:IPLAY,20);b.setAttribute('aria-pressed',NAR.on?'true':'false')}
   function stopNar(){NAR.on=false;NAR.tok++;NAR.el=null;clearTimeout(NAR.tm);try{speechSynthesis.cancel()}catch(e){}[].forEach.call(document.querySelectorAll('.nar-on'),function(x){x.classList.remove('nar-on')});paint()}
   function pieces(sl){
     var out=[],h2=sl.querySelector('.sr-banner h2');if(h2)out.push({el:null,t:h2.textContent.trim()});
@@ -92,6 +93,7 @@
       b.setAttribute('aria-label',tt(['تشغيل القصة تلقائيًا بالصوت','Auto-play the story aloud','Lecture automatique de l\'histoire']));top.appendChild(b);paint();
     }
     var sl=document.getElementById('sr-slide');
+    if(sl&&!sl.querySelector('.nar-big')&&sl.querySelector('.sr-pgc,.sr-sum,.sr-fa')){var nb=document.createElement('button');nb.type='button';nb.className='nar-big';nb.setAttribute('data-act','nar-toggle');var bn=sl.querySelector('.sr-banner');if(bn)bn.insertAdjacentElement('afterend',nb);else sl.insertBefore(nb,sl.firstChild);paint()}
     if(NAR.on&&sl&&sl!==NAR.el&&sl!==NAR.pend){var s2=sl;NAR.pend=s2;setTimeout(function(){NAR.pend=null;if(NAR.on&&document.getElementById('sr-slide')===s2&&NAR.el!==s2)narrate(s2)},500)}
   }
   document.addEventListener('click',function(e){

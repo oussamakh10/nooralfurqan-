@@ -48,7 +48,6 @@
       b.innerHTML=(src?src.outerHTML:'')+'<span>'+label+'</span>';g.appendChild(b);
     }
     add('','data-go','shop',G(['المتجر','Shop','Boutique']),'.shopchip');
-    add('','data-act','settings',G(['الإعدادات','Settings','Réglages']),'.top [data-act=settings]');
   }
   /* بلاط الإعدادات داخل «المزيد»: أغلق الورقة ثم افتح الإعدادات */
   document.addEventListener('click',function(e){
