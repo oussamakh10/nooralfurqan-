@@ -115,12 +115,14 @@
   },{passive:true});
   var st=document.createElement('style');
   st.textContent=
+   /* أداء: لا حركة دائمة لهدهد البطاقات، وتجاهل ما هو خارج الشاشة */
+   '.s3c .hp,.s3c .hp *{animation:none!important}.s3c{content-visibility:auto;contain-intrinsic-size:auto 150px;contain:layout paint}.s3c[data-r=r4],.s3c .s3deal{contain:none}'+
    /* ندرة */
    '.s3c[data-r=r2]{border-color:#5BAE8A}.s3c[data-r=r3]{border-color:#4F8FD6;box-shadow:0 0 0 1px rgba(79,143,214,.35)}'+
    '.s3c[data-r=r4]{border-color:#E2B94E;box-shadow:0 0 16px rgba(226,185,78,.38);overflow:hidden}'+
-   '.s3c[data-r=r4]:after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,rgba(255,240,180,.38) 50%,transparent 65%);transform:translateX(-120%);pointer-events:none}'+
-   '.s3c[data-s3^="sel:set:"]{grid-column:1/-1;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:14px;padding:12px 16px}'+
-   '.s3c[data-s3^="sel:set:"] em{flex:1;text-align:start;min-height:0}'+
+   
+   '.s3c[data-s3^="sel:set:"]{grid-column:1/-1;display:grid;grid-template-columns:auto 1fr auto;grid-template-rows:auto;align-items:center;gap:14px;padding:10px 16px}'+
+   '.s3c[data-s3^="sel:set:"] em{text-align:start;min-height:0;font-size:1.05rem}.s3c[data-s3^="sel:set:"] .shi.big{width:56px;height:56px}'+
    '.s3c .shi.scn{background:var(--sw)!important;border-radius:14px!important;width:64px!important;height:64px!important;border:3px solid #fff!important}'+
    /* مشاهد المتجر */
    '.s3stage[data-scn=sunset] .s3sky{background:radial-gradient(70% 60% at 50% 100%,rgba(255,200,120,.75),transparent 70%),linear-gradient(180deg,#3a2a5e 0%,#c4506b 55%,#f2a65a 100%)}'+
@@ -131,24 +133,24 @@
    '.s3stage[data-scn=dawn] .s3city path{fill:#243456}'+
    '.s3stage .s3sp{position:absolute;z-index:5;pointer-events:none;font-style:normal;font-size:20px;line-height:1;text-shadow:0 0 6px rgba(255,224,138,.9)}'+
    '.s3stage .s3fly{position:absolute;z-index:6;pointer-events:none;width:22px;height:22px;display:block}.s3fly svg{width:22px;height:22px;filter:drop-shadow(0 0 5px rgba(242,201,76,.9))}'+
-   '#s3box{position:fixed;inset:0;z-index:120;display:grid;place-items:center;background:rgba(5,25,28,.62);backdrop-filter:blur(3px)}'+
+   '#s3box{position:fixed;inset:0;z-index:120;display:grid;place-items:center;background:rgba(5,25,28,.62);}'+
    '.s3bx{position:relative;display:grid;place-items:center}.s3bx svg{overflow:visible}.s3am{direction:ltr;position:absolute;top:-10px;display:flex;align-items:center;gap:6px;font:800 2.2rem var(--display);color:#FFE08A;opacity:0;text-shadow:0 3px 10px rgba(0,0,0,.5)}'+
    '.s3cf{position:absolute;width:9px;height:14px;border-radius:2px;pointer-events:none}'+
    '.s3bar{transition:transform .25s,padding .2s}.s3bar.mini{padding:6px 10px}.s3bar.mini small{display:none}'+
    '@media (prefers-reduced-motion:no-preference){'+
-   '.s3hp svg{transform-origin:50% 100%;animation:s3br 3.4s ease-in-out infinite}@keyframes s3br{50%{transform:scale(1.015,1.03)}}'+
+   '.s3hp svg{filter:none!important;transform-origin:50% 100%;will-change:transform;animation:s3br 3.4s ease-in-out infinite}.s3hp{will-change:transform}.s3glow{box-shadow:0 16px 22px -10px rgba(0,0,0,.4)}@keyframes s3br{50%{transform:scale(1.015,1.03)}}'+
    '.s3hp{animation:s3tl 11s ease-in-out infinite}@keyframes s3tl{0%,62%,100%{transform:rotate(0)}68%{transform:rotate(-4deg)}76%{transform:rotate(3deg)}84%{transform:rotate(0)}}'+
-   '.s3hp .eyes{transform-box:fill-box;transform-origin:center;animation:s3bl 4.6s infinite}@keyframes s3bl{0%,93%,100%{transform:scaleY(1)}96%{transform:scaleY(.08)}}'+
-   '.s3tl{animation:s3tg 3s ease-in-out infinite alternate}@keyframes s3tg{to{transform:translateY(-2px)}}'+
+   
+   
    '.s3fresh .s3c{animation:s3in .42s cubic-bezier(.2,.9,.3,1.2) both;animation-delay:calc(var(--i,0)*45ms)}@keyframes s3in{from{opacity:0;transform:translateY(16px) scale(.92)}to{opacity:1;transform:none}}'+
    '.s3c{transition:transform .14s,box-shadow .2s,border-color .2s}.s3c:active{transform:scale(.94)}'+
    '.s3c.on{animation:s3wg .55s ease-out}@keyframes s3wg{30%{transform:scale(1.07) rotate(-2.500deg)}60%{transform:scale(1.04) rotate(2deg)}}'+
-   '.s3c.on .shi{animation:s3pk 1.8s ease-in-out infinite alternate}@keyframes s3pk{to{transform:translateY(-3px)}}'+
-   '.s3c[data-r=r4]:after{animation:s3sh 3.6s ease-in-out infinite}@keyframes s3sh{0%,55%{transform:translateX(-120%)}100%{transform:translateX(120%)}}'+
-   '.s3deal{animation:s3dp 1.6s ease-in-out infinite alternate}@keyframes s3dp{to{transform:scale(1.1) rotate(-3deg)}}'+
+   
+   
+   
    '.s3gift:not(.done){animation:s3gw 2.8s ease-in-out infinite}@keyframes s3gw{0%,70%,100%{transform:rotate(0)}76%{transform:rotate(-8deg)}82%{transform:rotate(8deg)}88%{transform:rotate(-5deg)}94%{transform:rotate(4deg)}}'+
-   '.s3dl{animation:s3dp 1.8s ease-in-out infinite alternate}'+
-   '.s3sky:before{animation:s3tw 5s ease-in-out infinite alternate}@keyframes s3tw{from{opacity:.18}to{opacity:.42}}'+
+   
+   
    '}';
   document.head.appendChild(st);
 })();
