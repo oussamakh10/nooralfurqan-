@@ -1,0 +1,40 @@
+<!doctype html><meta charset=utf8><style>
+@font-face{font-family:TJ;src:url(../tajawal-800.woff)}
+html,body{margin:0;background:#06231f}
+#c{width:1080px;height:1920px;position:relative;overflow:hidden;background:radial-gradient(ellipse 900px 1000px at 50% 44%,#1f6a58 0%,#13483d 38%,#0a2c28 70%,#061c1a 100%)}
+svg.pat{position:absolute;inset:0}
+.hp{position:absolute;left:50%;top:660px;width:560px;transform:translateX(-50%);filter:drop-shadow(0 30px 50px rgba(0,0,0,.45))}
+.nm{position:absolute;z-index:3;left:0;right:0;top:1560px;text-align:center;font:800 110px TJ;color:#f2c14a;text-shadow:0 0 40px rgba(242,193,74,.35)}
+.sb{position:absolute;z-index:3;left:0;right:0;top:1700px;text-align:center;font:800 40px TJ;color:rgba(255,246,227,.7);letter-spacing:.5px}
+</style>
+<div id=c><div class=nm style="display:var(--nm,none)">نور الفرقان</div><div class=sb style="display:var(--nm,none)">تعلّم دينك بخطوات صغيرة كل يوم</div>
+<svg class=pat width=1080 height=1920 viewBox="0 0 1080 1920">
+<defs><filter id=bl x="-50%" y="-300%" width="200%" height="700%"><feGaussianBlur stdDeviation="14"/></filter>
+ <radialGradient id=halo cx=.5 cy=.5 r=.5><stop offset="0" stop-color="#ffe9a8" stop-opacity=".55"/><stop offset=".5" stop-color="#f2c14a" stop-opacity=".12"/><stop offset="1" stop-color="#f2c14a" stop-opacity="0"/></radialGradient>
+ <linearGradient id=gold x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe6a0"/><stop offset=".5" stop-color="#e0b04a"/><stop offset="1" stop-color="#a97a22"/></linearGradient>
+ <pattern id=lat width=120 height=120 patternUnits=userSpaceOnUse patternTransform="rotate(0)"><path d="M60 0L120 60L60 120L0 60Z" fill="none" stroke="#f2c14a" stroke-opacity=".07" stroke-width="2"/><path d="M60 24L96 60L60 96L24 60Z" fill="none" stroke="#f2c14a" stroke-opacity=".05" stroke-width="2"/><circle cx="60" cy="60" r="4" fill="#f2c14a" fill-opacity=".08"/></pattern>
+ <mask id=fade><radialGradient id=fg cx=.5 cy=.45 r=.75><stop offset="0" stop-color="#fff" stop-opacity=".25"/><stop offset="1" stop-color="#fff"/></radialGradient><rect width=1080 height=1920 fill="url(#fg)"/></mask>
+</defs>
+<rect width=1080 height=1920 fill="url(#lat)" mask="url(#fade)"/>
+<!-- rays -->
+<g opacity=".07" filter="url(#bl)" transform="translate(540 900)"><g id=r></g></g>
+<circle cx=540 cy=900 r=520 fill="url(#halo)"/>
+<!-- mihrab arch -->
+<path d="M180 1380V820C180 560 400 430 540 250C680 430 900 560 900 820V1380" fill="none" stroke="url(#gold)" stroke-width="9" stroke-linejoin="round" opacity=".9"/>
+<path d="M214 1380V826C214 590 412 470 540 306C668 470 866 590 866 826V1380" fill="none" stroke="#f2c14a" stroke-opacity=".35" stroke-width="3"/>
+<path d="M540 206l12 22 26 -4 -10 24 20 16 -26 8 2 26 -24 -10 -20 18 -4 -26 -26 -6 18 -18 -10 -24 24 8z" fill="url(#gold)" opacity=".0"/>
+<!-- crescent + star -->
+<g transform="translate(540 150)"><path d="M0 -62A62 62 0 1 0 54 28A50 50 0 1 1 0 -62Z" fill="url(#gold)"/><path d="M62 -28l7 17 18 1 -14 11 5 18 -16 -10 -15 10 4 -18 -14 -11 18 -1z" fill="#ffe6a0"/></g>
+<ellipse cx=540 cy=1470 rx=420 ry=60 fill="#f2c14a" opacity=".16" filter="url(#bl)"/><!-- book -->
+<g transform="translate(540 1330)"><path d="M0 40C-110 -10 -250 -10 -330 20L-330 120C-250 92 -110 92 0 140Z" fill="#f7ecd0"/><path d="M0 40C110 -10 250 -10 330 20L330 120C250 92 110 92 0 140Z" fill="#ead9aa"/><path d="M0 40V140" stroke="#b58a2e" stroke-width="5"/><path d="M-330 20C-250 -10 -110 -10 0 40C110 -10 250 -10 330 20" fill="none" stroke="url(#gold)" stroke-width="8"/><path d="M-330 120C-250 92 -110 92 0 140C110 92 250 92 330 120" fill="none" stroke="#0e3f33" stroke-width="10" opacity=".55"/>
+ <g stroke="#b58a2e" stroke-opacity=".5" stroke-width="3" fill="none"><path d="M-300 52C-230 38 -120 40 -40 76"/><path d="M-300 78C-230 64 -120 66 -40 102"/><path d="M300 52C230 38 120 40 40 76"/><path d="M300 78C230 64 120 66 40 102"/></g></g>
+<!-- sparkles -->
+<g id=sp fill="#ffe6a0"></g>
+</svg>
+<img class=hp src="../studio/assets/hoopoe/hp_happy.svg">
+</div>
+<script>
+const r=document.getElementById('r');for(let i=0;i<18;i++){const a=i/18*360;r.innerHTML+=`<path d="M0 0L-26 -1100L26 -1100Z" fill="#ffe9a8" transform="rotate(${a})" opacity="${i%2?.5:1}"/>`}
+const sp=document.getElementById('sp'),R=n=>{let x=Math.sin(n*127.1)*43758.5;return x-Math.floor(x)};
+for(let i=0;i<46;i++){const x=R(i)*1080,y=R(i+90)*1900,s=2+R(i+9)*5;sp.innerHTML+=`<path d="M${x} ${y-s*2}L${x+s*.5} ${y-s*.5}L${x+s*2} ${y}L${x+s*.5} ${y+s*.5}L${x} ${y+s*2}L${x-s*.5} ${y+s*.5}L${x-s*2} ${y}L${x-s*.5} ${y-s*.5}Z" opacity="${.25+R(i+3)*.55}"/>`}
+</script>
