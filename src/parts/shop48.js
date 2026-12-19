@@ -13,24 +13,25 @@
   function dl3(){var n=new Date(),m=new Date(n);m.setHours(24,0,0,0);var t=Math.max(0,Math.floor((m-n)/60000)),h=Math.floor(t/60),mi=t%60;return LANG==='ar'?h+'س '+mi+'د':h+'h '+mi+'m'}
   function tabs(){return [['hoopoe',tt(['الهدهد','Hoopoe','Hoopoe'])],['boost',tt(['مساعدات','Boosts','Aides'])],['look',tt(['المظهر','Look','Style'])],['titles',tt(['ألقاب','Titles','Titres'])],['mine',tt(['مقتنياتي','Mine','Mes objets'])]]}
   function esc2(x){return String(x).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
-  function wearable(it){return it.eq==='hat'||it.eq==='face'||it.eq==='neck'}
+  function wearable(it){return it.eq==='hat'||it.eq==='face'||it.eq==='neck'||it.eq==='hand'||it.k==='set'}
   function listFor(A,tab){
     var I=A.ITEMS;
-    if(tab==='hoopoe')return I.filter(function(i){return A.tabOf(i)==='hoopoe'});
+    if(tab==='hoopoe')return I.filter(function(i){return A.tabOf(i)==='hoopoe'}).sort(function(a,b){return (b.k==='set')-(a.k==='set')});
     if(tab==='boost')return I.filter(function(i){return A.tabOf(i)==='boost'});
-    if(tab==='look')return I.filter(function(i){var t=A.tabOf(i);return t==='colors'||t==='qbg'||t==='screens'});
+    if(tab==='look')return I.filter(function(i){var t=A.tabOf(i);return t==='colors'||t==='scenes'||t==='qbg'||t==='screens'});
     if(tab==='titles')return I.filter(function(i){return A.tabOf(i)==='titles'});
     return I.filter(function(i){return A.isOwned(i)});
   }
   function cell(A,it){
-    var own=it.k==='own'&&A.isOwned(it),eq=own&&A.equipped(it),pr=A.priceOf(it),d=A.dealItem(),deal=d&&d.id===it.id;
+    var own=(it.k==='own'||it.k==='set')&&A.isOwned(it),eq=own&&A.equipped(it),pr=A.priceOf(it),d=A.dealItem(),deal=d&&d.id===it.id;
     var bot=own?'<span class="s3ok">'+(eq?tt(['مُستخدَم','In use','Utilisé']):tt(['مملوك','Owned','Possédé']))+'</span>':'<span class="s3pr'+(S.xp<pr?' lack':'')+'">'+IC.gem+'<b>'+N(pr)+'</b></span>';
-    return '<button type="button" class="s3c'+(SEL===it.id?' on':'')+(own?' own':'')+(eq?' eq':'')+'" data-s3="sel:'+it.id+'" aria-pressed="'+(SEL===it.id)+'" aria-label="'+esc2(it.t)+'">'+(deal?'<i class="s3deal">−30%</i>':'')+A.art(it)+'<em>'+esc2(it.t)+'</em>'+bot+'</button>';
+    var rr=it.k==='set'?'r4':A.rar(it)[1];
+    return '<button type="button" data-r="'+rr+'" class="s3c'+(SEL===it.id?' on':'')+(own?' own':'')+(eq?' eq':'')+'" data-s3="sel:'+it.id+'" aria-pressed="'+(SEL===it.id)+'" aria-label="'+esc2(it.t)+'">'+(deal?'<i class="s3deal">−30%</i>':'')+A.art(it)+'<em>'+esc2(it.t)+'</em>'+bot+'</button>';
   }
   function bar(A){
     if(!SEL)return '';
     var it=A.ITEMS.find(function(x){return x.id===SEL});if(!it)return '';
-    var own=it.k==='own'&&A.isOwned(it),pr=A.priceOf(it),btn;
+    var own=(it.k==='own'||it.k==='set')&&A.isOwned(it),pr=A.priceOf(it),btn;
     if(own){btn=A.equipped(it)?((it.eq==='pal'||it.eq==='spv')?'<button class="btn gold" disabled>'+tt(['مُستخدَم','In use','Utilisé'])+'</button>':'<button class="btn ghost" data-shop="eq:'+it.id+'">'+tt(['إزالة','Remove','Retirer'])+'</button>'):'<button class="btn gold" data-shop="eq:'+it.id+'">'+tt(['استخدم','Use','Utiliser'])+'</button>'}
     else btn='<button class="btn gold'+(S.xp<pr?' dim':'')+'" data-shop="buy:'+it.id+'">'+IC.gem+'<b>'+N(pr)+'</b></button>';
     var st='';if(it.id==='freeze')st=' · '+N(S.freeze||0)+'/3';if(it.id==='hp:full')st=' · '+N(hpNow())+'/5';
@@ -39,7 +40,7 @@
   function build(A){
     var tl=A.titleText(),gift=A.giftState(),d=A.dealItem(),list=listFor(A,VTAB),h='';
     if(VTAB!=='boost'&&VTAB!=='mine'&&!SEL&&list.length&&VTAB==='hoopoe'){}
-    var stage='<div class="s3stage"><div class="s3sky"></div>'+
+    var stage='<div class="s3stage" data-scn="'+(S.scn||'')+'"><div class="s3sky"></div>'+
       '<svg class="s3city" viewBox="0 0 400 90" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path d="M0 90V62c20-8 30-26 50-26s30 18 50 26v-14h10V30l8-14 8 14v18h10v14c20-6 38-30 66-30s46 24 66 30V50h10V32l8-16 8 16v18h10v12c22-6 30-22 50-22s30 14 54 22V90z" fill="#0b3a3a" opacity=".6"/></svg>'+
       '<div class="s3top"><span class="s3bal">'+IC.gem+'<b>'+N(S.xp)+'</b></span>'+
       '<button type="button" class="s3gift'+(gift.can?'':' done')+'" data-shop="gift"'+(gift.can?'':' disabled')+' aria-label="'+tt(['هدية اليوم','Daily gift','Cadeau du jour'])+'"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="13" rx="2"/><path d="M12 8v13M3 12h18"/><path d="M12 8c-2-4-6-3-5 0M12 8c2-4 6-3 5 0"/></svg>'+(gift.can?'<b>+'+N(gift.n)+'</b>':'')+'</button></div>'+
@@ -49,7 +50,7 @@
     sheet+='<div class="s3tabs" role="tablist">'+tabs().map(function(t){return '<button type="button" role="tab" aria-selected="'+(VTAB===t[0])+'" class="'+(VTAB===t[0]?'on':'')+'" data-s3="tab:'+t[0]+'">'+ico(t[0])+'<span>'+t[1]+'</span></button>'}).join('')+'</div>';
     if(VTAB==='boost')sheet+=A.restoreHtml()+A.goalHtml();
     if(VTAB==='look'){
-      var grp=[['colors','ألوان التطبيق'],['qbg','خلفيات الأسئلة'],['screens','شاشة الدخول']];
+      var grp=[['colors','ألوان التطبيق'],['scenes','مشاهد المتجر'],['qbg','خلفيات الأسئلة'],['screens','شاشة الدخول']];
       grp.forEach(function(g){var l=list.filter(function(i){return A.tabOf(i)===g[0]});if(l.length)sheet+='<h3 class="s3h">'+g[1]+'</h3><div class="s3g">'+l.map(function(i){return cell(A,i)}).join('')+'</div>'});
     }else if(VTAB==='mine'&&!list.length)sheet+='<p class="muted s3empty">'+tt(['لا مقتنيات بعد. اختر شيئًا من التبويبات واشتره بنقاطك.','Nothing yet. Pick something and buy it with your points.','Rien pour l\'instant. Choisissez un objet et achetez-le avec vos points.'])+'</p>';
     else sheet+='<div class="s3g">'+list.map(function(i){return cell(A,i)}).join('')+'</div>';

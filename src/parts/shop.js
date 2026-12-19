@@ -35,12 +35,22 @@
     {id:'qbg:sand',sec:'خلفيات الأسئلة',t:'رمل دافئ',d:'خلفية شاشة الأسئلة',p:120,k:'own',col:'#2A1D0E',eq:'qbg',v:'sand'},
     {id:'qbg:sea',sec:'خلفيات الأسئلة',t:'بحر عميق',d:'خلفية شاشة الأسئلة',p:120,k:'own',col:'#07303A',eq:'qbg',v:'sea'},
     {id:'qbg:ink',sec:'خلفيات الأسئلة',t:'فحمي',d:'خلفية شاشة الأسئلة',p:120,k:'own',col:'#141414',eq:'qbg',v:'ink'},
+    {id:'hat:scholar',sec:'الهدهد',t:'عمامة خضراء',d:'غطاء رأس للهدهد',p:180,k:'own',ic:'🧕',eq:'hat',v:'scholar'},
+    {id:'neck:tasbih',sec:'الهدهد',t:'سبحة',d:'للعنق، تُلبس مع الباقي',p:140,k:'own',ic:'📿',eq:'neck',v:'tasbih'},
+    {id:'hand:mushaf',sec:'الهدهد',t:'مصحف صغير',d:'يحمله الهدهد',p:160,k:'own',ic:'📖',eq:'hand',v:'mushaf'},
+    {id:'hand:pen',sec:'الهدهد',t:'قلم',d:'يحمله الهدهد',p:110,k:'own',ic:'✏',eq:'hand',v:'pen'},
+    {id:'hand:lantern',sec:'الهدهد',t:'فانوس',d:'يحمله الهدهد',p:170,k:'own',ic:'🏮',eq:'hand',v:'lantern'},
+    {id:'set:scholar',sec:'مجموعات',t:'مجموعة طالب العلم',d:'عمامة خضراء + سبحة + مصحف صغير (خصم 20%)',p:0,k:'set',parts:['hat:scholar','neck:tasbih','hand:mushaf']},
+    {id:'set:night',sec:'مجموعات',t:'مجموعة الليل',d:'طاقية + وشاح أخضر + فانوس (خصم 20%)',p:0,k:'set',parts:['hat:kufi','neck:scarf','hand:lantern']},
+    {id:'scn:sunset',sec:'مشاهد',t:'غروب',d:'مشهد متجر الهدهد',p:150,k:'own',col:'linear-gradient(#f2a65a,#c4506b 60%,#3a2a5e)',eq:'scn',v:'sunset'},
+    {id:'scn:oasis',sec:'مشاهد',t:'واحة',d:'مشهد متجر الهدهد',p:150,k:'own',col:'linear-gradient(#7fd1c7,#2f8f6b 65%,#164d3b)',eq:'scn',v:'oasis'},
+    {id:'scn:dawn',sec:'مشاهد',t:'فجر',d:'مشهد متجر الهدهد',p:130,k:'own',col:'linear-gradient(#1b2a5c,#6b6bb0 55%,#f4c58b)',eq:'scn',v:'dawn'},
     {id:'spv:a',sec:'شاشة الدخول',t:'الزخرفية',d:'شاشة افتتاح مزخرفة',p:100,k:'own',ic:'✦',eq:'spv',v:'a'},
     {id:'spv:c',sec:'شاشة الدخول',t:'المصحف',d:'شاشة افتتاح بالمصحف',p:100,k:'own',ic:'📖',eq:'spv',v:'c'}
   ];
   function own(){if(!S.own||typeof S.own!=='object')S.own={};return S.own}
   function owned(id){return !!own()[id]}
-  function isOwned(it){return it.k==='own'&&owned(it.id)}
+  function isOwned(it){return it.k==='set'?it.parts.every(owned):(it.k==='own'&&owned(it.id))}
   /* ترحيل: ما يستعمله المستخدم الآن يُعدّ مملوكًا */
   function migrate(){
     const o=own();
@@ -50,6 +60,7 @@
     if(S.neck)o['neck:'+S.neck]=1;
     if(S.spv&&S.spv!=='b')o['spv:'+S.spv]=1;
     if(S.title)o['title:'+S.title]=1;
+    if(S.hand)o['hand:'+S.hand]=1;if(S.scn)o['scn:'+S.scn]=1;
     if(S.qbg)o['qbg:'+S.qbg]=1;
   }
   function boostLeft(){return Math.max(0,(S.boost||0)-Date.now())}
@@ -94,19 +105,21 @@
   let bundleBefore=null,hpBefore=5;
   function buy(id){
     const it=ITEMS.find(function(x){return x.id===id});if(!it)return;
-    if(it.k==='own'&&owned(id))return;
+    if((it.k==='own'||it.k==='set')&&isOwned(it))return;
     const PR=priceOf(it);if(S.xp<PR){toast('ينقصك '+N(PR-S.xp)+' نقطة');return}
     if(id==='freeze'&&(S.freeze||0)>=3){toast('لديك الحد الأقصى: 3');return}
     if(id==='hp:full'&&hpNow()>=5){toast('قلوبك ممتلئة');return}
     if(id==='bundle:starter'&&(S.freeze||0)>=3){toast('لديك الحد الأقصى من التجميد');return}
     askBuy(it,function(){
       const PR=priceOf(it);if(S.xp<PR){toast('ينقصك '+N(PR-S.xp)+' نقطة');return}
-      if(it.k==='own'&&owned(id))return;
+      if((it.k==='own'||it.k==='set')&&isOwned(it))return;
+      const gained=it.k==='set'?it.parts.filter(function(x){return !owned(x)}):null;
       S.xp-=PR;
       if(id==='freeze')S.freeze=(S.freeze||0)+1;
       else if(id==='boost')S.boost=Math.max(Date.now(),S.boost||0)+3600*1000;
       else if(id==='bundle:starter'){bundleBefore={f:S.freeze||0,b:S.boost||0};S.freeze=Math.min(3,(S.freeze||0)+2);S.boost=Math.max(Date.now(),S.boost||0)+3600*1000}
       else if(id==='hp:full'){hpBefore=hpNow();hpSet(5)}
+      else if(it.k==='set'){gained.forEach(function(x){own()[x]=1})}
       else own()[id]=1;
       save();try{SND.coin()}catch(e){}renderTop();toast('تم الشراء');renderShop();
       showUndo('اشتريت «'+it.t+'»',function(){
@@ -115,7 +128,8 @@
         else if(id==='boost')S.boost=Math.max(Date.now(),(S.boost||0)-3600*1000);
         else if(id==='bundle:starter'&&bundleBefore){S.freeze=bundleBefore.f;S.boost=bundleBefore.b}
         else if(id==='hp:full'){hpSet(hpBefore)}
-        else{delete own()[id];if(it.eq==='title'&&S.title===it.v)S.title='';if(it.eq==='qbg'&&S.qbg===it.v)S.qbg='';if(it.eq==='hat'&&S.hat===it.v)S.hat='';if(it.eq==='face'&&S.face===it.v)S.face='';if(it.eq==='neck'&&S.neck===it.v)S.neck=''}
+        else if(it.k==='set'){gained.forEach(function(x){delete own()[x]})}
+        else{delete own()[id];if(it.eq==='hand'&&S.hand===it.v)S.hand='';if(it.eq==='scn'&&S.scn===it.v)S.scn='';if(it.eq==='title'&&S.title===it.v)S.title='';if(it.eq==='qbg'&&S.qbg===it.v)S.qbg='';if(it.eq==='hat'&&S.hat===it.v)S.hat='';if(it.eq==='face'&&S.face===it.v)S.face='';if(it.eq==='neck'&&S.neck===it.v)S.neck=''}
         save();renderTop();toast('أُعيدت '+N(PR)+' نقطة');renderShop();
       });
     });
@@ -133,9 +147,12 @@
   }
   function equip(id){
     const it=ITEMS.find(function(x){return x.id===id});if(!it||!isOwned(it))return;
+    if(it.k==='set'){const on=equipped(it);it.parts.forEach(function(pid){const x=ITEMS.find(function(y){return y.id===pid});if(x)S[x.eq]=on?'':x.v});save();renderTop();renderShop();return}
     if(it.eq==='hat'){S.hat=(S.hat===it.v)?'':it.v;save();renderTop()}
     else if(it.eq==='face'){S.face=(S.face===it.v)?'':it.v;save();renderTop()}
     else if(it.eq==='neck'){S.neck=(S.neck===it.v)?'':it.v;save();renderTop()}
+    else if(it.eq==='hand'){S.hand=(S.hand===it.v)?'':it.v;save();renderTop()}
+    else if(it.eq==='scn'){S.scn=(S.scn===it.v)?'':it.v;save()}
     else if(it.eq==='title'){S.title=(S.title===it.v)?'':it.v;save()}
     else if(it.eq==='qbg'){S.qbg=(S.qbg===it.v)?'':it.v;save()}
     else if(it.eq==='pal'){S.pal=it.v;save();applyTheme()}
@@ -146,6 +163,9 @@
     if(it.eq==='hat')return (S.hat||'')===it.v;
     if(it.eq==='face')return (S.face||'')===it.v;
     if(it.eq==='neck')return (S.neck||'')===it.v;
+    if(it.eq==='hand')return (S.hand||'')===it.v;
+    if(it.eq==='scn')return (S.scn||'')===it.v;
+    if(it.k==='set')return it.parts.every(function(id){const x=ITEMS.find(function(y){return y.id===id});return x&&equipped(x)});
     if(it.eq==='title')return (S.title||'')===it.v;
     if(it.eq==='qbg')return (S.qbg||'')===it.v;
     if(it.eq==='pal')return (S.pal||'green')===it.v;
@@ -154,29 +174,31 @@
   }
   /* ---- الواجهة ---- */
   function preview(it){
-    const keep={hat:S.hat,face:S.face,neck:S.neck};
-    S.hat='';S.face='';S.neck='';
-    if(it.eq==='hat')S.hat=it.v;else if(it.eq==='face')S.face=it.v;else if(it.eq==='neck')S.neck=it.v;
+    const keep={hat:S.hat,face:S.face,neck:S.neck,hand:S.hand};
+    S.hat='';S.face='';S.neck='';S.hand='';
+    if(it.eq==='hat')S.hat=it.v;else if(it.eq==='face')S.face=it.v;else if(it.eq==='neck')S.neck=it.v;else if(it.eq==='hand')S.hand=it.v;
+    else if(it.k==='set')it.parts.forEach(function(id){const x=ITEMS.find(function(y){return y.id===id});if(x)S[x.eq]=x.v});
     let h='';try{h=hoopoe('happy',60)}catch(e){h=it.ic||''}
-    S.hat=keep.hat;S.face=keep.face;S.neck=keep.neck;
+    S.hat=keep.hat;S.face=keep.face;S.neck=keep.neck;S.hand=keep.hand;
     return h;
   }
   /* ---- متجر v2: تبويبات + عرض اليوم + غرفة تجربة ---- */
   let SHOPTAB='all',TRY=null;
   const TABS=[['all','الكل'],['boost','مساعدات'],['hoopoe','الهدهد'],['titles','ألقاب'],['colors','الألوان'],['qbg','خلفيات'],['screens','الشاشات'],['mine','مقتنياتي']];
-  function tabOf(it){return it.sec==='الهدهد'?'hoopoe':it.sec==='ألوان التطبيق'?'colors':it.sec==='شاشة الدخول'?'screens':it.sec==='الألقاب'?'titles':it.sec==='خلفيات الأسئلة'?'qbg':'boost'}
+  function tabOf(it){return it.sec==='الهدهد'||it.sec==='مجموعات'?'hoopoe':it.sec==='مشاهد'?'scenes':it.sec==='ألوان التطبيق'?'colors':it.sec==='شاشة الدخول'?'screens':it.sec==='الألقاب'?'titles':it.sec==='خلفيات الأسئلة'?'qbg':'boost'}
   function dealItem(){
-    const pool=ITEMS.filter(function(i){return i.k==='own'});
+    const pool=ITEMS.filter(function(i){return i.k==='own'&&i.eq!=='scn'});
     let h=0;const d=today();for(let k=0;k<d.length;k++)h=(h*31+d.charCodeAt(k))>>>0;
     const it=pool[h%pool.length];return isOwned(it)?null:it;
   }
-  function priceOf(it){const d=dealItem();return (d&&d.id===it.id)?Math.max(5,Math.round(it.p*0.7/5)*5):it.p}
+  function setSum(it){return it.parts.reduce(function(a,id){const x=ITEMS.find(function(y){return y.id===id});return a+(x&&!owned(id)?x.p:0)},0)}
+  function priceOf(it){if(it.k==='set')return Math.max(5,Math.round(setSum(it)*0.8/5)*5);const d=dealItem();return (d&&d.id===it.id)?Math.max(5,Math.round(it.p*0.7/5)*5):it.p}
   function outfitSvg(size){
-    const keep={hat:S.hat,face:S.face,neck:S.neck};
+    const keep={hat:S.hat,face:S.face,neck:S.neck,hand:S.hand};
     if(TRY){const t=ITEMS.find(function(x){return x.id===TRY});
-      if(t){if(t.eq==='hat')S.hat=t.v;else if(t.eq==='face')S.face=t.v;else if(t.eq==='neck')S.neck=t.v}}
+      if(t){if(t.k==='set')t.parts.forEach(function(id){const x=ITEMS.find(function(y){return y.id===id});if(x)S[x.eq]=x.v});else if(t.eq==='hat'||t.eq==='face'||t.eq==='neck'||t.eq==='hand')S[t.eq]=t.v}}
     let h='';try{h=hoopoe('happy',size)}catch(e){h=''}
-    S.hat=keep.hat;S.face=keep.face;S.neck=keep.neck;return h;
+    S.hat=keep.hat;S.face=keep.face;S.neck=keep.neck;S.hand=keep.hand;return h;
   }
   function tickets(it){
     const b=[];const d=dealItem();
@@ -187,9 +209,10 @@
   function rar(it){return it.p<=100?['عادي','r1']:it.p<=150?['مميّز','r2']:it.p<=250?['نادر','r3']:['ملكي','r4']}
   function art(it){
     if(it.eq==='qbg')return '<div class="shi big sw qb" style="--sw:radial-gradient(circle at 50% 0,rgba(242,201,76,.3),transparent 65%),'+it.col+';background:'+it.col+'"><i></i><i></i></div>';
+    if(it.eq==='scn')return '<div class="shi big sw scn" style="--sw:'+it.col+'"></div>';
     if(it.col)return '<div class="shi big sw" style="--sw:'+it.col+';background:'+it.col+'"></div>';
     if(it.eq==='title')return '<div class="shi big ttl"><span>'+esc(it.t)+'</span></div>';
-    if(it.eq==='hat'||it.eq==='face'||it.eq==='neck')return '<div class="shi big">'+preview(it)+'</div>';
+    if(it.eq==='hat'||it.eq==='face'||it.eq==='neck'||it.eq==='hand'||it.k==='set')return '<div class="shi big">'+preview(it)+'</div>';
     if(it.id==='hp:full')return '<div class="shi big hp">'+IC.heart+'</div>';
     return '<div class="shi big">'+icoSvg(it.ic)+'</div>';
   }

@@ -116,3 +116,19 @@ function hoopoeOld(mood,size){
 }
 
 function hoopoe(mood,size){var old=false;try{old=S.hpv==='old'}catch(e){}return (old?hoopoeOld:hoopoeNew)(mood,size)}
+
+/* إكسسوارات إضافية: عمامة خضراء، سبحة، مصحف، قلم، فانوس — تُحقن في آخر الـ SVG */
+(function(){
+  var _h=hoopoe;
+  hoopoe=function(mood,size){
+    var svg=_h(mood,size);
+    if(size<48)return svg;
+    var x='';
+    if(S.hat==='scholar')x+='<g><ellipse cx="60" cy="27" rx="24" ry="13" fill="#1F8A5B" stroke="#0A4A2F" stroke-width="1.400"/><path d="M38 30 Q60 40 82 30 M41 24 Q60 33 79 24 M46 18 Q60 25 74 18" stroke="#0A5A39" stroke-width="1.400" fill="none"/><path d="M40 31 Q60 41 80 31" stroke="#E8B923" stroke-width="2.200" fill="none"/><circle cx="60" cy="24" r="3" fill="#E8B923" stroke="#7A5A12" stroke-width=".8"/></g>';
+    if(S.neck==='tasbih'){var b='';for(var i=0;i<9;i++){var t=i/8,px=34+t*52,py=80+Math.sin(t*Math.PI)*17;b+='<circle cx="'+px.toFixed(1)+'" cy="'+py.toFixed(1)+'" r="3.100" fill="#E8D8A8" stroke="#8A6A1E" stroke-width=".9"/>'}x+='<g>'+b+'<path d="M60 97 L60 106" stroke="#8A6A1E" stroke-width="1.400"/><ellipse cx="60" cy="108" rx="2.600" ry="4" fill="#0F7A4C" stroke="#07422a" stroke-width=".8"/></g>'}
+    if(S.hand==='mushaf')x+='<g transform="rotate(-8 90 98)"><rect x="79" y="86" width="22" height="28" rx="3" fill="#0F7A4C" stroke="#07422a" stroke-width="1.400"/><rect x="82" y="89" width="16" height="22" rx="1.600" fill="none" stroke="#E8B923" stroke-width="1.100"/><circle cx="90" cy="100" r="3.600" fill="none" stroke="#E8B923" stroke-width="1.100"/></g>';
+    if(S.hand==='pen')x+='<g transform="rotate(28 92 98)"><rect x="89" y="76" width="6" height="34" rx="1.800" fill="#E8B923" stroke="#7A5A12" stroke-width="1.100"/><path d="M89 110 L95 110 L92 118Z" fill="#3A2C26"/><rect x="89" y="76" width="6" height="6" rx="1.800" fill="#B3261E"/></g>';
+    if(S.hand==='lantern')x+='<g><path d="M26 82 Q26 76 32 76" fill="none" stroke="#7A5A12" stroke-width="1.400"/><path d="M32 76 L32 84" stroke="#7A5A12" stroke-width="1.400"/><path d="M26 84 L38 84 L40 90 L24 90Z" fill="#B3261E" stroke="#5E0F0B" stroke-width="1.100"/><rect x="25" y="90" width="14" height="16" rx="3" fill="#F6D86B" stroke="#7A5A12" stroke-width="1.200"/><circle cx="32" cy="98" r="3.200" fill="#fff" opacity=".7"/><path d="M26 106 L38 106 L36 110 L28 110Z" fill="#B3261E" stroke="#5E0F0B" stroke-width="1.100"/></g>';
+    return x?svg.replace(/<\/svg>\s*$/,x+'</svg>'):svg;
+  };
+})();
