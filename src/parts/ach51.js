@@ -9,9 +9,30 @@
   function lvl(){var x=lifeXp(),L=1+Math.floor(Math.sqrt(x/40)),a=40*(L-1)*(L-1),b=40*L*L;return {L:L,x:x,a:a,b:b,p:Math.min(100,Math.round((x-a)/(b-a)*100))}}
   function pct(v,n){return Math.max(0,Math.min(100,Math.round(v/n*100)))}
   function hifzN(){var n=0;try{for(var k in S.hifz)n+=S.hifz[k].length}catch(e){}return n}
-  var PROG={'الخطوة الأولى':function(){return pct(doneN(),1)},'ثلاثة أيام':function(){return pct(Math.max(S.max||0,streak()),3)},'أسبوع كامل':function(){return pct(Math.max(S.max||0,streak()),7)},'مئة نقطة':function(){return pct(lifeXp(),100)},'قارئ':function(){return pct(openedN(),5)},'مستمع':function(){return pct(S.listen||0,5)},'متعلّم':function(){return pct(S.q||0,50)},'بطل التحدي':function(){return pct(S.wins||0,3)},'ألف حسنة':function(){return pct(S.has.t||0,1000)},'حافظ صغير':function(){return pct(hifzN(),10)},'مراجع':function(){return pct(S.rev||0,5)},'سريع':function(){return pct(S.bestB||0,100)}};
+  /* أوسمة إضافية */
+  if(typeof BADGES!=='undefined'&&!window.__nfA51B){window.__nfA51B=1;BADGES.push(
+   {t:'أسبوعان متتاليان',d:'14 يومًا متتاليًا من التعلّم',ok:function(){return S.max>=14}},
+   {t:'شهر من النور',d:'30 يومًا متتاليًا من التعلّم',ok:function(){return S.max>=30}},
+   {t:'خمسون درسًا',d:'أتمم 50 درسًا',ok:function(){return doneN()>=50}},
+   {t:'نصف الطريق',d:'أتمم 92 درسًا',ok:function(){return doneN()>=92}},
+   {t:'المتقن',d:'أتمم كل الدروس',ok:function(){return doneN()>=ALL.length}},
+   {t:'ألف نقطة',d:'اجمع 1000 نقطة',ok:function(){return S.xp>=1000}},
+   {t:'قارئ متقدم',d:'افتح 30 سورة',ok:function(){return openedN()>=30}},
+   {t:'مستمع متمكن',d:'استمع 50 مرة',ok:function(){return S.listen>=50}},
+   {t:'متعلّم متقدم',d:'أجب 200 سؤالًا',ok:function(){return S.q>=200}},
+   {t:'دقيق',d:'دقة 90% بعد 50 سؤالًا',ok:function(){return S.q>=50&&S.qc/S.q>=0.9}},
+   {t:'خمسة آلاف حسنة',d:'اجمع 5000 حسنة',ok:function(){return S.has.t>=5000}},
+   {t:'بطل الأصدقاء',d:'فُز على أصدقائك 10 مرات',ok:function(){return S.wins>=10}},
+   {t:'محارب المراجعة',d:'أتمم 20 جلسة مراجعة',ok:function(){return (S.rev||0)>=20}},
+   {t:'حافظ متقدم',d:'احفظ 50 آية',ok:function(){let n=0;for(const k in S.hifz)n+=S.hifz[k].length;return n>=50}}
+  )}
+  var PROG={'الخطوة الأولى':function(){return pct(doneN(),1)},'ثلاثة أيام':function(){return pct(Math.max(S.max||0,streak()),3)},'أسبوع كامل':function(){return pct(Math.max(S.max||0,streak()),7)},'مئة نقطة':function(){return pct(lifeXp(),100)},'قارئ':function(){return pct(openedN(),5)},'مستمع':function(){return pct(S.listen||0,5)},'متعلّم':function(){return pct(S.q||0,50)},'بطل التحدي':function(){return pct(S.wins||0,3)},'ألف حسنة':function(){return pct(S.has.t||0,1000)},'حافظ صغير':function(){return pct(hifzN(),10)},'مراجع':function(){return pct(S.rev||0,5)},'أسبوعان متتاليان':function(){return pct(Math.max(S.max||0,streak()),14)},'شهر من النور':function(){return pct(Math.max(S.max||0,streak()),30)},'خمسون درسًا':function(){return pct(doneN(),50)},'نصف الطريق':function(){return pct(doneN(),92)},'المتقن':function(){return pct(doneN(),ALL.length||183)},'ألف نقطة':function(){return pct(S.xp||0,1000)},'قارئ متقدم':function(){return pct(openedN(),30)},'مستمع متمكن':function(){return pct(S.listen||0,50)},'متعلّم متقدم':function(){return pct(S.q||0,200)},'دقيق':function(){return S.q>=50?pct(S.qc/S.q*100,90):pct(S.q||0,50)},'خمسة آلاف حسنة':function(){return pct(S.has.t||0,5000)},'بطل الأصدقاء':function(){return pct(S.wins||0,10)},'محارب المراجعة':function(){return pct(S.rev||0,20)},'حافظ متقدم':function(){return pct(hifzN(),50)},'سريع':function(){return pct(S.bestB||0,100)}};
   function bprog(b){var on=false;try{on=b.ok()}catch(e){}if(on)return 100;var f=PROG[b.t];return f?f():null}
   var SVG={
+    pen:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>',
+    cake:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11h16v9H4zM4 15c2 1.500 4-1.500 6 0s4-1.500 6 0 3 .5 4 0M12 4v4" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>',
+    pin:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6-5.500-6-11a6 6 0 0 1 12 0c0 5.500-6 11-6 11z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="10" r="2.200" fill="currentColor"/></svg>',
+    user:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6" fill="none" stroke="currentColor" stroke-width="2"/></svg>',
     flame:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c1 4 6 6 6 12a6 6 0 0 1-12 0c0-2.500 1.200-4 2.500-5.200.3 1.400 1 2.200 1.800 2.600C10 8 10.500 4.500 12 2z" fill="#FF9A3C" stroke="#FFD37A" stroke-width="1"/></svg>',
     gem:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12l4 6-10 12L2 9z" fill="#F2C94C" stroke="#B3841A" stroke-width="1.200" stroke-linejoin="round"/><path d="M2 9h20M9 3l-2 6 5 12 5-12-2-6" fill="none" stroke="#B3841A" stroke-width="1" stroke-linejoin="round"/></svg>',
     book:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.500Q8 4 12 6.500 16 4 21 5.500V19Q16 17.500 12 20 8 17.500 3 19Z" fill="#3FBF8A" stroke="#17775A" stroke-width="1.400" stroke-linejoin="round"/><path d="M12 6.500V20" stroke="#17775A" stroke-width="1.400"/></svg>',
@@ -99,12 +120,23 @@
     var h='<div class="a51bh"><span class="a51r big" style="--p:'+p+'"><em>'+N(p)+'%</em></span><div><b>'+N(got)+' '+G(['من','of','sur'])+' '+N(tot)+'</b><span>'+G(['وسامًا مكتسبًا','badges earned','badges obtenus'])+'</span></div></div>'+
       '<div class="a51fc" role="group">'+[['all',G(['الكل','All','Tous'])],['on',G(['المكتسبة','Earned','Obtenus'])],['off',G(['القادمة','To earn','À obtenir'])]].map(function(f){return '<button data-a51f="'+f[0]+'" aria-pressed="'+(BF===f[0])+'">'+f[1]+'</button>'}).join('')+'</div>';
     h+='<div class="a51bg">'+list.map(function(x){
-      return '<button type="button" class="a51b'+(x.on?' on':'')+'" data-a51b="'+x.i+'">'+medal(x.on)+'<b>'+x.b.t+'</b>'+
+      return '<button type="button" class="a51b'+(x.on?' on':'')+'" data-a51b="'+x.i+'">'+medal(x.on)+'<b>'+x.b.t+'</b><small class="a51d">'+x.b.d+'</small>'+
         (x.on?'<small class="a51ok">'+G(['مكتسب','Earned','Obtenu'])+'</small>':(x.p!==null?'<div class="a51pb"><i style="width:'+x.p+'%"></i></div><small>'+N(x.p)+'%</small>':'<small>'+G(['قريبًا','Soon','Bientôt'])+'</small>'))+'</button>';
     }).join('')+'</div>';
     return h;
   }
-  function pAc(){return '<div class="a51ac2">'+accountSec()+'</div>'}
+  function pAc(){
+    var p=S.prof||{},L={b:G(['مبتدئ','Beginner','Débutant']),m:G(['متوسط','Intermediate','Intermédiaire']),a:G(['متقدم','Advanced','Avancé'])},
+        GO={learn:G(['تعلّم الأساسيات','Learn the basics','Apprendre les bases']),khatma:G(['ختم القرآن','Finish the Quran','Finir le Coran']),hifz:G(['حفظ القرآن','Memorise the Quran','Mémoriser le Coran']),review:G(['مراجعة ما أعرفه','Review what I know','Réviser ce que je sais']),all:G(['كل ذلك','All of it','Tout'])},
+        AGE={kid:G(['أقل من 12','Under 12','Moins de 12']),teen:G(['12 إلى 17','12 to 17','12 à 17']),adult:G(['18 إلى 39','18 to 39','18 à 39']),senior:G(['40 فأكثر','40 and over','40 et plus'])};
+    var linked=!!(S.acct&&S.acct.linked),acc=linked?((typeof ACCT!=='undefined'&&ACCT&&ACCT.email)?ACCT.email:G(['مرتبط','Linked','Lié'])):G(['غير مرتبط','Not linked','Non lié']);
+    var name=(p.name||'').trim(),age=p.age?(typeof p.age==='number'?N(p.age):(AGE[p.age]||'—')):'—';
+    function t(k,v,ic){return '<div class="a51at"><i>'+ic+'</i><span>'+k+'</span><b>'+(v==='—'?'<em>'+G(['لم يُضَف','Not set','Non renseigné'])+'</em>':v)+'</b></div>'}
+    return '<div class="a51acc"><div class="a51ah"><div class="a51aav" aria-hidden="true">'+esc((name||'?').charAt(0))+'</div><div class="a51an"><b>'+(name?esc(name):G(['بدون اسم','No name','Sans nom']))+'</b><span>'+esc(L[p.lvl]||G(['لم يُحدَّد المستوى','Level not set','Niveau non défini']))+'</span></div>'+
+      '<button class="a51ed" data-act="prof-edit" aria-label="'+G(['تعديل المعلومات','Edit details','Modifier'])+'">'+SVG.pen+'</button></div>'+
+      '<div class="a51ag">'+t(G(['العمر','Age','Âge']),age,SVG.cake)+t(G(['الهدف','Goal','Objectif']),esc(GO[p.goal]||'—'),SVG.target)+t(G(['المدينة','City','Ville']),esc(p.city||'—'),SVG.pin)+t(G(['الحساب','Account','Compte']),esc(acc),SVG.user)+'</div>'+
+      '<div class="a51nt2">'+(linked?SVG.check:SVG.lock)+'<span>'+G(linked?['حسابك مرتبط، وتقدمك محفوظ عند تغيير الجهاز.','Your account is linked, so progress follows you across devices.','Votre compte est lié : votre progression suit vos appareils.']:['بياناتك تبقى على جهازك حتى تربط حسابًا.','Your data stays on this device until you link an account.','Vos données restent sur cet appareil jusqu’à la liaison d’un compte.'])+'</span></div></div>';
+  }
   function render(){
     if(!doneN()){return _pa()}
     var pg=document.getElementById('page');if(!pg)return;
@@ -168,6 +200,14 @@
    '.a51b.on{border-color:#E2B94E;background:linear-gradient(180deg,color-mix(in srgb,#F2C94C 16%,var(--surface)),var(--surface))}'+
    '.a51b b{font:800 .86rem/1.4 var(--display)}.a51b small{font-size:.76rem;opacity:.7}.a51b .a51pb{width:80%}.a51ok{color:#B3841A;opacity:1!important;font-weight:800}'+
    '.a51b:not(.on) .a51m{filter:saturate(.6)}.a51b:active{transform:scale(.96)}'+
+   '.a51d{display:block;font-size:.72rem;opacity:.7;line-height:1.4}.a51b b{margin-top:2px}'+
+   '.a51acc{display:grid;gap:12px;padding:16px;border-radius:24px;background:var(--surface);border:1.5px solid var(--line)}'+
+   '.a51ah{display:flex;align-items:center;gap:12px}.a51aav{flex:none;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;font:900 1.6rem var(--display);color:#3B2A07;background:radial-gradient(circle at 35% 30%,#FFF1A8,#E2B531 70%);box-shadow:0 3px 0 #8A6212,0 0 0 3px var(--surface),0 0 0 4.5px #E2B531}'+
+   '.a51an{flex:1;display:grid;gap:2px}.a51an b{font:800 1.2rem var(--display);overflow-wrap:anywhere}.a51an span{font-size:.86rem;opacity:.7}'+
+   '.a51ed{flex:none;width:42px;height:42px;border-radius:14px;border:1.5px solid var(--line);background:none;color:inherit;display:grid;place-items:center;cursor:pointer}.a51ed svg{width:20px;height:20px}'+
+   '.a51ag{display:grid;grid-template-columns:1fr 1fr;gap:8px}'+
+   '.a51at{display:grid;grid-template-columns:auto 1fr;gap:2px 8px;align-items:center;padding:12px;border-radius:18px;background:rgba(0,0,0,.04);min-width:0}.a51at i{grid-row:span 2;width:30px;height:30px;display:grid;place-items:center;border-radius:10px;background:color-mix(in srgb,var(--accent) 14%,transparent);color:var(--accent)}.a51at i svg{width:18px;height:18px}.a51at span{font-size:.76rem;opacity:.7}.a51at b{font:800 .92rem var(--display);overflow-wrap:anywhere;min-width:0}.a51at em{font-style:normal;opacity:.55;font-weight:600}'+
+   '.a51nt2{display:flex;align-items:center;gap:8px;font-size:.82rem;opacity:.8;line-height:1.6}.a51nt2 svg{flex:none;width:18px;height:18px;color:var(--accent)}'+
    '.a51ac2 .sec{margin-top:0!important}'+
    '@media (prefers-reduced-motion:no-preference){.a51 .a51p>*{animation:a51in .4s ease-out both}.a51 .a51p>*:nth-child(2){animation-delay:.06s}.a51 .a51p>*:nth-child(3){animation-delay:.12s}.a51 .a51p>*:nth-child(4){animation-delay:.18s}@keyframes a51in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}'+
    '.a51xp i{animation:a51w .9s .2s ease-out both}@keyframes a51w{from{width:0!important}}.a51pb i{animation:a51w .8s .2s ease-out both}'+
