@@ -14691,7 +14691,13 @@ window.NF_DOCS={"privacy.html": "<!doctype html><html lang=\"ar\" dir=\"rtl\"><h
         body='<div class="w2-nc"><div class="w2-av"><b id="w2av">'+(W.a.name?esc(String(W.a.name).trim().charAt(0)):ico('i-user'))+'</b></div>'+
           '<label class="w2-ncf" for="wlin"><span>'+esc(tt(['اسمك','Your name','Votre prénom']))+'</span><input class="w2-name" type="text" id="wlin" maxlength="24" autocomplete="given-name" placeholder="'+esc(tt(['اكتب اسمك أو اسمًا مستعارًا','Type your name or a nickname','Votre prénom ou un pseudo']))+'" value="'+esc(W.a.name||'')+'"></label></div>'+
           '<p class="w2-gr" id="w2gr" aria-live="polite">'+grTxt(W.a.name)+'</p>'+
-          '<div class="w2-fl"><span>'+esc(tt(['العمر','Age','Âge']))+'</span><div class="w2-agebox'+(ag0?' set':'')+'" id="w2ab"><output class="w2-ageval" id="w2ao" for="w2age">'+(ag0?esc(String(ag0)):'—')+'</output><small class="w2-al" id="w2al">'+(ag0&&ag0<13?esc(tt(['سنفعّل الوضع الآمن للأطفال','We will turn on the safe kids mode','Nous activerons le mode enfant sûr'])):'')+'</small><input type="range" id="w2age" class="w2-range" min="3" max="80" step="1" value="'+sv+'" style="--p:'+Math.round((sv-3)/77*100)+'%" dir="ltr" aria-label="'+esc(tt(['العمر','Age','Âge']))+'"><div class="w2-tk" dir="ltr" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="w2-rt" dir="ltr"><small>3</small><small>'+esc(tt(['حرّك الشريط','Slide to set','Faites glisser']))+'</small><small>80+</small></div></div><input type="hidden" id="wlin2" value="'+esc(W.a.age||'')+'"></div>'+
+          '<div class="w2-fl"><span>'+esc(tt(['كم عمرك؟','How old are you?','Quel âge avez-vous ?']))+'</span><div class="w2-agebox'+(ag0?' set':'')+'" id="w2ab">'+
+          '<div class="w2-ar" dir="ltr"><button type="button" class="w2-sb" data-wl-step="-1" aria-label="'+esc(tt(['أنقص سنة','One year less','Un an de moins']))+'"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></button>'+
+          '<output class="w2-ageval" id="w2ao" for="w2age">'+(ag0?esc(String(ag0)):'—')+'</output>'+
+          '<button type="button" class="w2-sb" data-wl-step="1" aria-label="'+esc(tt(['زد سنة','One year more','Un an de plus']))+'"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></button></div>'+
+          '<small class="w2-al" id="w2al">'+(ag0&&ag0<13?esc(tt(['سنفعّل الوضع الآمن للأطفال','We will turn on the safe kids mode','Nous activerons le mode enfant sûr'])):(ag0?'':esc(tt(['مرّر المسطرة لاختيار عمرك','Swipe the ruler to set your age','Faites glisser la règle pour choisir votre âge']))))+'</small>'+
+          '<div class="w2-rw" dir="ltr" aria-hidden="true"><div class="w2-rl" id="w2rl"><u></u>'+rulerTicks()+'<u></u></div><b class="w2-nd"></b></div>'+
+          '<input type="range" id="w2age" class="w2-range" min="3" max="80" step="1" value="'+sv+'" dir="ltr" aria-label="'+esc(tt(['العمر','Age','Âge']))+'"><input type="hidden" id="wlin2" value="'+esc(W.a.age||'')+'"></div></div>'+
           '<p class="w2-note">'+esc(tt(['العمر يضبط الواجهة، وللأقل من 13 سنة وضع آمن خاص بإشراف ولي الأمر.','Age sets up the interface. Under 13 there is a safe mode supervised by a parent.','L’âge adapte l’interface. Sous 13 ans, un mode sûr supervisé par un parent est proposé.']))+'</p>';
       }else if(s==='mins')body=minsGrid();
       else if(s==='rem')body=optRows('rem')+'<div id="w2pv">'+pvHtml()+'</div>';
@@ -14711,9 +14717,14 @@ window.NF_DOCS={"privacy.html": "<!doctype html><html lang=\"ar\" dir=\"rtl\"><h
     if(inp){var go1=function(e){if(e.key==='Enter')next()};inp.addEventListener('keydown',go1);var i2=document.getElementById('wlin2');if(i2)i2.addEventListener('keydown',go1);if(!rm())setTimeout(function(){try{inp.focus({preventScroll:true})}catch(e){}},600)}
     if(s==='end'){try{confetti()}catch(e){}}
     FIRST=false;
+    initRuler();
     fit();
     if(!W.edit){S.ws=s;S.wa=W.a;try{save()}catch(e){}}
   }
+  var RW=12,RUL=0,RTOUCH=0;
+  function rulerTicks(){var h='';for(var v=3;v<=80;v++){h+='<i'+(v%10===0?' class="m10"><s>'+v+'</s>':(v%5===0?' class="m5">':'>'))+'</i>'}return h}
+  function rulerTo(v,smooth){var el=document.getElementById('w2rl');if(!el)return;RUL=1;el.scrollTo({left:(v-3)*RW,behavior:(smooth&&!rm())?'smooth':'auto'});clearTimeout(rulerTo.t);rulerTo.t=setTimeout(function(){RUL=0},smooth?420:120)}
+  function initRuler(){var r=document.getElementById('w2age');if(!r)return;var go=function(){rulerTo(+r.value,false)};go();requestAnimationFrame(go);RTOUCH=0}
   function fit(){
     var r=document.getElementById('wl');if(!r)return;
     r.classList.remove('f1','f2','f3');
@@ -14805,6 +14816,19 @@ window.NF_DOCS={"privacy.html": "<!doctype html><html lang=\"ar\" dir=\"rtl\"><h
       if(idx!==LI&&now-LT>55){LI=idx;LT=now;var f0=261.63*Math.pow(2,(PEN[idx%5]+12*Math.floor(idx/5))/12);tone(f0,0,.2,'sine',.085);tone(f0*2,0,.09,'sine',.02)}
     }catch(e){}
   }
+  document.addEventListener('scroll',function(e){
+    var el=e.target;if(!el||el.id!=='w2rl'||!running()||RUL||!RTOUCH)return;
+    if(el._r)return;el._r=requestAnimationFrame(function(){el._r=0;var v=Math.max(3,Math.min(80,3+Math.round(el.scrollLeft/RW))),r=document.getElementById('w2age');if(r&&(+r.value!==v||!document.getElementById('w2ab').classList.contains('set'))){r.value=v;r.dispatchEvent(new Event('input',{bubbles:true}))}})
+  },true);
+  ['pointerdown','touchstart','wheel','keydown'].forEach(function(n){document.addEventListener(n,function(e){if(e.target&&e.target.closest&&e.target.closest('.w2-rw'))RTOUCH=1},{passive:true,capture:true})});
+  document.addEventListener('click',function(e){
+    if(!running())return;var b=e.target.closest&&e.target.closest('[data-wl-step]');if(!b)return;
+    var r=document.getElementById('w2age');if(!r)return;var set=document.getElementById('w2ab').classList.contains('set'),v=Math.max(3,Math.min(80,(+r.value)+(set?+b.dataset.wlStep:0)));
+    r.value=v;r.dispatchEvent(new Event('input',{bubbles:true}));rulerTo(v,true);
+  });
+  document.addEventListener('input',function(e){
+    if(!running()||!e.target||e.target.id!=='w2age'||RTOUCH)return;rulerTo(+e.target.value,true);
+  });
   document.addEventListener('input',function(e){
     var t=e.target;if(!t||!running())return;
     if(t.id==='w2age'){
@@ -14927,8 +14951,16 @@ window.NF_DOCS={"privacy.html": "<!doctype html><html lang=\"ar\" dir=\"rtl\"><h
    '.w2-range{--p:23%;-webkit-appearance:none;appearance:none;width:100%;height:44px;background:transparent;margin:0;cursor:grab;touch-action:pan-y;-webkit-tap-highlight-color:transparent;outline:0}.w2-range:active{cursor:grabbing}.w2-range::-webkit-slider-runnable-track{height:14px;border-radius:9px;background:linear-gradient(to right,#0E8F72 0,#F0B73F var(--p),var(--line) var(--p));box-shadow:inset 0 1px 3px rgba(0,0,0,.18)}.w2-range::-moz-range-track{height:14px;border-radius:9px;background:var(--line)}.w2-range::-moz-range-progress{height:14px;border-radius:9px;background:linear-gradient(to right,#0E8F72,#F0B73F)}.w2-range::-webkit-slider-thumb{-webkit-appearance:none;width:40px;height:40px;margin-top:-13px;border-radius:50%;background:radial-gradient(circle at 50% 38%,#FFF 0 34%,#F7D072 36%);border:4px solid #0E6B57;box-shadow:0 4px 10px rgba(0,0,0,.28);transition:transform .15s,box-shadow .15s}.w2-range:active::-webkit-slider-thumb{transform:scale(1.18);box-shadow:0 6px 16px rgba(0,0,0,.34),0 0 0 8px rgba(14,107,87,.16)}.w2-range::-moz-range-thumb{width:32px;height:32px;border-radius:50%;background:#F7D072;border:4px solid #0E6B57;box-shadow:0 4px 10px rgba(0,0,0,.28)}.w2-range:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 5px rgba(232,176,60,.6)}',
    '.w2-tk{display:flex;justify-content:space-between;padding:0 18px;margin-top:-6px}.w2-tk i{width:2px;height:7px;border-radius:2px;background:var(--line)}',
    '.w2-rt{display:flex;justify-content:space-between;color:var(--mute);font-weight:700}.w2-rt small{font-size:.85rem}',
-   '.w2-agebox{position:relative;gap:6px!important;padding:16px 16px 12px!important;background:linear-gradient(180deg,color-mix(in srgb,var(--br) 10%,var(--card)),var(--card))!important}.w2-ageval{width:78px;height:78px;margin:0 auto 2px;border-radius:50%;display:grid!important;place-items:center;font-size:2.2rem!important;line-height:1;font-weight:800;background:var(--line);color:var(--mute)!important;box-shadow:inset 0 0 0 3px rgba(255,255,255,.06);transition:background .25s,box-shadow .25s,transform .2s}.w2-agebox.set .w2-ageval{background:linear-gradient(145deg,#F7D072,#E3A236);color:#4A3200!important;box-shadow:0 8px 20px rgba(227,162,54,.4),0 0 0 5px rgba(232,176,60,.2)}.w2-agebox:not(.set) .w2-ageval{font-size:1.6rem!important}.w2-agebox .w2-al{min-height:1.2em;margin-bottom:2px}',
-   '.w2.s-who .w2-nc{padding:14px 16px;background:linear-gradient(180deg,color-mix(in srgb,var(--br) 8%,var(--card)),var(--card))}.w2.s-who .w2-av b{width:64px;height:64px}.w2.s-who .w2-fl>span{padding-inline-start:4px}',
+   '.w2-agebox{position:relative;display:flex;flex-direction:column;gap:8px!important;padding:14px 12px 10px!important;background:linear-gradient(180deg,color-mix(in srgb,var(--br) 10%,var(--card)),var(--card))!important;overflow:hidden}',
+   '.w2-ar{display:flex;align-items:center;justify-content:center;gap:18px}.w2-sb{flex:none;width:48px;height:48px;border-radius:50%;border:2px solid var(--line);background:var(--card);color:var(--ink);display:grid;place-items:center;cursor:pointer;transition:transform .1s,background .15s}.w2-sb:active{transform:scale(.9);background:var(--line)}.w2-sb svg{width:22px;height:22px}',
+   '.w2-ageval{width:84px;height:84px;margin:0!important;border-radius:50%;display:grid!important;place-items:center;font-size:2.4rem!important;line-height:1;font-weight:800;background:var(--line);color:var(--mute)!important;transition:background .25s,box-shadow .25s}.w2-agebox.set .w2-ageval{background:linear-gradient(145deg,#F7D072,#E3A236);color:#4A3200!important;box-shadow:0 8px 20px rgba(227,162,54,.4),0 0 0 5px rgba(232,176,60,.2)}.w2-agebox:not(.set) .w2-ageval{font-size:1.7rem!important}.w2-agebox .w2-al{min-height:1.3em;margin:0;color:var(--mute);font-weight:600}.w2-agebox.kid .w2-al{color:#D98A1F;font-weight:700}',
+   '.w2-rw{position:relative;height:66px;margin:0 -12px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 16%,#000 84%,transparent);mask-image:linear-gradient(90deg,transparent,#000 16%,#000 84%,transparent)}',
+   '.w2-rl{display:flex;height:100%;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;touch-action:pan-x;-webkit-tap-highlight-color:transparent;cursor:grab}.w2-rl::-webkit-scrollbar{display:none}.w2-rl u{flex:0 0 calc(50% - 6px)}',
+   '.w2-rl i{flex:0 0 12px;position:relative;height:100%;scroll-snap-align:center;scroll-snap-stop:always}.w2-rl i:before{content:"";position:absolute;left:5px;top:8px;width:2px;height:16px;border-radius:2px;background:var(--line);filter:brightness(1.4)}.w2-rl i.m5:before{height:24px;background:var(--mute);opacity:.7}.w2-rl i.m10:before{height:30px;background:var(--mute);opacity:.9}.w2-rl i s{position:absolute;top:38px;left:50%;transform:translateX(-50%);text-decoration:none;font-size:.78rem;font-weight:700;color:var(--mute)}',
+   '.w2-nd{position:absolute;left:50%;top:2px;width:5px;height:38px;margin-left:-2.5px;border-radius:4px;background:linear-gradient(#F7D072,#E3A236);box-shadow:0 0 12px rgba(232,176,60,.6);pointer-events:none}',
+   '.w2-agebox .w2-range{position:absolute!important;width:1px!important;height:1px!important;margin:-1px!important;padding:0;overflow:hidden;clip:rect(0 0 0 0);border:0;opacity:0}',
+   '.w2.s-who .w2-nc{padding:14px 16px;background:linear-gradient(180deg,color-mix(in srgb,var(--br) 8%,var(--card)),var(--card))}.w2.s-who .w2-av b{width:64px;height:64px}.w2.s-who .w2-fl>span{padding-inline-start:4px;font-size:1.05rem;color:var(--ink)}',
+   '.w2.f1 .w2-ageval,.w2.f2 .w2-ageval{width:70px;height:70px;font-size:2rem!important}.w2.f2 .w2-rw{height:58px}.w2.f2 .w2-sb{width:42px;height:42px}',
    '.w2-fl{display:flex;flex-direction:column;gap:5px}.w2-fl span{font-weight:700;font-size:.95rem;color:var(--mute)}',
    '.w2-in{width:100%;height:56px;border-radius:16px;border:2px solid var(--line)!important;background:var(--card)!important;color:var(--ink)!important;-webkit-text-fill-color:var(--ink);box-shadow:none;font-weight:700;font-size:1.15rem;font-family:inherit;padding:0 14px}.w2-in:focus{border-color:var(--br)!important;outline:0;box-shadow:0 0 0 3px rgba(14,107,87,.18)}.w2-in::placeholder{color:var(--mute);font-weight:500;-webkit-text-fill-color:var(--mute)}',
    '.w2-note{margin:0;color:var(--mute);font-size:.92rem;line-height:1.7}',
