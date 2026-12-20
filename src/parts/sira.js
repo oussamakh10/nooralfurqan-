@@ -363,7 +363,7 @@
   document.addEventListener('touchend',function(e){if(!tx||!e.target.closest||!e.target.closest('#sr-slide')||TAB!=='sira'||!VIEW||MODE!=='story'){tx=0;return}
     const dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;tx=0;if(Math.abs(dx)<60||Math.abs(dy)>Math.abs(dx))return;
     const x=ST.find(function(y){return y.id===VIEW});if(dx<0&&PG<x.p.length+1){PG++;pageSira()}else if(dx>0&&PG>0){PG--;pageSira()}},{passive:true});
-  window.addEventListener('scroll',function(){const b=document.getElementById('sr-pb');if(!b)return;const d=document.documentElement,m=d.scrollHeight-d.clientHeight;b.style.width=(m>0?Math.min(100,d.scrollTop/m*100):0)+'%'},{passive:true});
+  let _srp=0;window.addEventListener('scroll',function(){if(_srp)return;_srp=requestAnimationFrame(function(){_srp=0;const b=document.getElementById('sr-pb');if(!b)return;const d=document.documentElement,m=d.scrollHeight-d.clientHeight;b.style.width=(m>0?Math.min(100,d.scrollTop/m*100):0)+'%'})},{passive:true});
   /* تسجيل التبويب */
   TABS.splice(2,0,['sira','السيرة']);
   NAVI.sira='<path d="M5 3h11a3 3 0 0 1 3 3v15H8a3 3 0 0 1-3-3zM5 18a3 3 0 0 1 3-3h11M9 7h6M9 10h4"/>';

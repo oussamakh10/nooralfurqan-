@@ -124,6 +124,7 @@
   window.nfShopV3=function(A){var ok=orig?orig(A):false;if(ok){try{post(A)}catch(e){}}return ok};
   var st=document.createElement('style');
   st.textContent=
+   '.brand .hp,.brand .hp *{animation:none!important}'+
    /* أداء: لا حركة دائمة لهدهد البطاقات، وتجاهل ما هو خارج الشاشة */
    '.s3c .hp,.s3c .hp *{animation:none!important}.s3c{contain:layout style}'+
    /* ندرة */
