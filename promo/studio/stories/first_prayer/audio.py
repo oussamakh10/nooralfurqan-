@@ -1,0 +1,10 @@
+import sys;sys.path.insert(0,'../..')
+from audiolib import *
+music('calm',0,10);music('pulse',10,24.4);auto_cues('story.js')
+add(0.05,whoosh(.5,False,.25),0)
+for t in [.6,1.2,1.8,2.4,3.0,3.6]:tap(t)
+branch(4.2);branch(10.8)
+for t in [4.5,6,7.4]:correct(t)
+add(7.4,whoosh(.6,True,.15),0)
+midcta_cues(18.2);endcard_cues(24.4)
+finish('a.wav')
