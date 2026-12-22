@@ -191,6 +191,17 @@ function renderMini(){
    (AP.err?'<div class="err">لم يعمل التشغيل داخل الصفحة. <a href="'+esc(AP.url)+'" target="_blank" rel="noopener">افتح الملف في تبويب جديد</a></div>':
    '<input type="range" id="prog" min="0" max="1000" value="0" aria-label="موضع التشغيل">')+'</div>';
 }
+/* مؤشر تحميل الصوت: يظهر إن تأخر وصول التلاوة من الشبكة */
+(function(){
+  const st=document.createElement('style');
+  st.textContent='body.au-busy .mini .pp,body.au-busy .l3-play{position:relative}body.au-busy .mini .pp::after,body.au-busy .l3-play::after{content:"";position:absolute;inset:-5px;border-radius:50%;border:3px solid transparent;border-top-color:var(--gold);border-right-color:var(--gold);animation:ausp .8s linear infinite;pointer-events:none}@keyframes ausp{to{transform:rotate(360deg)}}body.au-busy .mini .tt small::after{content:" · جارٍ التحميل…"}html[lang="en"] body.au-busy .mini .tt small::after{content:" · Loading…"}html[lang="fr"] body.au-busy .mini .tt small::after{content:" · Chargement…"}';
+  document.head.appendChild(st);
+  let t=0;
+  function off(){clearTimeout(t);t=0;document.body.classList.remove('au-busy')}
+  function on(){if(t||!AU.getAttribute('src'))return;t=setTimeout(function(){document.body.classList.add('au-busy')},250)}
+  ['loadstart','waiting'].forEach(function(e){AU.addEventListener(e,on)});
+  ['playing','pause','error','emptied','canplay'].forEach(function(e){AU.addEventListener(e,off)});
+})();
 AU.addEventListener('timeupdate',function(){const p=$('#prog');if(p&&AU.duration&&!p.matches(':active'))p.value=Math.round(AU.currentTime/AU.duration*1000)});
 AU.addEventListener('play',function(){const b=$('#ppbtn');if(b)b.innerHTML=IC.pause});
 AU.addEventListener('pause',function(){const b=$('#ppbtn');if(b)b.innerHTML=IC.play});
