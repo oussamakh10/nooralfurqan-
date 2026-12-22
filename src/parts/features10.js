@@ -90,7 +90,7 @@
       x.fillStyle='#F3D88A';x.font='800 110px '+F;x.fillText(r[0],W/2,y+10);
       x.fillStyle='#fff';x.font='400 44px '+F;x.fillText(r[1],W/2,y+60);
     });
-    x.fillStyle='rgba(255,255,255,.8)';x.font='400 40px '+F;x.fillText('تعلّم معنا على nur-alfurqan.netlify.app',W/2,H-110);
+    x.fillStyle='rgba(255,255,255,.8)';x.font='400 40px '+F;x.fillText('تعلّم معنا على nooralfurqan.netlify.app',W/2,H-110);
     return new Promise(function(res){c.toBlob(res,'image/png')});
   }
   function doShare(){

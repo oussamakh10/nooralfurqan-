@@ -120,6 +120,7 @@
     return {pct:n?Math.round(L[n][m]/n*100):0,miss:miss,W2:W2}}
   let REC1=null;
   function voice(s,a,btn){
+    if(S.kids){aud(g3(['التسميع بالميكروفون غير متاح في وضع الأطفال','Voice check is off in kids mode','La vérification vocale est désactivée en mode enfant']));return}
     const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
     if(!SR){aud('التعرّف على الصوت غير متاح في هذا المتصفح أو هذا العرض. جرّب فتح التطبيق في Chrome على جهازك، أو اقرأ بصوتك واكتفِ بخطوة «التلقين» للتأكد بنفسك.');return}
     if(REC1){try{REC1.stop()}catch(e){}REC1=null;return}

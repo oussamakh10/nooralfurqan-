@@ -392,6 +392,7 @@ function duelNext(){
 
 /* ---------- التلاوة بالصوت (تجريبي) ---------- */
 function voiceCheck(s,a,btn){
+  if(S.kids){toast(g3(['التسميع بالميكروفون غير متاح في وضع الأطفال','Voice check is off in kids mode','La vérification vocale est désactivée en mode enfant']));return}
   const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
   if(!SR){toast('متصفحك لا يدعم التعرّف على الصوت. جرّب Chrome.');return}
   const tx=Q.v[s-1][a-1],rec=new SR();rec.lang='ar-SA';rec.interimResults=false;rec.maxAlternatives=3;

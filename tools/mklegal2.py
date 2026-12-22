@@ -134,7 +134,7 @@ KP = {
   ['يعمل بلا حساب', 'Works without an account', 'Fonctionne sans compte', 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8z M4 21c0-4 4-6 8-6s8 2 8 6 M4 4l16 16'],
   ['وضع آمن للأطفال', 'Safe mode for children', 'Mode sûr pour les enfants', 'M12 2l2.600 6 6.400.500-4.900 4.200 1.500 6.300L12 15.600 6.400 19l1.500-6.300L3 8.500 9.400 8z'],
  ]}
-UPD = {'privacy': '2026-12-05'}
+UPD = {'privacy': '2026-12-22'}
 DEFAULT_UPD = '2026-11-01'
 
 TPL = r"""<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>نور الفرقان</title><meta name="theme-color" content="#0f3b3a"><meta name="color-scheme" content="light dark"><link rel="icon" href="favicon-32.png"><link rel="preload" href="fonts/tajawal-400.woff" as="font" type="font/woff" crossorigin><style>__CSS__</style></head><body>
