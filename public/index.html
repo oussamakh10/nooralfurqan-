@@ -5557,7 +5557,6 @@ function fillList(){
   const q=normAr(RV.q.trim());let h='';
   SN.forEach(function(n,i){
     if(q&&!(normAr(n).includes(q)||String(i+1)===q))return;
-    if(RV.g>=0&&typeof HG!=='undefined'&&HG[RV.g]&&HG[RV.g][1].indexOf(i+1)<0)return;
     h+='<button class="srow" data-surah="'+(i+1)+'"><span class="num">'+N(i+1)+'</span><span><b>'+n+'</b><small>'+N(AYC[i])+' آية</small></span></button>';
   });
   $('#rlist').innerHTML=h||emptyBox('art:book','لا توجد سورة بهذا الاسم','جرّب رقم السورة مثل 2، أو جزءًا من اسمها.');
@@ -5610,7 +5609,7 @@ function pageRead(){
   if(RV.s){openSurah(RV.s);return}
   let h='<section class="sec" style="margin-top:16px"><h2>القراءة</h2>'+wirdCard();
   if(S.last)h+='<button class="card feat" style="text-align:start" data-surah="'+S.last.s+'" data-jump="'+S.last.a+'"><b>تابع من حيث توقفت</b><span>سورة '+SN[S.last.s-1]+'، آية '+N(S.last.a)+'</span></button>';
-  h+='<div class="opts2 rgch" role="group" aria-label="الأجزاء">'+['الكل'].concat(typeof HG!=='undefined'?HG.map(function(g){return g[0]}):[]).map(function(t,k){return '<button class="tag" data-rg="'+(k-1)+'" aria-pressed="'+((RV.g===undefined?-1:RV.g)===k-1)+'">'+t+'</button>'}).join('')+'</div><input type="search" id="rsearch" placeholder="ابحث عن سورة بالاسم أو الرقم" aria-label="بحث عن سورة" value="'+esc(RV.q)+'"><div id="rlist" class="slist"></div></section>';
+  h+='<input type="search" id="rsearch" placeholder="ابحث عن سورة بالاسم أو الرقم" aria-label="بحث عن سورة" value="'+esc(RV.q)+'"><div id="rlist" class="slist"></div></section>';
   $('#page').innerHTML=h;fillList();
 }
 function openSurah(i,jump){
@@ -18396,7 +18395,7 @@ window.NF_DOCS={"privacy.html": "<!doctype html><html lang=\"ar\" dir=\"rtl\"><h
   '#page .rd2 .r5-tile small{font:700 .78rem var(--text);color:var(--c37);opacity:1}#page .rd2 .r5-tile b{font:800 1.08rem var(--display)}#page .rd2 .r5-tile>span{font:600 .84rem/1.6 var(--text);opacity:.85}'+
   '#page .rd2 .r5-pb{width:100%;height:9px;margin:8px 0;border-radius:99px;background:color-mix(in srgb,var(--c37) 20%,transparent);overflow:hidden}#page .rd2 .r5-pb u{display:block;height:100%;border-radius:99px;background:var(--c37)}'+
   '#page .rd2 .rd-chips{display:flex!important;flex-wrap:nowrap!important;overflow-x:auto;gap:8px;margin:16px -2px 10px;padding:2px;scrollbar-width:none}#page .rd2 .rd-chips::-webkit-scrollbar{display:none}#page .rd2 .rd-chips .tag{flex:none;min-height:40px;padding:6px 16px;border-radius:99px;font:800 .9rem var(--text)}'+
-  '#page .rd2 #rsearch{width:100%;padding-inline-end:46px!important;min-height:52px;padding:10px 18px;border-radius:99px;border:2px solid color-mix(in srgb,var(--line) 80%,transparent);font:700 1rem var(--text);margin-bottom:12px}'+
+  '#page .rd2 #rsearch{width:100%;padding-right:46px!important;min-height:52px;padding:10px 18px;border-radius:99px;border:2px solid color-mix(in srgb,var(--line) 80%,transparent);font:700 1rem var(--text);margin-bottom:12px}'+
   '#page .rd2 .srow{position:relative;display:flex;align-items:center;gap:14px;padding:14px 16px;margin:0 0 10px;border-radius:20px;border:2px solid color-mix(in srgb,var(--line) 70%,transparent);background:var(--surface,#fff);box-shadow:0 2px 0 color-mix(in srgb,var(--line) 60%,transparent)}'+
   '#page .rd2 .srow .num{position:relative;isolation:isolate;display:grid;place-items:center;flex:none;width:46px;height:46px;border:0!important;background:none!important;transform:none!important;color:#1F5148;font:800 .95rem var(--display)}#page .rd2 .srow .num:before{content:"";position:absolute;inset:5px;z-index:-1;border-radius:11px;transform:rotate(45deg);border:2px solid #2A7F73;background:color-mix(in srgb,#2A7F73 16%,transparent)}'+
   '#page .rd2 .srow .num{writing-mode:horizontal-tb}'+
