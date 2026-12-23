@@ -118,13 +118,14 @@
   function wait(){return Math.max(0,holdUntil-Date.now())}
   function intro(el){
     var d=Math.max(0,wait()-60);
-    /* القوس والأشعة حركتها CSS: نؤخّرها حتى تنكشف الشاشة */
-    el.querySelectorAll('.li3-gate .d,.li3-rays').forEach(function(x){x.style.animationDelay=(d+(x.classList.contains('in')?180:0))+'ms'});
-    anim(el.querySelector('.li3-bird'),[{opacity:0,transform:'translateY(26px) scale(.6)'},{opacity:1,transform:'none'}],{duration:520,delay:d+160,easing:POP});
-    rise(el.querySelectorAll('.li3-kicker,.li3-hero h2,.li3-dots'),d+260,80);
-    rise(el.querySelectorAll('.li3-stats>div'),d+480,80);
-    rise(el.querySelectorAll('h3,.li3-pts>li,.li3-how'),d+680,70);
-    rise(root.querySelectorAll('.li3-foot'),d+560,0);
+    [].forEach.call(root.querySelectorAll('.li4-seg i'),function(x,i){anim(x,[{opacity:0,transform:'scaleX(0)'},{opacity:1,transform:'none'}],{duration:300,delay:d+Math.min(i,10)*50})});
+    /* اللوح ينزل ويتأرجح ثم يستقر */
+    anim(el.querySelector('.li4-board'),[{opacity:0,transform:'translateY(-46px) rotate(-5deg)'},{opacity:1,transform:'translateY(0) rotate(2.2deg)',offset:.55},{transform:'rotate(-.9deg)',offset:.8},{opacity:1,transform:'none'}],{duration:850,delay:d+80,easing:'ease-out'});
+    anim(el.querySelector('.li4-bird'),[{opacity:0,transform:'translateY(-30px) scale(.4)'},{opacity:1,transform:'none'}],{duration:520,delay:d+620,easing:POP});
+    rise(el.querySelectorAll('.li4-unit,.li4-page h2,.li4-rule'),d+380,90);
+    rise(el.querySelectorAll('.li4-page h3,.li4-pts>li,.li4-how'),d+640,90);
+    rise(el.querySelectorAll('.li4-meta>span'),d+820,70);
+    rise(root.querySelectorAll('.li3-foot'),d+700,0);
   }
   function question(el,slide){
     var d=wait()+(slide?90:0);
