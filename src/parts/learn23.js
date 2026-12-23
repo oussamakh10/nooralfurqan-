@@ -38,7 +38,7 @@
   '.pt23-on{fill:none;stroke:var(--uc);stroke-width:7;stroke-linecap:round;opacity:.9}'+
   '.pt21-s{z-index:1}'+
   '.pt21-n{position:relative}'+
-  '.pt21-n.cur::before{content:"";position:absolute;inset:-5px;border-radius:50%;border:3px solid var(--uc);opacity:0;animation:p23r 2.2s ease-out infinite;pointer-events:none}'+
+  '.pt21-n.cur::before{content:"";position:absolute;inset:-5px;border-radius:50%;border:3px solid var(--uc);opacity:0;animation:p23r 2.2s ease-out 3;pointer-events:none}'+
   '@keyframes p23r{0%{transform:scale(.92);opacity:.6}100%{transform:scale(1.4);opacity:0}}'+
   '.pt21-n.trophy svg{width:34px;height:34px}.pt21-n.trophy.lock{opacity:.8}'+
   '.pt21-n.trophy.done{animation:p23t 2.4s ease-in-out infinite}'+

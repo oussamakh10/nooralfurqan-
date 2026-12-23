@@ -12,7 +12,7 @@
   var H='html.lp53',P=H+' #page';
   var CSS=
   H+' body{background:transparent!important}'+
-  H+'{color-scheme:dark;background:radial-gradient(120% 50% at 50% 0,rgba(242,201,76,.13),transparent 70%),repeating-linear-gradient(45deg,transparent 0 26px,rgba(242,201,76,.04) 26px 27px),repeating-linear-gradient(-45deg,transparent 0 26px,rgba(242,201,76,.04) 26px 27px),#081F16!important;background-attachment:fixed!important}'+
+  H+'{color-scheme:dark;background:radial-gradient(120% 50% at 50% 0,rgba(242,201,76,.13),transparent 70%),repeating-linear-gradient(45deg,transparent 0 26px,rgba(242,201,76,.04) 26px 27px),repeating-linear-gradient(-45deg,transparent 0 26px,rgba(242,201,76,.04) 26px 27px),#081F16!important;background-attachment:scroll!important}'+
   H+' body::before,'+H+' body::after{opacity:0!important}'+
   P+','+P+' *,'+H+' #nav,'+H+' #nav *{--bg:#081F16;--surface:#123526;--fg:#FAF1CC;--muted:#C8C19A;--line:#2F5A41;--accent:#F2C94C;--accent-soft:#1F4D37;--on-accent:#1C1503;--gold:#F2C94C}'+
   P+'{color:#FAF1CC}'+
@@ -68,6 +68,8 @@
   P+' .pt21-go::after{background:#F2C94C!important;border-color:#F2C94C!important}'+
   P+' .pt23-off{stroke:rgba(200,193,154,.3)}'+
   P+' .l53-bird{position:absolute;top:34px;inset-inline-start:calc(100% + 6px);width:58px;height:58px;filter:drop-shadow(0 4px 8px rgba(0,0,0,.4));pointer-events:none}'+
+  /* هدهد المسار ساكن: رفرفته المستمرة كانت تعيد رسم الصفحة كلها دائمًا */
+  P+' .l53-bird *{animation:none!important}'+
   P+' .ln-cert{background:linear-gradient(180deg,#F8DD76,#E2B531)!important;color:#1C1503!important;border:0!important}'+
   P+' .fine{color:#8E9A80}';
   var st=document.createElement('style');st.textContent=CSS;document.head.appendChild(st);
