@@ -11948,24 +11948,61 @@ document.addEventListener('click',function(e){
     qs.forEach(function(q){const t=strip(q.n);if(t&&!seen[t]&&pts.length<4){seen[t]=1;pts.push(t.length>130?t.slice(0,127)+'…':t)}});
     if(!pts.length)qs.slice(0,3).forEach(function(q){pts.push(strip(q.q))});
     const types={};qs.forEach(function(q){types[q.t||'mc']=1});
-    if(true){
-      const ttl=p.u?p.u.title:'',st=[['<svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.6 2.6 0 1 1 3.6 2.4c-.8.4-1.1.9-1.1 1.8"/><circle cx="12" cy="17" r=".6" fill="currentColor"/></svg>',N(L.queue.length)+' أسئلة'],['<svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 8v5l3 2M9 2.5h6"/></svg>',N(mins(L.queue.length))+' دقائق'],['<svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.4 4.3 4.3 0 0 1 19.500 10c0 5.400-7.500 10-7.500 10z" fill="currentColor"/></svg>',N(S.kids?99:5)+' قلوب']],tint=['#2A7F73','#BF9334','#B5603A'];
-      $('#lesson').innerHTML='<div class="ltop li2-top"><button class="xbtn" data-act="leave" aria-label="رجوع">'+IC.x+'</button></div>'+
-        '<div class="lmain li-main li2"><div class="li2-sky"><svg viewBox="0 0 390 150" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><g fill="#FFF3C4"><circle cx="40" cy="30" r="1.6" class="tw"/><circle cx="120" cy="60" r="1.2" class="tw"/><circle cx="210" cy="24" r="1.8" class="tw"/><circle cx="300" cy="70" r="1.3" class="tw"/><circle cx="352" cy="36" r="1.6" class="tw"/><circle cx="170" cy="90" r="1" class="tw"/></g><path d="M300 28a22 22 0 1 0 14 38a18 18 0 1 1-14-38z" fill="#FFE9A8"/><path d="M0 150V118h36V104q14-20 28 0v14h26V88h5V66l3-8 3 8v22h5v30h44V108q22-30 44 0v10h34V96h5V70l3-9 3 9v26h5v22h48v-24q14-16 28 0v24h56v-16h30v16z" fill="#0E3A3A"/></svg>'+
-        '<div class="li2-bird">'+(window.hoopoe?hoopoe('cheer',92):'')+'</div><small>الدرس '+N(p.i+1)+' من '+N(p.n)+' · '+esc(ttl)+'</small><h2>'+l.title+'</h2></div>'+
-        '<div class="li2-sheet"><div class="li2-chips">'+st.map(function(x,i){return '<span style="--c:'+tint[i]+'"><i>'+x[0]+'</i>'+x[1]+'</span>'}).join('')+'</div>'+
-        '<h3>ما ستتعلّمه</h3><ul class="li2-pts">'+pts.map(function(t,i){return '<li style="--c:'+tint[i%3]+'"><b>'+N(i+1)+'</b>'+esc(t)+'</li>'}).join('')+'</ul>'+
-        '<h3>كيف يسير الدرس</h3><ol class="li2-how"><li><i><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/></svg></i>أجب عن الأسئلة</li><li><i><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.500 10.900c.6.500 1 1.200 1 2.100h5c0-.9.4-1.600 1-2.100A6 6 0 0 0 12 3z"/></svg></i>اقرأ الشرح بعد كل إجابة</li><li><i><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 3l3 3-3 3"/><path d="M4 11V9a3 3 0 0 1 3-3h13M7 21l-3-3 3-3"/><path d="M20 13v2a3 3 0 0 1-3 3H4"/></svg></i>الخاطئة تعود لك</li></ol></div></div>'+
-        '<div class="lfoot li2-foot"><div class="in"><button class="btn" data-lbegin="1">هيّا نبدأ ←</button></div></div>';
-      return;
-    }
-    $('#lesson').innerHTML='<div class="ltop"><button class="xbtn" data-act="leave" aria-label="رجوع">'+IC.x+'</button><div class="lt-t">'+(p.u?p.u.title:'')+'</div></div>'+
-      '<div class="lmain li-main"><div class="li-hero"><div class="li-no"><small>الدرس</small>'+N(p.i+1)+'</div><h2>'+l.title+'</h2><p class="muted">من '+N(p.n)+' دروس في «'+(p.u?p.u.title:'')+'»</p></div>'+
-      '<div class="li-stats"><div><b>'+N(qs.length)+'</b><span>سؤال</span></div><div><b>'+N(mins(qs.length))+'</b><span>دقائق</span></div><div><b>'+N(S.kids?99:5)+'</b><span>قلوب</span></div></div>'+
-      '<h3 class="li-h">ما ستتعلّمه</h3><ul class="li-pts">'+pts.map(function(t){return '<li>'+esc(t)+'</li>'}).join('')+'</ul>'+
-      '<h3 class="li-h">كيف يسير الدرس</h3><ol class="li-how"><li>تجيب عن الأسئلة واحدًا واحدًا.</li><li>بعد كل إجابة يظهر شرح مختصر.</li><li>الأسئلة الخاطئة تعود إليك في آخر الدرس.</li></ol></div>'+
-      '<div class="lfoot"><div class="in"><button class="btn" data-lbegin="1">ابدأ الدرس</button></div></div>';
+    const ttl=p.u?p.u.title:'',n=L.queue.length;
+    const stats=[[n,g3(['أسئلة','Questions','Questions'])],[mins(n),g3(['دقائق','Minutes','Minutes'])],[S.kids?'∞':5,g3(['قلوب','Hearts','Cœurs'])]];
+    let dots='';
+    if(p.n<=12){for(let i=0;i<p.n;i++)dots+=i===p.i?'<i class="on">'+star8(18)+'</i>':'<i'+(i<p.i?' class="past"':'')+'></i>'}
+    $('#lesson').innerHTML='<div class="ltop li3-top"><button class="xbtn" data-act="leave" aria-label="رجوع">'+IC.x+'</button></div>'+
+      '<div class="lmain li3"><div class="li3-hero"><div class="li3-gate"><span class="li3-rays" aria-hidden="true"></span>'+
+      '<svg viewBox="0 0 200 210" aria-hidden="true"><path class="d" pathLength="1" d="M14 208V104C14 56 62 40 100 4c38 36 86 52 86 100v104"/><path class="d in" pathLength="1" d="M28 208V108C28 68 70 52 100 24c30 28 72 44 72 84v100"/><path d="M2 208h196"/></svg>'+
+      '<div class="li3-bird">'+(window.hoopoe?hoopoe('cheer',108):'')+'</div></div>'+
+      '<p class="li3-kicker">الدرس '+N(p.i+1)+' من '+N(p.n)+' · '+esc(ttl)+'</p><h2>'+l.title+'</h2>'+
+      (dots?'<div class="li3-dots" aria-hidden="true">'+dots+'</div>':'')+'</div>'+
+      '<div class="li3-stats">'+stats.map(function(x){return '<div><b>'+(typeof x[0]==='number'?N(x[0]):x[0])+'</b><span>'+x[1]+'</span></div>'}).join('')+'</div>'+
+      '<h3>ما ستتعلّمه</h3><ul class="li3-pts">'+pts.map(function(t){return '<li><i>'+star8(14)+'</i><span>'+esc(t)+'</span></li>'}).join('')+'</ul>'+
+      '<p class="li3-how">'+g3(['أجب، ثم اقرأ الشرح. ما تخطئ فيه يعود إليك.','Answer, then read the explanation. Missed questions come back.','Répondez, puis lisez l’explication. Les erreurs reviennent.'])+'</p></div>'+
+      '<div class="lfoot li3-foot"><div class="in"><button class="btn" data-lbegin="1">هيّا نبدأ ←</button></div></div>';
   }
+  function star8(s){
+    let pts='';for(let i=0;i<16;i++){const r=i%2?7.654:10,a=i*Math.PI/8;pts+=(12+r*Math.sin(a)).toFixed(2)+','+(12-r*Math.cos(a)).toFixed(2)+' '}
+    return '<svg viewBox="0 0 24 24" width="'+s+'" height="'+s+'" aria-hidden="true"><polygon points="'+pts+'" fill="currentColor"/></svg>';
+  }
+  (function(){
+    const st=document.createElement('style');
+    st.textContent=
+    '#lesson .li3-top{position:absolute;inset-block-start:env(safe-area-inset-top,0px);inset-inline:0;z-index:3;background:none;border:0}'+
+    '#lesson .li3{padding:22px 22px 28px;text-align:center;color:#FAF1CC}'+
+    '.li3-gate{position:relative;width:200px;height:210px;margin:0 auto 14px;display:grid;place-items:center}'+
+    '.li3-gate>svg{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:#F2C94C;stroke-width:2.5;stroke-linecap:round}'+
+    '.li3-gate>svg .in{stroke-width:1;opacity:.55}'+
+    '.li3-gate .d{stroke-dasharray:1;animation:li3draw .9s cubic-bezier(.4,0,.2,1) both}.li3-gate .d.in{animation-delay:.18s}'+
+    '@keyframes li3draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}'+
+    '.li3-rays{position:absolute;width:300px;height:300px;left:-50px;top:-30px;border-radius:50%;pointer-events:none;'+
+      'background:repeating-conic-gradient(rgba(248,221,118,.17) 0 7deg,transparent 7deg 22.5deg);'+
+      '-webkit-mask:radial-gradient(circle,#000 18%,transparent 68%);mask:radial-gradient(circle,#000 18%,transparent 68%);animation:li3rays 1.8s cubic-bezier(.2,.8,.2,1) both}'+
+    '@keyframes li3rays{from{opacity:0;transform:scale(.4) rotate(-40deg)}}'+
+    '.li3-bird{position:relative;width:108px;height:108px;margin-top:34px;filter:drop-shadow(0 0 22px rgba(242,201,76,.55))}'+
+    '.li3-kicker{margin:0;font:700 .85rem/1.6 var(--text);color:#D3C591}'+
+    '.li3-hero h2{margin:6px 0 0;font:800 2rem/1.45 var(--display);color:#FFF4D0;text-wrap:balance}'+
+    '.li3-dots{display:flex;justify-content:center;align-items:center;gap:8px;flex-wrap:wrap;margin-top:10px;min-height:18px}'+
+    '.li3-dots i{width:8px;height:8px;border-radius:50%;background:#2F5A41}.li3-dots i.past{background:#B88A16}'+
+    '.li3-dots i.on{width:18px;height:18px;background:none;color:#F2C94C;display:grid}'+
+    '.li3-stats{display:grid;grid-template-columns:repeat(3,1fr);margin-top:22px;border-block:1px solid rgba(242,201,76,.35)}'+
+    '.li3-stats>div{padding:12px 4px}.li3-stats>div+div{border-inline-start:1px solid rgba(242,201,76,.22)}'+
+    '.li3-stats b{display:block;font:900 1.6rem/1.2 var(--display);color:#F7DE7A}.li3-stats span{font:700 .82rem var(--text);color:#D3C591}'+
+    '#lesson .li3 h3{margin:22px 0 4px;text-align:start;font:800 1.05rem var(--display);color:#F7DE7A}'+
+    '.li3-pts{list-style:none;margin:0;padding:0;text-align:start}'+
+    '.li3-pts li{display:flex;gap:12px;padding:12px 0;font:600 1rem/1.85 var(--text)}.li3-pts li+li{border-top:1px solid rgba(250,241,204,.1)}'+
+    '.li3-pts i{flex:none;color:#F2C94C;margin-top:8px;line-height:0}'+
+    '.li3-how{margin:16px 0 0;font:600 .85rem/1.8 var(--text);color:#B9C9A8}'+
+    '#lesson .lfoot.li3-foot{background:#0A2A1D;border-top:1px solid rgba(242,201,76,.25)}'+
+    '#lesson .li3-foot .btn{position:relative;overflow:hidden;min-height:58px;font-size:1.15rem}'+
+    '.li3-foot .btn::after{content:"";position:absolute;top:0;bottom:0;left:0;width:30%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.75),transparent);transform:translateX(-120%);animation:li3shine .9s ease-in-out 1.7s}'+
+    '@keyframes li3shine{to{transform:translateX(450%)}}'+
+    '@media (max-height:680px){.li3-gate{transform:scale(.82);margin:-18px auto -4px}}'+
+    '@media (prefers-reduced-motion:reduce){.li3-gate .d,.li3-rays,.li3-foot .btn::after{animation:none}}';
+    document.head.appendChild(st);
+  })();
   document.addEventListener('click',function(e){
     const b=e.target.closest('[data-lbegin]');if(!b||!L)return;
     L._intro=1;renderLesson();
@@ -19686,7 +19723,14 @@ window.NF_DOCS={"privacy.html": "<!doctype html><html lang=\"ar\" dir=\"rtl\"><h
   var st=document.createElement('style');
   st.textContent='.fx52-in{position:fixed;inset:0;z-index:90;overflow:hidden}'+
     '.fx52-in i{position:absolute;border-radius:50%;will-change:transform}'+
-    '.fx52-in div{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:14px;padding:24px;text-align:center;color:#fff;font:800 1.5rem/1.5 var(--display);text-shadow:0 2px 0 rgba(0,0,0,.2)}'+
+    '.fx52-mid{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:24px;text-align:center;color:#FFF4D0}'+
+    '.fx52-seal{position:relative;width:220px;height:220px;display:grid;place-items:center}'+
+    '.fx52-seal>svg{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:#F2C94C;stroke-width:2.5;stroke-linejoin:round;overflow:visible}'+
+    '.fx52-seal path{transform-origin:110px 110px}.fx52-seal .b{stroke-width:1.2;opacity:.6;transform:scale(.84) rotate(22.5deg)}'+
+    '.fx52-bird{position:relative;width:112px;height:112px;filter:drop-shadow(0 0 24px rgba(242,201,76,.6))}'+
+    '.fx52-mid b{font:800 1.8rem/1.45 var(--display);max-width:16ch}'+
+    '.fx52-mid u{width:120px;height:2px;border-radius:2px;background:linear-gradient(90deg,transparent,#F2C94C,transparent)}'+
+    '.fx52-mid small{font:700 .9rem/1.6 var(--text);color:#D3C591}'+
     '.fx52-ghost{position:absolute;left:0;right:0;pointer-events:none;overflow:hidden;z-index:1}';
   document.head.appendChild(st);
 
@@ -19709,35 +19753,62 @@ window.NF_DOCS={"privacy.html": "<!doctype html><html lang=\"ar\" dir=\"rtl\"><h
     if(!m||(m.length>3&&+m[3]<.6)||(+m[0]+ +m[1]+ +m[2])>600)c='#2A7F73';
     tap={x:r.left+r.width/2,y:r.top+r.height/2,c:c,t:Date.now()};
   },true);
+  function star(){
+    var p='';for(var i=0;i<16;i++){var r=i%2?76.54:100,a=i*Math.PI/8;p+=(i?'L':'M')+(110+r*Math.sin(a)).toFixed(1)+' '+(110-r*Math.cos(a)).toFixed(1)}
+    return p+'Z';
+  }
   function enter(){
     if(off()||document.querySelector('.fx52-in'))return;
     var w=innerWidth,h=innerHeight,p=tap&&Date.now()-tap.t<1500?tap:{x:w/2,y:h/2,c:'#2A7F73'};
     var R=Math.ceil(Math.hypot(Math.max(p.x,w-p.x),Math.max(p.y,h-p.y)))+4;
     var o=document.createElement('div');o.className='fx52-in';o.setAttribute('aria-hidden','true');
-    var dot=document.createElement('i');
-    dot.style.cssText='left:'+(p.x-R)+'px;top:'+(p.y-R)+'px;width:'+2*R+'px;height:'+2*R+'px;background:'+p.c;
-    var txt=document.createElement('div');
-    var bird='';try{bird=hoopoe('cheer',120)}catch(e){}
-    var name='';try{if(L&&L.lesson)name=L.lesson.title}catch(e){}
-    txt.innerHTML='<span>'+bird+'</span><b></b>';txt.lastChild.textContent=name;
-    o.appendChild(dot);o.appendChild(txt);document.body.appendChild(o);
-    holdUntil=Date.now()+700;
-    anim(dot,[{transform:'scale(0)'},{transform:'scale(1)'}],{duration:430,fill:'both',easing:'cubic-bezier(.55,0,.25,1)'});
-    anim(txt.firstChild,[{opacity:0,transform:'scale(.4)'},{opacity:1,transform:'none'}],{duration:330,delay:250,easing:POP});
-    anim(txt.lastChild,[{opacity:0,transform:'translateY(14px)'},{opacity:1,transform:'none'}],{duration:280,delay:360});
-    anim(o,[{opacity:1},{opacity:0}],{duration:320,delay:700,fill:'forwards'});
-    setTimeout(function(){o.style.pointerEvents='none'},700);
-    setTimeout(function(){o.remove()},1040);
+    /* ثلاث موجات: ذهبية ثم لون الوحدة ثم خلفية الدرس */
+    ['#C9A552',p.c,'radial-gradient(circle,#1A4A33 0,#0D2C1F 42%,#081F16 72%)'].forEach(function(bg,i){
+      var d=document.createElement('i');
+      d.style.cssText='left:'+(p.x-R)+'px;top:'+(p.y-R)+'px;width:'+2*R+'px;height:'+2*R+'px;background:'+bg;
+      o.appendChild(d);
+      anim(d,[{transform:'scale(0)'},{transform:'scale(1)'}],{duration:440,delay:i*(i===2?70:50),fill:'both',easing:'cubic-bezier(.6,0,.2,1)'});
+      /* الموجة الأخيرة تغطي الشاشة كلها من المنتصف */
+      if(i===2)anim(d,[{translate:'0 0'},{translate:(w/2-p.x)+'px '+(h/2-p.y)+'px'}],{duration:440,delay:i*(i===2?70:50),fill:'both'});
+    });
+    var name='',sub='',bird='';
+    try{bird=hoopoe('cheer',112)}catch(e){}
+    try{if(L&&L.lesson){name=L.lesson.title;var q=lessonPos(L.lesson);if(q&&q.u)sub=q.u.title}}catch(e){}
+    var box=document.createElement('div');box.className='fx52-mid';
+    box.innerHTML='<span class="fx52-seal"><svg viewBox="0 0 220 220"><path class="a" d="'+star()+'"/><path class="b" d="'+star()+'"/></svg><span class="fx52-bird">'+bird+'</span></span><b></b><u></u><small></small>';
+    box.querySelector('b').textContent=name;box.querySelector('small').textContent=sub;
+    o.appendChild(box);document.body.appendChild(o);
+    holdUntil=Date.now()+1000;
+    var seal=box.firstChild,a=seal.querySelector('.a'),b=seal.querySelector('.b');
+    anim(a,[{opacity:0,transform:'scale(.2) rotate(-135deg)'},{opacity:1,transform:'none'}],{duration:620,delay:300});
+    anim(b,[{opacity:0,transform:'scale(.2) rotate(135deg)'},{opacity:.6,transform:'scale(.84) rotate(22.5deg)'}],{duration:620,delay:340,fill:'both'});
+    anim(seal.querySelector('.fx52-bird'),[{opacity:0,transform:'scale(.3)'},{opacity:1,transform:'none'}],{duration:420,delay:430,easing:POP});
+    anim(box.querySelector('b'),[{opacity:0,transform:'translateY(18px)'},{opacity:1,transform:'none'}],{duration:360,delay:520});
+    anim(box.querySelector('u'),[{transform:'scaleX(0)'},{transform:'scaleX(1)'}],{duration:380,delay:600});
+    anim(box.querySelector('small'),[{opacity:0},{opacity:1}],{duration:300,delay:660});
+    var done=false;
+    function leave(){
+      if(done)return;done=true;holdUntil=0;o.style.pointerEvents='none';
+      anim(box,[{transform:'none'},{transform:'scale(1.18)'}],{duration:300,fill:'forwards',easing:'ease-in'});
+      var f=anim(o,[{opacity:1},{opacity:0}],{duration:300,fill:'forwards',easing:'ease-in'});
+      setTimeout(function(){o.remove()},320);
+    }
+    o.addEventListener('click',leave);   /* لمسة للتخطّي */
+    setTimeout(leave,1150);
   }
 
   /* ---------- محتوى الشاشات ---------- */
   var lastQ=null,lastState='',lastSolved=-1;
   function wait(){return Math.max(0,holdUntil-Date.now())}
   function intro(el){
-    var d=wait();
-    rise(el.querySelectorAll('.li2-sky>.li2-bird,.li2-sky>small,.li2-sky>h2'),d,80);
-    rise(el.querySelectorAll('.li2-chips>span,.li2-sheet>h3,.li2-pts>li,.li2-how>li'),d+160,60);
-    rise(root.querySelectorAll('.li2-foot'),d+380,0);
+    var d=Math.max(0,wait()-60);
+    /* القوس والأشعة حركتها CSS: نؤخّرها حتى تنكشف الشاشة */
+    el.querySelectorAll('.li3-gate .d,.li3-rays').forEach(function(x){x.style.animationDelay=(d+(x.classList.contains('in')?180:0))+'ms'});
+    anim(el.querySelector('.li3-bird'),[{opacity:0,transform:'translateY(26px) scale(.6)'},{opacity:1,transform:'none'}],{duration:520,delay:d+160,easing:POP});
+    rise(el.querySelectorAll('.li3-kicker,.li3-hero h2,.li3-dots'),d+260,80);
+    rise(el.querySelectorAll('.li3-stats>div'),d+480,80);
+    rise(el.querySelectorAll('h3,.li3-pts>li,.li3-how'),d+680,70);
+    rise(root.querySelectorAll('.li3-foot'),d+560,0);
   }
   function question(el,slide){
     var d=wait()+(slide?90:0);
@@ -19783,7 +19854,7 @@ window.NF_DOCS={"privacy.html": "<!doctype html><html lang=\"ar\" dir=\"rtl\"><h
   function scan(records){
     if(root.hidden||off())return;
     var el;
-    if((el=root.querySelector('.li2'))){if(!el.__fx){el.__fx=1;lastQ=null;intro(el)}return}
+    if((el=root.querySelector('.li3'))){if(!el.__fx){el.__fx=1;lastQ=null;intro(el)}return}
     if((el=root.querySelector('.rs'))){if(!el.__fx){el.__fx=1;lastQ=null;end(el)}return}
     el=root.querySelector(':scope>.lmain:not(.fx52-ghost)');
     if(!el||!el.querySelector('.qtext')||el.__fx||typeof L==='undefined'||!L||!L.queue)return;

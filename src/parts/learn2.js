@@ -60,24 +60,61 @@
     qs.forEach(function(q){const t=strip(q.n);if(t&&!seen[t]&&pts.length<4){seen[t]=1;pts.push(t.length>130?t.slice(0,127)+'…':t)}});
     if(!pts.length)qs.slice(0,3).forEach(function(q){pts.push(strip(q.q))});
     const types={};qs.forEach(function(q){types[q.t||'mc']=1});
-    if(true){
-      const ttl=p.u?p.u.title:'',st=[['<svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.6 2.6 0 1 1 3.6 2.4c-.8.4-1.1.9-1.1 1.8"/><circle cx="12" cy="17" r=".6" fill="currentColor"/></svg>',N(L.queue.length)+' أسئلة'],['<svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 8v5l3 2M9 2.5h6"/></svg>',N(mins(L.queue.length))+' دقائق'],['<svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.4 4.3 4.3 0 0 1 19.500 10c0 5.400-7.500 10-7.500 10z" fill="currentColor"/></svg>',N(S.kids?99:5)+' قلوب']],tint=['#2A7F73','#BF9334','#B5603A'];
-      $('#lesson').innerHTML='<div class="ltop li2-top"><button class="xbtn" data-act="leave" aria-label="رجوع">'+IC.x+'</button></div>'+
-        '<div class="lmain li-main li2"><div class="li2-sky"><svg viewBox="0 0 390 150" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><g fill="#FFF3C4"><circle cx="40" cy="30" r="1.6" class="tw"/><circle cx="120" cy="60" r="1.2" class="tw"/><circle cx="210" cy="24" r="1.8" class="tw"/><circle cx="300" cy="70" r="1.3" class="tw"/><circle cx="352" cy="36" r="1.6" class="tw"/><circle cx="170" cy="90" r="1" class="tw"/></g><path d="M300 28a22 22 0 1 0 14 38a18 18 0 1 1-14-38z" fill="#FFE9A8"/><path d="M0 150V118h36V104q14-20 28 0v14h26V88h5V66l3-8 3 8v22h5v30h44V108q22-30 44 0v10h34V96h5V70l3-9 3 9v26h5v22h48v-24q14-16 28 0v24h56v-16h30v16z" fill="#0E3A3A"/></svg>'+
-        '<div class="li2-bird">'+(window.hoopoe?hoopoe('cheer',92):'')+'</div><small>الدرس '+N(p.i+1)+' من '+N(p.n)+' · '+esc(ttl)+'</small><h2>'+l.title+'</h2></div>'+
-        '<div class="li2-sheet"><div class="li2-chips">'+st.map(function(x,i){return '<span style="--c:'+tint[i]+'"><i>'+x[0]+'</i>'+x[1]+'</span>'}).join('')+'</div>'+
-        '<h3>ما ستتعلّمه</h3><ul class="li2-pts">'+pts.map(function(t,i){return '<li style="--c:'+tint[i%3]+'"><b>'+N(i+1)+'</b>'+esc(t)+'</li>'}).join('')+'</ul>'+
-        '<h3>كيف يسير الدرس</h3><ol class="li2-how"><li><i><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/></svg></i>أجب عن الأسئلة</li><li><i><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.500 10.900c.6.500 1 1.200 1 2.100h5c0-.9.4-1.600 1-2.100A6 6 0 0 0 12 3z"/></svg></i>اقرأ الشرح بعد كل إجابة</li><li><i><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 3l3 3-3 3"/><path d="M4 11V9a3 3 0 0 1 3-3h13M7 21l-3-3 3-3"/><path d="M20 13v2a3 3 0 0 1-3 3H4"/></svg></i>الخاطئة تعود لك</li></ol></div></div>'+
-        '<div class="lfoot li2-foot"><div class="in"><button class="btn" data-lbegin="1">هيّا نبدأ ←</button></div></div>';
-      return;
-    }
-    $('#lesson').innerHTML='<div class="ltop"><button class="xbtn" data-act="leave" aria-label="رجوع">'+IC.x+'</button><div class="lt-t">'+(p.u?p.u.title:'')+'</div></div>'+
-      '<div class="lmain li-main"><div class="li-hero"><div class="li-no"><small>الدرس</small>'+N(p.i+1)+'</div><h2>'+l.title+'</h2><p class="muted">من '+N(p.n)+' دروس في «'+(p.u?p.u.title:'')+'»</p></div>'+
-      '<div class="li-stats"><div><b>'+N(qs.length)+'</b><span>سؤال</span></div><div><b>'+N(mins(qs.length))+'</b><span>دقائق</span></div><div><b>'+N(S.kids?99:5)+'</b><span>قلوب</span></div></div>'+
-      '<h3 class="li-h">ما ستتعلّمه</h3><ul class="li-pts">'+pts.map(function(t){return '<li>'+esc(t)+'</li>'}).join('')+'</ul>'+
-      '<h3 class="li-h">كيف يسير الدرس</h3><ol class="li-how"><li>تجيب عن الأسئلة واحدًا واحدًا.</li><li>بعد كل إجابة يظهر شرح مختصر.</li><li>الأسئلة الخاطئة تعود إليك في آخر الدرس.</li></ol></div>'+
-      '<div class="lfoot"><div class="in"><button class="btn" data-lbegin="1">ابدأ الدرس</button></div></div>';
+    const ttl=p.u?p.u.title:'',n=L.queue.length;
+    const stats=[[n,g3(['أسئلة','Questions','Questions'])],[mins(n),g3(['دقائق','Minutes','Minutes'])],[S.kids?'∞':5,g3(['قلوب','Hearts','Cœurs'])]];
+    let dots='';
+    if(p.n<=12){for(let i=0;i<p.n;i++)dots+=i===p.i?'<i class="on">'+star8(18)+'</i>':'<i'+(i<p.i?' class="past"':'')+'></i>'}
+    $('#lesson').innerHTML='<div class="ltop li3-top"><button class="xbtn" data-act="leave" aria-label="رجوع">'+IC.x+'</button></div>'+
+      '<div class="lmain li3"><div class="li3-hero"><div class="li3-gate"><span class="li3-rays" aria-hidden="true"></span>'+
+      '<svg viewBox="0 0 200 210" aria-hidden="true"><path class="d" pathLength="1" d="M14 208V104C14 56 62 40 100 4c38 36 86 52 86 100v104"/><path class="d in" pathLength="1" d="M28 208V108C28 68 70 52 100 24c30 28 72 44 72 84v100"/><path d="M2 208h196"/></svg>'+
+      '<div class="li3-bird">'+(window.hoopoe?hoopoe('cheer',108):'')+'</div></div>'+
+      '<p class="li3-kicker">الدرس '+N(p.i+1)+' من '+N(p.n)+' · '+esc(ttl)+'</p><h2>'+l.title+'</h2>'+
+      (dots?'<div class="li3-dots" aria-hidden="true">'+dots+'</div>':'')+'</div>'+
+      '<div class="li3-stats">'+stats.map(function(x){return '<div><b>'+(typeof x[0]==='number'?N(x[0]):x[0])+'</b><span>'+x[1]+'</span></div>'}).join('')+'</div>'+
+      '<h3>ما ستتعلّمه</h3><ul class="li3-pts">'+pts.map(function(t){return '<li><i>'+star8(14)+'</i><span>'+esc(t)+'</span></li>'}).join('')+'</ul>'+
+      '<p class="li3-how">'+g3(['أجب، ثم اقرأ الشرح. ما تخطئ فيه يعود إليك.','Answer, then read the explanation. Missed questions come back.','Répondez, puis lisez l’explication. Les erreurs reviennent.'])+'</p></div>'+
+      '<div class="lfoot li3-foot"><div class="in"><button class="btn" data-lbegin="1">هيّا نبدأ ←</button></div></div>';
   }
+  function star8(s){
+    let pts='';for(let i=0;i<16;i++){const r=i%2?7.654:10,a=i*Math.PI/8;pts+=(12+r*Math.sin(a)).toFixed(2)+','+(12-r*Math.cos(a)).toFixed(2)+' '}
+    return '<svg viewBox="0 0 24 24" width="'+s+'" height="'+s+'" aria-hidden="true"><polygon points="'+pts+'" fill="currentColor"/></svg>';
+  }
+  (function(){
+    const st=document.createElement('style');
+    st.textContent=
+    '#lesson .li3-top{position:absolute;inset-block-start:env(safe-area-inset-top,0px);inset-inline:0;z-index:3;background:none;border:0}'+
+    '#lesson .li3{padding:22px 22px 28px;text-align:center;color:#FAF1CC}'+
+    '.li3-gate{position:relative;width:200px;height:210px;margin:0 auto 14px;display:grid;place-items:center}'+
+    '.li3-gate>svg{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:#F2C94C;stroke-width:2.5;stroke-linecap:round}'+
+    '.li3-gate>svg .in{stroke-width:1;opacity:.55}'+
+    '.li3-gate .d{stroke-dasharray:1;animation:li3draw .9s cubic-bezier(.4,0,.2,1) both}.li3-gate .d.in{animation-delay:.18s}'+
+    '@keyframes li3draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}'+
+    '.li3-rays{position:absolute;width:300px;height:300px;left:-50px;top:-30px;border-radius:50%;pointer-events:none;'+
+      'background:repeating-conic-gradient(rgba(248,221,118,.17) 0 7deg,transparent 7deg 22.5deg);'+
+      '-webkit-mask:radial-gradient(circle,#000 18%,transparent 68%);mask:radial-gradient(circle,#000 18%,transparent 68%);animation:li3rays 1.8s cubic-bezier(.2,.8,.2,1) both}'+
+    '@keyframes li3rays{from{opacity:0;transform:scale(.4) rotate(-40deg)}}'+
+    '.li3-bird{position:relative;width:108px;height:108px;margin-top:34px;filter:drop-shadow(0 0 22px rgba(242,201,76,.55))}'+
+    '.li3-kicker{margin:0;font:700 .85rem/1.6 var(--text);color:#D3C591}'+
+    '.li3-hero h2{margin:6px 0 0;font:800 2rem/1.45 var(--display);color:#FFF4D0;text-wrap:balance}'+
+    '.li3-dots{display:flex;justify-content:center;align-items:center;gap:8px;flex-wrap:wrap;margin-top:10px;min-height:18px}'+
+    '.li3-dots i{width:8px;height:8px;border-radius:50%;background:#2F5A41}.li3-dots i.past{background:#B88A16}'+
+    '.li3-dots i.on{width:18px;height:18px;background:none;color:#F2C94C;display:grid}'+
+    '.li3-stats{display:grid;grid-template-columns:repeat(3,1fr);margin-top:22px;border-block:1px solid rgba(242,201,76,.35)}'+
+    '.li3-stats>div{padding:12px 4px}.li3-stats>div+div{border-inline-start:1px solid rgba(242,201,76,.22)}'+
+    '.li3-stats b{display:block;font:900 1.6rem/1.2 var(--display);color:#F7DE7A}.li3-stats span{font:700 .82rem var(--text);color:#D3C591}'+
+    '#lesson .li3 h3{margin:22px 0 4px;text-align:start;font:800 1.05rem var(--display);color:#F7DE7A}'+
+    '.li3-pts{list-style:none;margin:0;padding:0;text-align:start}'+
+    '.li3-pts li{display:flex;gap:12px;padding:12px 0;font:600 1rem/1.85 var(--text)}.li3-pts li+li{border-top:1px solid rgba(250,241,204,.1)}'+
+    '.li3-pts i{flex:none;color:#F2C94C;margin-top:8px;line-height:0}'+
+    '.li3-how{margin:16px 0 0;font:600 .85rem/1.8 var(--text);color:#B9C9A8}'+
+    '#lesson .lfoot.li3-foot{background:#0A2A1D;border-top:1px solid rgba(242,201,76,.25)}'+
+    '#lesson .li3-foot .btn{position:relative;overflow:hidden;min-height:58px;font-size:1.15rem}'+
+    '.li3-foot .btn::after{content:"";position:absolute;top:0;bottom:0;left:0;width:30%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.75),transparent);transform:translateX(-120%);animation:li3shine .9s ease-in-out 1.7s}'+
+    '@keyframes li3shine{to{transform:translateX(450%)}}'+
+    '@media (max-height:680px){.li3-gate{transform:scale(.82);margin:-18px auto -4px}}'+
+    '@media (prefers-reduced-motion:reduce){.li3-gate .d,.li3-rays,.li3-foot .btn::after{animation:none}}';
+    document.head.appendChild(st);
+  })();
   document.addEventListener('click',function(e){
     const b=e.target.closest('[data-lbegin]');if(!b||!L)return;
     L._intro=1;renderLesson();
