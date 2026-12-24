@@ -167,7 +167,7 @@
     }
 
     var n=form.querySelector('.gf-sum b'),go=form.querySelector('[data-act="gstart"]');
-    if(n)foot.appendChild(el('p','q57-sum','<b>'+esc(n.textContent)+'</b> '+T3(['سؤالا جاهزا','questions ready','questions prêtes'])+(S.best?' · '+T3(['أفضل نتيجة','Best','Record'])+' <b>'+N(S.best)+'</b>':'')));
+    if(n)foot.appendChild(el('p','q57-sum','<b>'+esc(n.textContent)+'</b> '+T3([(function(m){return m>=3&&m<=10?'أسئلة جاهزة':m>10?'سؤالا جاهزا':'سؤال جاهز'})((parseInt(n.textContent,10)||0)%100),'questions ready','questions prêtes'])+(S.best?' · '+T3(['أفضل نتيجة','Best','Record'])+' <b>'+N(S.best)+'</b>':'')));
     if(go){go.className='q57-go';go.textContent=g3(['ابدأ اللعب','Start','Commencer']);foot.appendChild(go)}
 
     sheet.appendChild(head);sheet.appendChild(body);sheet.appendChild(foot);
