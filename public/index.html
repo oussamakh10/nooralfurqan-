@@ -5025,7 +5025,7 @@ let tt=0;
 function toast(m){const t=$('#toast');t.textContent=m;t.hidden=false;clearTimeout(tt);tt=setTimeout(function(){t.hidden=true},3200)}
 
 /* ---------- الحسنات ---------- */
-function countLetters(t){let n=0;for(const ch of String(t)){const c=ch.codePointAt(0);if((c>=0x621&&c<=0x64A)||c===0x671)n++}return n}
+function countLetters(t){const s=String(t);let n=0;for(let i=0,L=s.length;i<L;i++){const c=s.charCodeAt(i);if((c>=0x621&&c<=0x64A)||c===0x671)n++}return n}
 function addHasanat(letters,quiet){
   const h=letters*10;if(!h)return 0;
   S.has.t+=h;S.has.d[today()]=(S.has.d[today()]||0)+h;save();renderTop();if(!quiet)floatPlus(h);
@@ -5103,7 +5103,7 @@ function renderNav(){
   $('#nav').innerHTML=main.map(function(t){
     return '<button data-go="'+t[0]+'" '+(t[0]===TAB?'aria-current="page"':'')+'><svg viewBox="0 0 24 24" aria-hidden="true">'+NAVI[t[0]]+'</svg><span>'+t[1]+'</span></button>';
   }).join('')+'<button data-go="more" aria-haspopup="dialog" '+(inMore?'aria-current="page"':'')+'><svg viewBox="0 0 24 24" aria-hidden="true">'+NAVI.more+'</svg><span>المزيد</span></button>';
-  try{const c=$('#nav [aria-current]');if(c&&c.scrollIntoView)c.scrollIntoView({block:'nearest',inline:'center'})}catch(e){}
+  requestAnimationFrame(function(){setTimeout(function(){try{const c=$('#nav [aria-current]');if(c&&c.scrollIntoView)c.scrollIntoView({block:'nearest',inline:'center'})}catch(e){}},0)});
 }
 let pageTimer=0;
 function openMore(){
@@ -8435,14 +8435,7 @@ S25:{sit:['تُذكر خطبة الوداع في المناهج لما تضمن�
   });
 })();
 /* انتقال ناعم بين الصفحات */
-(function(){
-  const _rp=renderPage;
-  renderPage=function(){
-    const r=_rp.apply(this,arguments),p=$('#page');
-    if(p){p.classList.remove('pgx');void p.offsetWidth;p.classList.add('pgx')}
-    return r;
-  };
-})();
+/* أُزيل صنف pgx: لم يبقَ له أي تنسيق، وكان يجبر المتصفح على إعادة حساب الصفحة عند كل رسم */
 
 /* ===== واجهة 3: جولة التعريف بالتطبيق، شاشة التحميل الداخلية، رابط الدعوة ===== */
 (function(){
@@ -10412,11 +10405,11 @@ function icoSvg(e){
   let tm=0;
   const _go=go;
   go=function(t){
-    const same=(t===TAB);
+    const same=(t===TAB),p=document.getElementById('page');
+    /* الصنف يُضاف قبل الرسم فتتحرك العناصر الجديدة دون إجبار المتصفح على إعادة حساب الصفحة */
+    if(!same&&p)p.classList.add('pgin');
     _go(t);
-    if(same)return;
-    const p=document.getElementById('page');if(!p)return;
-    p.classList.remove('pgin');void p.offsetWidth;p.classList.add('pgin');
+    if(same||!p)return;
     clearTimeout(tm);tm=setTimeout(function(){p.classList.remove('pgin')},700);
   };
 })();
@@ -13669,7 +13662,7 @@ window.NF_DOCS={"privacy.html": "<!doctype html><html lang=\"ar\" dir=\"rtl\"><h
     if(!ay)setTimeout(dlBox,0);
     filt();
     const cur=document.querySelector('.l3-t[aria-pressed="true"]'),g=document.getElementById('l3grid');
-    if(cur&&g&&!QS){const top=cur.offsetTop-g.offsetTop-g.clientHeight/2+cur.clientHeight/2;g.scrollTop=Math.max(0,top)}
+    if(cur&&g&&!QS)requestAnimationFrame(function(){const top=cur.offsetTop-g.offsetTop-g.clientHeight/2+cur.clientHeight/2;g.scrollTop=Math.max(0,top)})
     loadQ().then(function(){
       const c=Q.ch&&Q.ch[LS.s-1],m=document.getElementById('l3meta');
       if(c&&m)m.textContent=(c[1]==='م'?'سورة مكية':'سورة مدنية')+' · '+N(c[2])+' آية';
@@ -19258,10 +19251,11 @@ window.NF_DOCS={"privacy.html": "<!doctype html><html lang=\"ar\" dir=\"rtl\"><h
   }
   window.nfShopV3=function(A){
     try{
-      var y=window.scrollY||0;
       var el=document.getElementById('page');if(!el)return false;
+      /* قراءة موضع التمرير تجبر المتصفح على حساب الصفحة، فلا نقرؤه إلا عند إعادة رسم المتجر نفسه */
+      var y=el.querySelector('.s3')?(window.scrollY||0):0;
       el.innerHTML=build(A);
-      window.scrollTo(0,y);
+      if(y)window.scrollTo(0,y); /* عند y=0 لا حاجة، وتفادي حساب مكرر للصفحة */
       return true;
     }catch(e){return false}
   };
@@ -20202,7 +20196,7 @@ window.NF_DOCS={"privacy.html": "<!doctype html><html lang=\"ar\" dir=\"rtl\"><h
     anim(page.querySelector('.l3-play'),[{opacity:0,transform:'scale(.3)'},{opacity:1,transform:'none'}],{duration:460,delay:620,easing:POP});
     rise(page.querySelectorAll('.l3-pkh'),560,0);
     var g=page.querySelector('.l3-grid');
-    if(g){var top=g.scrollTop;rise([].filter.call(g.children,function(x){return x.offsetTop-g.offsetTop>=top-60}).slice(0,8),640,50)}
+    if(g)requestAnimationFrame(function(){var top=g.scrollTop;rise([].filter.call(g.children,function(x){return x.offsetTop-g.offsetTop>=top-60}).slice(0,8),640,50)})
   }
   function scan(){
     var sec=page.querySelector('.l3'),root=document.documentElement,was=root.classList.contains('lp54');

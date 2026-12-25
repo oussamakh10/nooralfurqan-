@@ -60,10 +60,11 @@
   }
   window.nfShopV3=function(A){
     try{
-      var y=window.scrollY||0;
       var el=document.getElementById('page');if(!el)return false;
+      /* قراءة موضع التمرير تجبر المتصفح على حساب الصفحة، فلا نقرؤه إلا عند إعادة رسم المتجر نفسه */
+      var y=el.querySelector('.s3')?(window.scrollY||0):0;
       el.innerHTML=build(A);
-      window.scrollTo(0,y);
+      if(y)window.scrollTo(0,y); /* عند y=0 لا حاجة، وتفادي حساب مكرر للصفحة */
       return true;
     }catch(e){return false}
   };

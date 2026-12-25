@@ -77,7 +77,7 @@
     if(!ay)setTimeout(dlBox,0);
     filt();
     const cur=document.querySelector('.l3-t[aria-pressed="true"]'),g=document.getElementById('l3grid');
-    if(cur&&g&&!QS){const top=cur.offsetTop-g.offsetTop-g.clientHeight/2+cur.clientHeight/2;g.scrollTop=Math.max(0,top)}
+    if(cur&&g&&!QS)requestAnimationFrame(function(){const top=cur.offsetTop-g.offsetTop-g.clientHeight/2+cur.clientHeight/2;g.scrollTop=Math.max(0,top)})
     loadQ().then(function(){
       const c=Q.ch&&Q.ch[LS.s-1],m=document.getElementById('l3meta');
       if(c&&m)m.textContent=(c[1]==='م'?'سورة مكية':'سورة مدنية')+' · '+N(c[2])+' آية';

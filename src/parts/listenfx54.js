@@ -108,7 +108,7 @@
     anim(page.querySelector('.l3-play'),[{opacity:0,transform:'scale(.3)'},{opacity:1,transform:'none'}],{duration:460,delay:620,easing:POP});
     rise(page.querySelectorAll('.l3-pkh'),560,0);
     var g=page.querySelector('.l3-grid');
-    if(g){var top=g.scrollTop;rise([].filter.call(g.children,function(x){return x.offsetTop-g.offsetTop>=top-60}).slice(0,8),640,50)}
+    if(g)requestAnimationFrame(function(){var top=g.scrollTop;rise([].filter.call(g.children,function(x){return x.offsetTop-g.offsetTop>=top-60}).slice(0,8),640,50)})
   }
   function scan(){
     var sec=page.querySelector('.l3'),root=document.documentElement,was=root.classList.contains('lp54');

@@ -64,7 +64,7 @@ let tt=0;
 function toast(m){const t=$('#toast');t.textContent=m;t.hidden=false;clearTimeout(tt);tt=setTimeout(function(){t.hidden=true},3200)}
 
 /* ---------- الحسنات ---------- */
-function countLetters(t){let n=0;for(const ch of String(t)){const c=ch.codePointAt(0);if((c>=0x621&&c<=0x64A)||c===0x671)n++}return n}
+function countLetters(t){const s=String(t);let n=0;for(let i=0,L=s.length;i<L;i++){const c=s.charCodeAt(i);if((c>=0x621&&c<=0x64A)||c===0x671)n++}return n}
 function addHasanat(letters,quiet){
   const h=letters*10;if(!h)return 0;
   S.has.t+=h;S.has.d[today()]=(S.has.d[today()]||0)+h;save();renderTop();if(!quiet)floatPlus(h);
@@ -142,7 +142,7 @@ function renderNav(){
   $('#nav').innerHTML=main.map(function(t){
     return '<button data-go="'+t[0]+'" '+(t[0]===TAB?'aria-current="page"':'')+'><svg viewBox="0 0 24 24" aria-hidden="true">'+NAVI[t[0]]+'</svg><span>'+t[1]+'</span></button>';
   }).join('')+'<button data-go="more" aria-haspopup="dialog" '+(inMore?'aria-current="page"':'')+'><svg viewBox="0 0 24 24" aria-hidden="true">'+NAVI.more+'</svg><span>المزيد</span></button>';
-  try{const c=$('#nav [aria-current]');if(c&&c.scrollIntoView)c.scrollIntoView({block:'nearest',inline:'center'})}catch(e){}
+  requestAnimationFrame(function(){setTimeout(function(){try{const c=$('#nav [aria-current]');if(c&&c.scrollIntoView)c.scrollIntoView({block:'nearest',inline:'center'})}catch(e){}},0)});
 }
 let pageTimer=0;
 function openMore(){
