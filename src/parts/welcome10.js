@@ -201,8 +201,8 @@
     }else if(s==='build'){
       title=tt(['نبني مسارك','Building your path','Construction de votre parcours']);
       var steps=[tt(['نقرأ هدفك ومستواك','Reading your goal and level','Lecture de votre objectif et niveau']),tt(['نرتّب الدروس على وقتك','Fitting lessons to your time','Organisation des leçons selon votre temps']),tt(['نجهّز مراجعتك وسلسلتك','Preparing your review and streak','Préparation de la révision et de la série'])];
-      body='<ul class="w2-build">'+steps.map(function(x,i){return '<li style="--d:'+(.5+i*.75)+'s"><span class="w2-bk"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span>'+esc(x)+'</span></li>'}).join('')+'</ul>';
-      BT=setTimeout(function(){if(W.step==='build')go('end')},rm()?900:3200);
+      body='<ul class="w2-build">'+steps.map(function(x,i){return '<li style="--d:'+(.2+i*.4)+'s"><span class="w2-bk"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span>'+esc(x)+'</span></li>'}).join('')+'</ul>';
+      BT=setTimeout(function(){if(W.step==='build')go('end')},rm()?700:1800);
     }else if(s==='end'){
       title=tt(['خطتك الأولى','Your first plan','Votre premier plan']);
       body=summaryRows()+(W.a.goal==='khatma'||W.a.goal==='hifz'?'':'<div class="w2-est end"><b>'+esc(tt(['الوجهة','Destination','Destination']))+'</b><span>'+esc(tt(['منهج كامل من '+lessons()+' درسًا، تنهيه في '+est(W.a.mins||10)+'.','A full path of '+lessons()+' lessons, finished in '+est(W.a.mins||10)+'.','Un parcours de '+lessons()+' leçons, terminé en '+est(W.a.mins||10)+'.']))+'</span></div>')+
