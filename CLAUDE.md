@@ -1,13 +1,13 @@
 # نور الفرقان — تعليمات للمتابعة
 
 موقع إسلامي تعليمي على طريقة دولينجو، RTL عربي، ملف HTML واحد مبني من `src/parts/`.
-- البناء: `./build.sh` ينتج `public/index.html`. لا تعدّل index.html مباشرة.
+- البناء: `./build.sh` ينتج `public/index.html` من `src/parts/`. لا تعدّل index.html مباشرة (CI يرفض أي اختلاف: `python3 tools/check_sync.py`).
 - ملفات البيانات: `public/quran.json` و`muy.json` (الميسر) و`jal.json` (الجلالين) و`en.json` (Pickthall).
 - المنشئ: «خلوفي أسامة». الأرقام لاتينية (0-9) والنص عربي.
-- ترتيب دمج الملفات في build.sh مهم.
+- ترتيب دمج الملفات مهم وهو في `src/parts/order.txt`.
 - الهدهد: `src/parts/hoopoe.js` يحوي الشكل الجديد (hoopoeNew) والقديم (hoopoeOld)؛ المستخدم يبدّل من الإعدادات (`S.hpv`).
   الشكل القديم محفوظ أيضًا في `archive/hoopoe_old_owl.js`.
-- المحتوى: 45 وحدة، 218 درسًا، نحو 1813 سؤالًا (`lessons*.js`, `new_*.js` (A-G)). صيغة السؤال: `{q,c,w:[3],n}` أو `{t:'ord',q,items,n}`.
+- المحتوى: 45 وحدة، 218 درسًا، نحو 1813 سؤالًا (`lessons*.js`, `new_*.js` (A-H)). صيغة السؤال: `{q,c,w:[3],n}` أو `{t:'ord',q,items,n}`.
 - المنصة السابقة (claude.ai Artifact) كانت توفر `claude.use("db"|"user"|"room"|"sample"|"downloads")`؛ في الاستضافة الحقيقية
   يجب استبدالها بـ Firebase (Auth بجوجل، Firestore للتقدم/المتصدرين، FCM للتنبيهات) — الكود يتعامل معها بحيث تكون `null` عند الغياب.
 - قبل الإطلاق العام: مراجعة شرعية للمحتوى، وخصوصية الأطفال (13)، وحقوق مصادر الصوت.

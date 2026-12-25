@@ -49,7 +49,7 @@
 1. افتح `assetlinks.json` الذي نزّلته وانسخ بصمة SHA-256 منه.
 2. افتح في مشروعك الملف `pwa/assetlinks.json` وضع البصمة مكان `ضع_بصمة_SHA256_من_PWABuilder_هنا`.
 3. عند رفع الـ AAB في Play Console (مع Play App Signing) ستجد بصمة ثانية في **App integrity ← App signing key certificate**؛ ضعها مكان السطر الثاني.
-4. أعد بناء الحزمة (`bash mkdeploy.sh`) وارفعها إلى Netlify.
+4. أعد البناء (`./build.sh`) ثم انشر مجلد `public` على Netlify.
 5. تحقق أن الرابط يعمل: `https://nooralfurqan.netlify.app/.well-known/assetlinks.json`
 6. إن ظهر شريط المتصفح أعلى التطبيق فالبصمة غير مطابقة.
 

@@ -1,3 +1,4 @@
+/* ===== shop46: */
 /* 46: مظهر المتجر أبسط وأرقى */
 (function(){
   if(window.__nfS46)return;window.__nfS46=1;
