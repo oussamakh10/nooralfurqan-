@@ -362,7 +362,7 @@
     const p=t.closest('button[data-pal]');
     if(p){const v=p.getAttribute('data-pal');if(v!=='green'&&!owned('pal:'+v)){e.stopImmediatePropagation();e.preventDefault();toast('اشترِ هذا اللون من المتجر');return}}
     const s=t.closest('button[data-spv]');
-    if(s){const v=s.getAttribute('data-spv');if(v!=='b'&&!owned('spv:'+v)){e.stopImmediatePropagation();e.preventDefault();toast('اشترِ هذه الشاشة من المتجر');return}}
+    if(s){const v=s.getAttribute('data-spv');if(v!=='b'&&v!=='m'&&!owned('spv:'+v)){e.stopImmediatePropagation();e.preventDefault();toast('اشترِ هذه الشاشة من المتجر');return}}
     const h=t.closest('button[data-xhat]');
     if(h){const v=h.getAttribute('data-xhat');if(v&&!owned('hat:'+v)){e.stopImmediatePropagation();e.preventDefault();toast('اشترِ هذا الإكسسوار من المتجر');return}}
     const u=t.closest('button[data-undo]');if(u){e.stopImmediatePropagation();const f=UNDO;UNDO=null;clearTimeout(undoT);const bx=document.getElementById('buyundo');if(bx)bx.hidden=true;if(f)f();return}

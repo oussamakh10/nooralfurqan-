@@ -29,11 +29,43 @@
     d.innerHTML=tile+'<div class="dcray"></div><div class="dcpt">'+pr+'</div><div class="dcc"><div class="dch">'+hoopoe('happy',112)+'</div><div class="dcb">'+book+'</div><div class="dct"><span>نور الفرقان</span></div><div class="dcl"><b></b><em>✦</em><b></b></div><p class="dcv">﴿وَقُل رَّبِّ زِدْنِي عِلْمًا﴾</p><div class="dcs">'+slogan()+'</div></div><div class="dcdots"><i></i><i></i><i></i></div>';
     return 5600;
   }
+  /* m = المحراب: الافتراضية، بنفس لغة التطبيق (ليل أخضر وذهب) */
+  function buildM(d){
+    let st='';for(let i=0;i<22;i++){const z=3+(i%4)*2;st+='<i style="left:'+((i*41+7)%97)+'%;top:'+((i*29+5)%94)+'%;width:'+z+'px;height:'+z+'px;opacity:'+(0.18+(i%5)*0.09).toFixed(2)+'"></i>'}
+    const arch='<svg class="spm-a" viewBox="0 0 220 250" aria-hidden="true"><path d="M8 244V112C8 62 62 46 110 6c48 40 102 56 102 106v132z" fill="#123A48" stroke="#E9C25A" stroke-width="3"/><path d="M20 236V114c0-40 46-54 90-90 44 36 90 50 90 90v122z" fill="none" stroke="#E9C25A" stroke-width="1.2" opacity=".5"/><path d="M0 244h220" stroke="#E9C25A" stroke-width="4" stroke-linecap="round"/></svg>';
+    d.className='vm';
+    d.innerHTML='<div class="spm-st">'+st+'</div><div class="spm-c"><div class="spm-n">'+arch+'<b class="spm-mn"></b><div class="spm-h">'+hoopoe('happy',116)+'</div></div>'+
+      '<h1>نور الفرقان</h1><p class="spm-v">﴿وَقُل رَّبِّ زِدْنِي عِلْمًا﴾</p><small>'+slogan()+'</small><div class="spm-bar"><b></b></div></div>';
+    return 3000;
+  }
+  (function(){
+    const star=(function(){const o=[];for(let i=0;i<16;i++){const r=i%2?38.3:50,a=i*Math.PI/8;o.push((50+r*Math.sin(a)).toFixed(1)+'% '+(50-r*Math.cos(a)).toFixed(1)+'%')}return 'polygon('+o.join(',')+')'})();
+    const el=document.createElement('style');
+    el.textContent=
+     '#splash.vm{background:radial-gradient(90% 50% at 50% 38%,rgba(242,201,76,.18),transparent 70%),repeating-linear-gradient(45deg,transparent 0 26px,rgba(242,201,76,.05) 26px 27px),repeating-linear-gradient(-45deg,transparent 0 26px,rgba(242,201,76,.05) 26px 27px),#081F16;transition:opacity .55s ease,transform .55s ease}'+
+     '#splash .spm-st i{position:absolute;background:#FFF3C4;clip-path:'+star+'}'+
+     '#splash .spm-c{position:relative;display:grid;justify-items:center;padding:0 20px}'+
+     '#splash .spm-n{position:relative;width:min(58vw,230px,34vh);aspect-ratio:220/250;animation:spmA .7s cubic-bezier(.2,.8,.2,1) both}'+
+     '#splash .spm-a{display:block;width:100%;height:100%}'+
+     '#splash .spm-mn{position:absolute;top:30%;right:22%;width:22px;height:22px;border-radius:50%;box-shadow:-6px 4px 0 0 #F7DE7A;animation:spmF .6s .55s both}'+
+     '#splash .spm-h{position:absolute;left:0;right:0;bottom:4%;display:flex;justify-content:center;animation:spmH .6s .25s cubic-bezier(.2,1.4,.4,1) both}'+
+     '#splash .spm-h svg{width:auto;height:auto;max-width:56%;filter:drop-shadow(0 8px 10px rgba(0,0,0,.35))}'+
+     '#splash.vm h1{margin:14px 0 0;font-size:2.4rem;line-height:1.35;color:#F7DE7A;opacity:1;animation:spmU .55s .45s cubic-bezier(.2,.8,.2,1) both}'+
+     '#splash .spm-v{margin:4px 0 6px;font:400 1.3rem/1.9 var(--quran,serif);color:#FAF1CC;animation:spmU .55s .65s both}'+
+     '#splash.vm small{opacity:1;color:#B9C9A8;animation:spmU .55s .8s both}'+
+     '#splash .spm-bar{margin-top:22px;width:150px;height:4px;border-radius:4px;background:rgba(242,201,76,.18);overflow:hidden}'+
+     '#splash .spm-bar b{display:block;height:100%;background:linear-gradient(90deg,#FFF1BC,#EBC555);transform-origin:right;animation:spmB 2.7s .2s cubic-bezier(.3,0,.3,1) both}'+
+     'html[dir=ltr] #splash .spm-bar b{transform-origin:left}'+
+     '@keyframes spmA{from{opacity:0;transform:translateY(14px) scale(.92)}}@keyframes spmH{from{opacity:0;transform:translateY(26px) scale(.7)}}@keyframes spmU{from{opacity:0;transform:translateY(12px)}}@keyframes spmF{from{opacity:0}}@keyframes spmB{from{transform:scaleX(0)}}'+
+     '#splash.vm.quick *{animation-delay:0s!important;animation-duration:.5s!important}#splash.vm.quick .spm-bar b{animation-duration:1.3s!important}'+
+     '@media(prefers-reduced-motion:reduce){#splash.vm *{animation:none!important}}';
+    document.head.appendChild(el);
+  })();
   window.showSplash=function(kind){
     try{
       const old=document.getElementById('splash');if(old)old.remove();
       const d=document.createElement('div');d.id='splash';
-      let ms=(kind==='a'?buildA:kind==='c'?buildC:buildB)(d);
+      let ms=(kind==='a'?buildA:kind==='c'?buildC:kind==='b'?buildB:buildM)(d);
       /* الزائر العائد أو من يفضّل تقليل الحركة: شاشة قصيرة */
       let seen=false,reduce=false;try{seen=!!localStorage.getItem('nf-seen');localStorage.setItem('nf-seen','1')}catch(e){}
       try{reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){}
@@ -43,11 +75,11 @@
       d.addEventListener('click',end);setTimeout(end,ms);
     }catch(e){}
   };
-  try{if(!sessionStorage.getItem('nfsp')){sessionStorage.setItem('nfsp','1');showSplash(S.spv||'b')}}catch(e){}
+  try{if(!sessionStorage.getItem('nfsp')){sessionStorage.setItem('nfsp','1');showSplash(S.spv||'m')}}catch(e){}
   const es=extraSettings;
   extraSettings=function(){
-    const k=S.spv||'b';
-    return es()+'<div class="setrow"><span>'+esc(g3(['شاشة الدخول','Intro screen','Écran d’accueil']))+'</span><span class="opts2"><button class="tag" data-spv="b" aria-pressed="'+(k==='b')+'">'+esc(g3(['الفجر','Dawn','Aube']))+'</button><button class="tag" data-spv="a" aria-pressed="'+(k==='a')+'">'+esc(g3(['الزخرفية','Ornate','Ornée']))+'</button><button class="tag" data-spv="c" aria-pressed="'+(k==='c')+'">'+esc(g3(['المصحف','Mushaf','Mushaf']))+'</button></span></div>';
+    const k=S.spv||'m';
+    return es()+'<div class="setrow"><span>'+esc(g3(['شاشة الدخول','Intro screen','Écran d’accueil']))+'</span><span class="opts2"><button class="tag" data-spv="m" aria-pressed="'+(k==='m')+'">'+esc(g3(['المحراب','Mihrab','Mihrab']))+'</button><button class="tag" data-spv="b" aria-pressed="'+(k==='b')+'">'+esc(g3(['الفجر','Dawn','Aube']))+'</button><button class="tag" data-spv="a" aria-pressed="'+(k==='a')+'">'+esc(g3(['الزخرفية','Ornate','Ornée']))+'</button><button class="tag" data-spv="c" aria-pressed="'+(k==='c')+'">'+esc(g3(['المصحف','Mushaf','Mushaf']))+'</button></span></div>';
   };
   document.addEventListener('click',function(e){
     const b=e.target.closest&&e.target.closest('[data-spv]');if(!b)return;
