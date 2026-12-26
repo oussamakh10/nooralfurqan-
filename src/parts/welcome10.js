@@ -1,9 +1,9 @@
-/* رحلة البداية (الإصدار الثاني): فجر فوق المحراب. هدف ← أرقام حقيقية ← مستوى ← وقت ← تعارف ← تذكير ← بناء المسار ← خطة جاهزة ← أول درس */
+/* رحلة البداية (الإصدار الثاني): فجر فوق المحراب. تعارف ← هدف ← مستوى (أو 3 أسئلة متدرجة) ← وقت ← بناء المسار ← خطة جاهزة ← أول درس. للأقل من 13 كلام وأسئلة خاصة */
 (function(){
   function tt(a){try{return g3(a)}catch(e){return a[0]}}
-  var SEQ=['hi','goal','facts','lvl','mins','who','parent','rem','build','end'];
+  var SEQ=['hi','who','parent','goal','lvl','mins','build','end'];
   var EDIT=['who','goal','lvl','mins'];
-  var PROG=['goal','lvl','mins','who','rem'];
+  var PROG=['who','goal','lvl','mins'];
   var W={step:'hi',a:{},edit:false,hist:[]};
   var BT=0,FIRST=true;
   function rm(){try{return !!S.rm||matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){return false}}
@@ -36,7 +36,7 @@
   OI['i-user']='<svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="8" r="4.2" fill="currentColor" opacity=".28"/><circle cx="12" cy="8" r="4.2" stroke="currentColor" stroke-width="1.8"/><path d="M4.5 20c.6-3.7 3.7-5.8 7.5-5.8s6.9 2.1 7.5 5.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>';
   function grTxt(n){n=String(n||'').trim();return n?esc(tt(['أهلًا بك يا ','Welcome, ','Bienvenue, '])+n):esc(tt(['كيف نناديك؟','What should we call you?','Comment vous appeler ?']))}
   function ico(n){return OI[n]||(function(){try{return icoSvg(n)}catch(e){return ''}})()}
-  function icoOf(step,v){var o=Q[step].o.filter(function(x){return String(x[0])===String(v)})[0];return o?o[1]:''}
+  function icoOf(step,v){var o=QQ(step).o.filter(function(x){return String(x[0])===String(v)})[0];return o?o[1]:''}
   function isNew(){return !(S.prof&&S.prof.done)&&!S.welcomed}
   function running(){return !!document.getElementById('wl')}
   function nm(){return (W.a.name||'').trim()}
@@ -55,36 +55,62 @@
       o:[['b','i-seed',['مبتدئ','Beginner','Débutant'],['أبدأ من الصفر','Starting from zero','Je pars de zéro'],'a'],
          ['m','i-sapling',['متوسط','Intermediate','Intermédiaire'],['أعرف الأساسيات','I know the basics','Je connais les bases'],'b'],
          ['a','i-tree',['متقدم','Advanced','Avancé'],['أريد التعمّق','I want to go deeper','Je veux approfondir'],'c'],
-         ['test','i-compass',['لا أدري، اختبرني','Not sure, test me','Je ne sais pas, testez-moi'],['سؤالان سريعان بلا درجات','Two quick questions, no scores','Deux questions rapides, sans note'],'d']]},
+         ['test','i-compass',['لا أدري، اختبرني','Not sure, test me','Je ne sais pas, testez-moi'],['3 أسئلة تتدرّج في الصعوبة','3 questions, easy to hard','3 questions, de plus en plus difficiles'],'d']]},
     mins:{h:['كم دقيقة تناسبك كل يوم؟','How many minutes a day suit you?','Combien de minutes par jour ?'],
       say:['القليل الدائم خير من الكثير المنقطع.','A little, steadily, beats a lot, rarely.','Peu mais régulier vaut mieux que beaucoup, rarement.'],
       o:[[5,'i-pie5',['5','5','5'],['بداية خفيفة','Light start','Début léger'],'a'],
          [10,'i-pie10',['10','10','10'],['إيقاع مريح','Comfortable','Confortable'],'b'],
          [20,'i-pie20',['20','20','20'],['تقدّم أسرع','Faster','Plus rapide'],'c'],
-         [30,'i-pie30',['30+','30+','30+'],['للمتفرّغ','Dedicated','Motivé'],'d']]},
-    rem:{h:['متى أذكّرك بلطف؟','When shall I give you a gentle nudge?','Quand vous rappeler, en douceur ?'],
-      say:['التذكير يحفظ سلسلتك، ومعه هديتي: درعٌ يحميها ليلةً واحدة.','A reminder protects your streak, plus my gift: a shield that guards it for one night.','Un rappel protège votre série, et mon cadeau : un bouclier pour une nuit.'],
-      o:[['07:00','i-sunrise',['صباحًا · 7:00','Morning · 7:00','Matin · 7h00'],['ابدأ يومك بنور','Start the day with light','Commencez dans la lumière'],'a'],
-         ['13:00','i-sun',['ظهرًا · 1:00','Noon · 1:00 pm','Midi · 13h00'],['استراحة قصيرة','A short break','Une courte pause'],'b'],
-         ['17:00','i-sunset',['بعد العصر · 5:00','Afternoon · 5:00 pm','Après-midi · 17h00'],['قبل المغرب','Before sunset','Avant le coucher du soleil'],'c'],
-         ['20:00','i-moon',['مساءً · 8:00','Evening · 8:00 pm','Soir · 20h00'],['ختام اليوم','End of the day','Fin de journée'],'d'],
-         ['none','i-bellx',['لا تذكير','No reminder','Pas de rappel'],['يمكنك تفعيله لاحقًا','Turn it on later in Settings','À activer plus tard'],'e']]}
+         [30,'i-pie30',['30+','30+','30+'],['للمتفرّغ','Dedicated','Motivé'],'d']]}
   };
-  var TRY=[
+  /* مسار الطفل (أقل من 13): كلام أبسط بالمفاتيح والأيقونات نفسها */
+  function isKid(){var a=+W.a.age||0;return a>0&&a<13}
+  function kopt(step,list){return Q[step].o.map(function(o,i){return [o[0],o[1],list[i][0],list[i][1],o[4]]})}
+  var KQ={
+    goal:{h:['ماذا تحب أن تتعلّم؟','What would you like to learn?','Qu’aimeriez-vous apprendre ?'],
+      say:['اختر ما تحبه، ويمكنك تغييره متى شئت.','Pick what you like. You can change it any time.','Choisissez ce que vous aimez. Vous pourrez changer.'],
+      o:kopt('goal',[[['ديني وصلاتي','My faith and prayer','Ma religion et la prière'],['قصص ودروس قصيرة','Short stories and lessons','Histoires et petites leçons']],
+        [['أقرأ القرآن','Read the Qur’an','Lire le Coran'],['قليلًا كل يوم','A little every day','Un peu chaque jour']],
+        [['أحفظ السور','Memorise surahs','Apprendre des sourates'],['نكرّرها معًا','We repeat them together','On les répète ensemble']],
+        [['أراجع ما تعلّمت','Review what I learned','Réviser ce que je sais'],['أسئلة ممتعة','Fun questions','Des questions amusantes']],
+        [['كل شيء','Everything','Tout'],['قليل من كل شيء','A bit of each','Un peu de tout']]])},
+    lvl:{h:['ماذا تعرف عن دينك؟','What do you know about your faith?','Que savez-vous de votre religion ?'],
+      say:['لا بأس إن كنت في البداية، كلنا بدأنا من هنا.','It is fine to be just starting, we all began there.','C’est très bien de débuter, tout le monde commence là.'],
+      o:kopt('lvl',[[['أنا في البداية','I am just starting','Je débute'],['سنبدأ معًا','We start together','On commence ensemble']],
+        [['أعرف قليلًا','I know a little','Je sais un peu'],['مثل الوضوء والصلاة','Like wudu and prayer','Comme les ablutions et la prière']],
+        [['أعرف كثيرًا','I know a lot','Je sais beaucoup'],['أحب التحدي','I like a challenge','J’aime les défis']],
+        [['العب معي لنعرف','Play with me to find out','Jouons pour le découvrir'],['3 أسئلة بلا درجات','3 questions, no grades','3 questions, sans note']]])},
+    mins:{h:['كم دقيقة تلعب معي كل يوم؟','How many minutes will you play with me each day?','Combien de minutes jouez-vous avec moi chaque jour ?'],
+      say:['دقائق قليلة كل يوم تكفي.','A few minutes a day is enough.','Quelques minutes par jour suffisent.'],
+      o:Q.mins.o}
+  };
+  function QQ(step){return (isKid()&&KQ[step])||Q[step]}
+
+  /* اختبار من 3 أسئلة: سهل ثم متوسط ثم صعب */
+  var TRY_A=[
     {q:['كم عدد أركان الإسلام؟','How many pillars does Islam have?','Combien de piliers compte l’islam ?'],o:[['3','3','3'],['4','4','4'],['5','5','5'],['6','6','6']],c:2},
-    {q:['ما اسم أول سورة في ترتيب المصحف؟','Which surah comes first in the Mushaf?','Quelle est la première sourate du Coran ?'],o:[['الفاتحة','Al-Fatiha','Al-Fâtiha'],['البقرة','Al-Baqarah','Al-Baqara'],['الإخلاص','Al-Ikhlas','Al-Ikhlâs'],['الناس','An-Nas','An-Nâs']],c:0}
+    {q:['كم عدد أركان الإيمان؟','How many pillars does faith (iman) have?','Combien de piliers compte la foi ?'],o:[['5','5','5'],['6','6','6'],['7','7','7'],['8','8','8']],c:1},
+    {q:['في أي سنة هجرية كانت غزوة بدر؟','In which Hijri year was the Battle of Badr?','En quelle année de l’Hégire eut lieu la bataille de Badr ?'],o:[['السنة 2','2 AH','An 2'],['السنة 3','3 AH','An 3'],['السنة 5','5 AH','An 5'],['السنة 8','8 AH','An 8']],c:0}
   ];
-  function tState(){return W.t||(W.t={i:0,ok:0,sel:null,done:false})}
+  var TRY_K=[
+    {q:['كم صلاة نصلّيها في اليوم؟','How many prayers do we pray each day?','Combien de prières faisons-nous par jour ?'],o:[['3','3','3'],['4','4','4'],['5','5','5'],['6','6','6']],c:2},
+    {q:['ماذا نقول قبل الأكل؟','What do we say before eating?','Que dit-on avant de manger ?'],o:[['بسم الله','Bismillah','Bismillah'],['الحمد لله','Alhamdulillah','Al-hamdoulillah'],['سبحان الله','Subhan Allah','Soubhan Allah'],['الله أكبر','Allahu akbar','Allahou akbar']],c:0},
+    {q:['أي صلاة نصلّيها عند غروب الشمس؟','Which prayer do we pray at sunset?','Quelle prière fait-on au coucher du soleil ?'],o:[['الظهر','Dhuhr','Dhouhr'],['المغرب','Maghrib','Maghrib'],['العصر','Asr','Asr'],['الفجر','Fajr','Fajr']],c:1}
+  ];
+  function tq(){return isKid()?TRY_K:TRY_A}
+  /* درس البداية بحسب عدد الإجابات الصحيحة المتتالية من الأسهل */
+  function startFor(n){return (isKid()?['a1','a1','b1','A13']:['a1','b1','A13','e1'])[n]}
+  function unitOf(id){try{var l=ALL.filter(function(z){return z.id===id})[0];return l?l.unit:0}catch(e){return 0}}
+  function unitName(id){var i=unitOf(id);return tt(['الوحدة ','Unit ','Unité '])+N(i+1)+': '+T(DATA[i].title)}
+  function tState(){return W.t||(W.t={i:0,ok:0,streak:0,sel:null,done:false,res:false})}
 
   /* ---------- حسابات ---------- */
-  function lessons(){try{return ALL.length}catch(e){return 183}}
-  function units(){try{return new Set(ALL.map(function(l){return l.unit})).size}catch(e){return 31}}
-  function qcount(){try{return ALL.reduce(function(a,l){return a+((l.qs||[]).length)},0)}catch(e){return 1594}}
+  function lessons(){try{return ALL.length}catch(e){return 218}}
   function est(m){
     var d=Math.ceil(lessons()*3/(+m||10));
     if(d<=45)return tt(['نحو '+d+' يومًا','about '+d+' days','environ '+d+' jours']);
     var mo=Math.round(d/30);
-    return tt(['نحو '+mo+' أشهر','about '+mo+' months','environ '+mo+' mois']);
+    return tt([mo===1?'نحو شهر':mo===2?'نحو شهرين':'نحو '+mo+' أشهر','about '+mo+' months','environ '+mo+' mois']);
   }
   function estHtml(){
     var m=W.a.mins,g=W.a.goal;if(!m)return '<p class="w2-hint">'+esc(tt(['اختر وقتًا لأريك كم يلزمك.','Pick a time and I’ll show how long it takes.','Choisissez un temps et je vous montre la durée.']))+'</p>';
@@ -94,19 +120,13 @@
       :tt(['تُنهي منهج الدروس كله في '+est(m)+' تقريبًا.','You can finish the whole lesson path in '+est(m)+'.','Vous terminez tout le parcours en '+est(m)+'.']);
     return '<div class="w2-est"><b>'+esc(l1)+'</b><span>'+esc(l2)+'</span></div>';
   }
-  function pvHtml(){
-    var r=W.a.rem;if(!r||r==='none')return '';
-    var o=Q.rem.o.filter(function(x){return x[0]===r})[0],tm=o?tt(o[2]).split('·')[1]||r:r;
-    return '<div class="w2-pv" aria-hidden="true"><i>'+ico('i-bell')+'</i><div><b>'+esc(tt(['نور الفرقان','Nur al-Furqan','Nûr al-Furqân']))+' <em>'+esc(tm.trim())+'</em></b><span>'+esc(tt(['حان موعد درسك. دقائق قليلة تكفي.','Time for your lesson. A few minutes is enough.','C’est l’heure de votre leçon. Quelques minutes suffisent.']))+'</span></div></div>';
-  }
-
   /* ---------- رسم ---------- */
   function langs(){
     return '<div class="w2-lang" role="group" aria-label="Language">'+[['ar','ع'],['en','EN'],['fr','FR']].map(function(x){
       return '<button class="w2-l'+(LANG===x[0]?' on':'')+'" data-wl-lang="'+x[0]+'" aria-pressed="'+(LANG===x[0])+'" aria-label="'+({ar:'العربية',en:'English',fr:'Français'})[x[0]]+'">'+x[1]+'</button>'}).join('')+'</div>';
   }
   function topRow(){
-    var qi=PROG.indexOf(W.step===('try')?'lvl':W.step===('facts')?'goal':W.step),h='<div class="w2-top">';
+    var qi=PROG.indexOf(W.step==='try'?'lvl':W.step),h='<div class="w2-top">';
     h+=(W.hist.length&&W.step!=='hi'?'<button class="w2-back" data-wl="back" aria-label="'+esc(tt(['رجوع','Back','Retour']))+'"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>':'<span class="w2-back ph"></span>');
     if(W.edit&&qi<0)qi=-1;
     var segs=PROG.map(function(_,i){return '<i class="'+(i<qi?'d':i===qi?'c':'')+'"></i>'}).join('');
@@ -121,63 +141,73 @@
       (line?'<div class="w2-bub" aria-live="polite" id="wlsay">'+esc(line)+'</div>':'')+'</div>';
   }
   function optRows(step){
-    return '<div class="w2-opts" role="radiogroup">'+Q[step].o.map(function(o){
+    return '<div class="w2-opts" role="radiogroup">'+QQ(step).o.map(function(o){
       var on=String(W.a[step])===String(o[0]);
       return '<button class="w2-o t-'+o[4]+(on?' on':'')+'" role="radio" aria-checked="'+on+'" data-wl-opt="'+o[0]+'"><span class="w2-oi">'+ico(o[1])+'</span><span class="w2-ot"><b>'+esc(tt(o[2]))+'</b><small>'+esc(tt(o[3]))+'</small></span><span class="w2-ck" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></button>'}).join('')+'</div>';
   }
   function minsGrid(){
-    return '<div class="w2-mgrid" role="radiogroup">'+Q.mins.o.map(function(o){
+    return '<div class="w2-mgrid" role="radiogroup">'+QQ('mins').o.map(function(o){
       var on=String(W.a.mins)===String(o[0]);
       return '<button class="w2-m t-'+o[4]+(on?' on':'')+'" role="radio" aria-checked="'+on+'" data-wl-opt="'+o[0]+'">'+ico(o[1])+'<b>'+esc(tt(o[2]))+'</b><span>'+esc(tt(['دقيقة','min','min']))+'</span><small>'+esc(tt(o[3]))+'</small></button>'}).join('')+'</div><div id="w2est" aria-live="polite">'+estHtml()+'</div>';
   }
   function tBody(){
-    var t=tState(),q=TRY[t.i],L=LANG==='ar'?['أ','ب','ج','د']:['A','B','C','D'];
-    var dots='<div class="w2-qd" aria-hidden="true">'+TRY.map(function(_,i){return '<i class="'+(i<t.i?'d':i===t.i?'c':'')+'"></i>'}).join('')+'</div>';
+    var t=tState(),T3=tq(),q=T3[t.i],L=LANG==='ar'?['أ','ب','ج','د']:['A','B','C','D'];
+    if(t.res){var id=W.a.startL,i=unitOf(id);
+      return '<div class="w2-sum"><div class="w2-sr"><span class="w2-oi">'+ico('i-compass')+'</span><span class="w2-ot"><small>'+esc(tt(['ستبدأ من','You will start at','Vous commencez à']))+'</small><b>'+esc(unitName(id))+'</b></span></div></div>'+
+        (i>0?'<p class="w2-note">'+esc(tt(['وما قبلها مفتوح لك، تعود إليه متى شئت.','Earlier units stay open, go back whenever you like.','Les unités précédentes restent ouvertes.']))+'</p>':'');
+    }
+    var dots='<div class="w2-qd" aria-hidden="true">'+T3.map(function(_,i){return '<i class="'+(i<t.i?'d':i===t.i?'c':'')+'"></i>'}).join('')+'</div>';
     return dots+'<h2 class="w2-q">'+esc(tt(q.q))+'</h2><div class="w2-opts">'+q.o.map(function(o,i){
       var cls=t.sel==null?'':(i===q.c?' right':(i===t.sel?' wrong':''));
       return '<button class="w2-o t-'+'abcd'[i]+cls+'" data-wl-try="'+i+'"'+(t.sel!=null?' disabled':'')+'><span class="w2-oi w2-let">'+L[i]+'</span><span class="w2-ot"><b>'+esc(tt(o))+'</b></span><span class="w2-ck" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></button>'}).join('')+'</div>';
   }
   function tSay(){
-    var t=tState(),q=TRY[t.i];
+    var t=tState(),q=tq()[t.i],n=nm();
+    if(t.res)return tt([(n?n+'، ':'')+'عرفتُ من أين نبدأ!',(n?n+', ':'')+'I know where to start!',(n?n+', ':'')+'je sais par où commencer !']);
     if(t.sel!=null){var ok=t.sel===q.c,ans=tt(q.o[q.c]);return ok?tt(['أحسنت! إجابة صحيحة.','Well done! Correct.','Bravo ! Bonne réponse.']):tt(['ليس تمامًا، والصحيح: '+ans,'Not quite, the answer is: '+ans,'Pas tout à fait, la réponse est : '+ans])}
-    return t.i===0?tt(['سؤالان سريعان بلا درجات، لنعرف من أين نبدأ.','Two quick questions, no scores, to find where to start.','Deux questions rapides, sans note, pour savoir par où commencer.']):tt(['السؤال الأخير!','Last one!','Dernière question !']);
+    return [tt(['3 أسئلة بلا درجات، نبدأ بالسهل.','3 questions, no grades. An easy one first.','3 questions sans note. D’abord une facile.']),tt(['الآن أصعب قليلًا.','Now a bit harder.','Un peu plus difficile.']),tt(['الأخير، وهو الأصعب!','Last and hardest!','La dernière, la plus difficile !'])][t.i];
+  }
+  function tCta(){
+    var t=tState();
+    if(t.res)return tt(['متابعة','Continue','Continuer']);
+    if(t.sel==null)return tt(['اختر إجابة','Pick an answer','Choisissez']);
+    return t.i>=tq().length-1?tt(['من أين أبدأ؟','Where do I start?','Par où commencer ?']):tt(['التالي','Next','Suivant']);
   }
   function summaryRows(){
-    function lab(step,v){var o=Q[step].o.filter(function(x){return String(x[0])===String(v)})[0];return o?tt(o[2]):''}
+    function lab(step,v){var o=QQ(step).o.filter(function(x){return String(x[0])===String(v)})[0];return o?tt(o[2]):''}
     var m=W.a.mins?(tt([W.a.mins+' دقيقة يوميًا',W.a.mins+' min a day',W.a.mins+' min par jour'])):'';
     var mk=W.a.mins?'i-pie'+W.a.mins:'i-star';
     var rows=[[icoOf('goal',W.a.goal)||'i-all',tt(['هدفك','Your goal','Votre objectif']),lab('goal',W.a.goal)],
       [mk,tt(['وردك اليومي','Daily time','Temps quotidien']),m],
-      [icoOf('lvl',W.a.lvl)||'i-seed',tt(['مستواك','Your level','Votre niveau']),lab('lvl',W.a.lvl)],
-      [icoOf('rem',W.a.rem)||'i-bell',tt(['تذكيرك','Your reminder','Votre rappel']),lab('rem',W.a.rem)]].filter(function(r){return r[2]});
+      [icoOf('lvl',W.a.lvl)||'i-seed',tt(['مستواك','Your level','Votre niveau']),W.a.startL?'':lab('lvl',W.a.lvl)],
+      ['i-compass',tt(['تبدأ من','You start at','Vous commencez à']),W.a.startL?unitName(W.a.startL):'']].filter(function(r){return r[2]});
     if(!rows.length)rows=[['i-star',tt(['مسارك','Your path','Votre parcours']),tt(['جاهز للبدء','Ready to begin','Prêt à commencer'])]];
-    return '<div class="w2-sum">'+rows.map(function(r,i){return '<div class="w2-sr" style="animation-delay:'+(.15+i*.12)+'s"><span class="w2-oi">'+ico(r[0])+'</span><span class="w2-ot"><small>'+esc(r[1])+'</small><b>'+esc(r[2])+'</b></span></div>'}).join('')+'</div>';
+    return '<div class="w2-sum">'+rows.map(function(r,i){return '<div class="w2-sr'+(r[0]==='i-compass'?' wide':'')+'" style="animation-delay:'+(.15+i*.12)+'s"><span class="w2-oi">'+ico(r[0])+'</span><span class="w2-ot"><small>'+esc(r[1])+'</small><b>'+esc(r[2])+'</b></span></div>'}).join('')+'</div>';
   }
-  function ctaEnd(){var g=W.a.goal;return (g==='khatma'||g==='hifz')?tt(['افتح المصحف','Open the Qur’an','Ouvrir le Coran']):tt(['ابدأ أول درس','Start the first lesson','Commencer la première leçon'])}
+  function ctaEnd(){var g=W.a.goal;return (g==='khatma'||g==='hifz')?tt(['افتح المصحف','Open the Qur’an','Ouvrir le Coran']):isKid()?tt(['هيا نبدأ!','Let’s go!','C’est parti !']):tt(['ابدأ أول درس','Start the first lesson','Commencer la première leçon'])}
   function sayFor(s){
     if(s==='hi')return '';
     if(s==='try')return tSay();
-    if(s==='facts')return tt(['هذا ما ينتظرك، وكله مجاني وبلا إعلانات.','Here is what awaits you, all free and ad-free.','Voici ce qui vous attend, gratuit et sans pub.']);
-    if(s==='who')return tt(['بماذا أناديك؟ يكفي اسم مستعار.','What should I call you? A nickname is enough.','Comment vous appeler ? Un pseudo suffit.']);
+    if(s==='who')return tt(['السلام عليكم! بماذا أناديك؟','Peace be upon you! What should I call you?','Salam ! Comment vous appeler ?']);
     if(s==='parent')return tt(['أحتاج وليّ أمرك لحظة، فهو من يحمي رحلتك.','I need a parent for a moment, they keep your journey safe.','Il me faut un parent un instant, il protège votre parcours.']);
     if(s==='build')return tt(['لحظة، أجهّز مسارك…','One moment, preparing your path…','Un instant, je prépare votre parcours…']);
-    if(s==='end'){var n=nm();return tt(['مسارك جاهز'+(n?' يا '+n:'')+'!','Your path is ready'+(n?', '+n:'')+'!','Votre parcours est prêt'+(n?', '+n:'')+' !'])}
-    return tt(Q[s].say);
+    if(s==='end'){var n=nm(),k=isKid();return tt([(k?'مغامرتك جاهزة':'مسارك جاهز')+(n?' يا '+n:'')+'!',(k?'Your adventure is ready':'Your path is ready')+(n?', '+n:'')+'!',(k?'Votre aventure est prête':'Votre parcours est prêt')+(n?', '+n:'')+' !'])}
+    var who=nm(),say=tt(QQ(s).say);return !who?say:LANG==='ar'?who+'، '+say:who+', '+say.charAt(0).toLowerCase()+say.slice(1);
   }
   function setSay(t){var e=document.getElementById('wlsay');if(e){e.textContent=t;e.classList.remove('pop');void e.offsetWidth;e.classList.add('pop')}}
   function pick(i){
-    var t=tState(),q=TRY[t.i];if(t.sel!=null)return;
-    t.sel=i;var ok=i===q.c;if(ok)t.ok++;
+    var t=tState(),q=tq()[t.i];if(t.sel!=null||t.res)return;
+    t.sel=i;var ok=i===q.c;if(ok){t.ok++;if(t.streak===t.i)t.streak++}
     document.querySelectorAll('[data-wl-try]').forEach(function(b,k){b.disabled=true;if(k===q.c)b.classList.add('right');else if(k===i)b.classList.add('wrong')});
     var bird=document.getElementById('wlbird');if(bird){bird.className='w2-bird hop';bird.innerHTML=hoopoe(ok?'cheer':'think',96)}
     setSay(tSay());
-    var cta=document.querySelector('.w2-cta');if(cta){cta.disabled=false;cta.textContent=t.i>=TRY.length-1?tt(['أنهيتُ التجربة','Finish','Terminer']):tt(['التالي','Next','Suivant'])}
+    var cta=document.querySelector('.w2-cta');if(cta){cta.disabled=false;cta.textContent=tCta()}
     try{ok?SND.correct():SND.wrong()}catch(e){}
   }
   function render(){
     clearTimeout(BT);
     var c=$('#cele'),s=W.step,hi=s==='hi';
-    var mood=hi?'wow':s==='end'?'love':s==='try'?'happy':s==='build'?'think':(PROG.indexOf(s)%2?'happy':'cheer');
+    var mood=hi?'wow':s==='end'?'love':s==='try'?(W.t&&W.t.res?'cheer':'happy'):s==='build'?'think':(PROG.indexOf(s)%2?'happy':'cheer');
     var title='',sub='',body='',foot='';
     if(hi){
       title=tt(['تعلّم دينك في دقائق كل يوم','Learn your faith in minutes a day','Apprenez votre foi en quelques minutes par jour']);
@@ -185,15 +215,9 @@
       body='<ul class="w2-vals">'+[['i-q',['أسئلة متنوعة بتصحيح وشرح فوري','Varied questions with instant feedback','Des questions variées, corrigées et expliquées']],['i-fire',['سلسلة أيام تحفّزك كل يوم','A daily streak that keeps you going','Une série quotidienne qui motive']],['i-lock',['تقدّمك على جهازك، بلا إعلانات','Your progress stays on your device, no ads','Votre progression reste sur votre appareil, sans pub']]].map(function(v){return '<li><span class="w2-oi">'+ico(v[0])+'</span><span>'+esc(tt(v[1]))+'</span></li>'}).join('')+'</ul>';
       foot='<button class="w2-cta" data-wl="next">'+esc(tt(['ابدأ','Begin','Commencer']))+'</button>'+
         '<p class="w2-legal">'+esc(tt(['بالمتابعة توافق على','By continuing you accept the','En continuant vous acceptez la']))+' <a href="privacy.html" target="_blank" rel="noopener">'+esc(tt(['سياسة الخصوصية','Privacy policy','politique de confidentialité']))+'</a> '+esc(tt(['و','and','et']))+' <a href="terms.html" target="_blank" rel="noopener">'+esc(tt(['شروط الاستخدام','Terms of use','conditions d’utilisation']))+'</a></p>';
-    }else if(s==='facts'){
-      title=tt(['كل هذا بين يديك','All of this is yours','Tout cela est à vous']);
-      var n=function(v){try{return N(v)}catch(e){return String(v)}};
-      body='<div class="w2-stats">'+[['i-learn',units(),['وحدة','units','unités']],['i-book',lessons(),['درسًا قصيرًا','short lessons','leçons courtes']],['i-q',qcount(),['سؤالًا مشروحًا','explained questions','questions expliquées']]].map(function(x){return '<div class="w2-st"><i>'+ico(x[0])+'</i><b>'+esc(n(x[1]))+'</b><span>'+esc(tt(x[2]))+'</span></div>'}).join('')+'</div>'+
-        '<ul class="w2-vals">'+[['i-book','a',['تعلّم دينك','Learn your faith','Apprenez votre foi'],['من أركان الإسلام إلى السيرة والأخلاق','From the pillars of Islam to the Seerah and manners','Des piliers de l’islam à la Sîra et aux bonnes manières']],['i-sound','b',['القرآن بين يديك','The Quran in your hands','Le Coran à portée de main'],['مصحف وتفسير وتلاوة وحفظ','Mushaf, tafsir, recitation and memorisation','Mushaf, tafsir, récitation et mémorisation']],['i-star','c',['كل يوم شيء جديد','Something new every day','Du nouveau chaque jour'],['أذكار ومواقيت الصلاة وألعاب للمراجعة','Adhkar, prayer times and review games','Adhkar, heures de prière et jeux de révision']]].map(function(v){return '<li class="v-'+v[1]+'"><span class="w2-oi">'+ico(v[0])+'</span><span class="w2-vt"><b>'+esc(tt(v[2]))+'</b><small>'+esc(tt(v[3]))+'</small></span></li>'}).join('')+'</ul>';
-      foot='<button class="w2-cta" data-wl="next">'+esc(tt(['متابعة','Continue','Continuer']))+'</button>';
     }else if(s==='try'){
-      body=tBody();var t0=tState();
-      foot='<button class="w2-cta" data-wl="next"'+(t0.sel==null?' disabled':'')+'>'+esc(t0.sel==null?tt(['اختر إجابة','Pick an answer','Choisissez']):(t0.i>=TRY.length-1?tt(['أنهيتُ التجربة','Finish','Terminer']):tt(['التالي','Next','Suivant'])))+'</button><button class="w2-sec" data-wl="skiptry">'+esc(tt(['تخطَّ الاختبار','Skip the test','Passer le test']))+'</button>';
+      var t0=tState();body=tBody();
+      foot='<button class="w2-cta" data-wl="next"'+(t0.sel==null&&!t0.res?' disabled':'')+'>'+esc(tCta())+'</button>'+(t0.res?'':'<button class="w2-sec" data-wl="skiptry">'+esc(tt(['تخطَّ الاختبار','Skip the test','Passer le test']))+'</button>');
     }else if(s==='parent'){
       title=tt(['سلّم الهاتف لولي الأمر','Hand the phone to a parent','Passez le téléphone à un parent']);
       sub=tt(['هذه الخطوة للكبار: اضبطوا رمزًا من 4 أرقام يحمي إعدادات طفلكم.','This step is for adults: set a 4-digit code that protects your child’s settings.','Cette étape est pour les adultes : définissez un code à 4 chiffres qui protège les réglages de votre enfant.']);
@@ -204,12 +228,12 @@
       body='<ul class="w2-build">'+steps.map(function(x,i){return '<li style="--d:'+(.2+i*.4)+'s"><span class="w2-bk"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span>'+esc(x)+'</span></li>'}).join('')+'</ul>';
       BT=setTimeout(function(){if(W.step==='build')go('end')},rm()?700:1800);
     }else if(s==='end'){
-      title=tt(['خطتك الأولى','Your first plan','Votre premier plan']);
+      title=isKid()?tt(['رحلتك','Your journey','Votre aventure']):tt(['خطتك الأولى','Your first plan','Votre premier plan']);
       body=summaryRows()+(W.a.goal==='khatma'||W.a.goal==='hifz'?'':'<div class="w2-est end"><b>'+esc(tt(['الوجهة','Destination','Destination']))+'</b><span>'+esc(tt(['منهج كامل من '+lessons()+' درسًا، تنهيه في '+est(W.a.mins||10)+'.','A full path of '+lessons()+' lessons, finished in '+est(W.a.mins||10)+'.','Un parcours de '+lessons()+' leçons, terminé en '+est(W.a.mins||10)+'.']))+'</span></div>')+
         '<div class="w2-gift">'+ico('i-fire')+'<span>'+esc(tt(['هديتي: درع يحمي سلسلتك ليلةً واحدة إن غبتَ يومًا.','My gift: a shield that protects your streak for one night if you miss a day.','Mon cadeau : un bouclier qui protège votre série une nuit si vous manquez un jour.']))+'</span></div>';
       foot='<button class="w2-cta" data-wl="finish">'+esc(ctaEnd())+'</button><button class="w2-sec" data-wl="explore">'+esc(tt(['أستكشف التطبيق أولًا','Explore the app first','Explorer d’abord']))+'</button>';
     }else{
-      title=tt(Q[s]?Q[s].h:['','','']);
+      title=tt(Q[s]?QQ(s).h:['','','']);
       if(s==='who'){
         title=tt(['تعارف سريع','Quick introduction','Faisons connaissance']);
         var ag0=+W.a.age||0,sv=ag0||18;
@@ -225,9 +249,8 @@
           '<input type="range" id="w2age" class="w2-range" min="3" max="80" step="1" value="'+sv+'" dir="ltr" aria-label="'+esc(tt(['العمر','Age','Âge']))+'"><input type="hidden" id="wlin2" value="'+esc(W.a.age||'')+'"></div></div>'+
           '<p class="w2-note">'+esc(tt(['العمر يضبط الواجهة، وللأقل من 13 سنة وضع آمن خاص بإشراف ولي الأمر.','Age sets up the interface. Under 13 there is a safe mode supervised by a parent.','L’âge adapte l’interface. Sous 13 ans, un mode sûr supervisé par un parent est proposé.']))+'</p>';
       }else if(s==='mins')body=minsGrid();
-      else if(s==='rem')body=optRows('rem')+'<div id="w2pv">'+pvHtml()+'</div>';
       else body=optRows(s);
-      var need=(s==='goal'||s==='lvl'||s==='mins'||s==='rem');
+      var need=(s==='goal'||s==='lvl'||s==='mins');
       var txt=(W.edit&&s===EDIT[EDIT.length-1])?tt(['حفظ','Save','Enregistrer']):tt(['التالي','Next','Suivant']);
       foot='<button class="w2-cta" data-wl="next"'+(need&&W.a[s]==null?' disabled':'')+'>'+esc(txt)+'</button>'+
         (s==='goal'&&!W.edit?'<button class="w2-sec" data-wl="quick">'+esc(tt(['ابدأ الآن بإعدادات مقترحة','Start now with suggested settings','Commencer avec les réglages suggérés']))+'</button>':(s==='who'?'<button class="w2-sec" data-wl="skip">'+esc(tt(['تخطَّ هذه الخطوة','Skip this step','Passer cette étape']))+'</button>':''));
@@ -261,8 +284,10 @@
     var a=document.getElementById('wlin');if(!a)return true;
     if(W.step==='who'){
       W.a.name=a.value.trim().slice(0,24);
+      var wasKid=isKid();
       var b=document.getElementById('wlin2'),v=b?b.value.trim():'';
       if(v===''){W.a.age=''}else{var g=obAge(v);if(!g){toast(tt(['اكتب عمرك بالأرقام (من 3 إلى 99)','Type your age in numbers (3 to 99)','Saisissez votre âge en chiffres (3 à 99)']));return false}W.a.age=g}
+      if(wasKid!==isKid())delete W.a.startL;
     }
     return true;
   }
@@ -279,10 +304,12 @@
       var m=document.getElementById('lgm');if(m)m.hidden=true;
     }
     if(W.step==='try'){
-      var t=tState();if(t.sel==null)return;
-      if(t.i<TRY.length-1){t.i++;t.sel=null;render();return}
-      if(!t.done){t.done=true;try{addXP(10)}catch(e){}W.a.lvl=(t.ok===TRY.length?'m':'b')}
-      W.hist.pop();go('mins');return;
+      var t=tState();
+      if(t.res){go('mins');return}
+      if(t.sel==null)return;
+      if(t.i<tq().length-1){t.i++;t.sel=null;render();return}
+      if(!t.done){t.done=true;try{addXP(10)}catch(e){}}
+      W.a.startL=startFor(t.streak);W.a.lvl=(t.ok>=2?'m':'b');t.res=true;render();return;
     }
     if(!collect())return;
     if(W.step==='lvl'&&W.a.lvl==='test'){W.a.lvl=null;W.t=null;go('try');return}
@@ -299,16 +326,14 @@
     OBD=Object.assign({},S.prof||{},W.a);
     var _c=window.celebrate;window.celebrate=function(){};
     try{obFinish()}catch(e){}finally{window.celebrate=_c}
-    try{if(window.nfPathForGoal&&!S.path&&!edit){var pp=window.nfPathForGoal(W.a.goal);if(pp)S.path=pp}}catch(e){}
+    if(!edit||W.a.startL){var sl=(W.a.startL&&W.a.startL!=='a1')?W.a.startL:'';if(sl!==(S.startL||'')){S.startL=sl;try{UO=null}catch(e){}}}
+    try{if(window.nfPathForGoal&&!S.path&&!edit&&!S.startL){var pp=window.nfPathForGoal(W.a.goal);if(pp)S.path=pp}}catch(e){}
     S.welcomed=1;S.guided=1;S.toured=1;S.gs='';S.ws='';S.wa=null;
     if(!edit){
       if(!S.freeze&&!S.fgift){S.freeze=1;S.fgift=1}
-      if(W.a.rem)S.remAsk=1;
-      if(W.a.rem&&W.a.rem!=='none'){S.rem=W.a.rem;S.remd=null;
-        try{if('Notification' in window&&Notification.permission==='default')Notification.requestPermission().catch(function(){})}catch(e){}
-        setTimeout(function(){try{window.nfSched&&window.nfSched()}catch(e){}},1200)}
     }
     try{save()}catch(e){}
+    try{renderPage()}catch(e){}
     close();
     if(edit){try{toast(tt(['تم الحفظ','Saved','Enregistré']))}catch(e){}}
   }
@@ -323,9 +348,9 @@
       if(explore){go2('home');return}
       if(g==='khatma'||g==='hifz'){go2(g==='hifz'?'learn':'read');return}
       go2('learn');
-      var pid=window.nfPathNext&&window.nfPathNext();
+      var pid=!S.startL&&window.nfPathNext&&window.nfPathNext();
       if(pid){setTimeout(function(){window.nfStartPathLesson(pid)},350);return}
-      var l=ALL.find(function(x){return !S.done[x.id]&&!unitLocked(x.unit)});
+      var l=nfNext();
       if(l)setTimeout(function(){startLesson(l.id)},350);
     }catch(e){}
   }
@@ -368,21 +393,20 @@
     var tr=e.target.closest('[data-wl-try]');if(tr){pick(+tr.dataset.wlTry);return}
     var o=e.target.closest('[data-wl-opt]');
     if(o){
-      var v=o.dataset.wlOpt;if(/^\d+$/.test(v))v=+v;W.a[W.step]=v;
+      var v=o.dataset.wlOpt;if(/^\d+$/.test(v))v=+v;W.a[W.step]=v;if(W.step==='lvl')delete W.a.startL;
       document.querySelectorAll('[data-wl-opt]').forEach(function(b){var on=b===o;b.classList.toggle('on',on);b.setAttribute('aria-checked',on)});
       var cta=document.querySelector('.w2-cta');if(cta)cta.disabled=false;
       if(W.step==='mins'){var z=document.getElementById('w2est');if(z)z.innerHTML=estHtml()}
-      if(W.step==='rem'){var p=document.getElementById('w2pv');if(p)p.innerHTML=pvHtml()}
       try{SND.tap&&SND.tap()}catch(x){}
       return;
     }
     var b=e.target.closest('[data-wl]');if(!b)return;
     var a=b.dataset.wl;
     if(a==='next')next();
-    else if(a==='skiptry'){W.hist.pop();W.a.lvl=W.a.lvl||'b';go('mins')}
+    else if(a==='skiptry'){W.hist.pop();W.step='lvl';W.t=null;W.a.lvl=W.a.lvl||'b';delete W.a.startL;go('mins')}
     else if(a==='skip'){collect();var n=after(W.step);if(n==='save')commit(true);else go(n)}
     else if(a==='parent'){if(window.nfParentGate)window.nfParentGate(function(){var b=document.createElement('button');b.dataset.act='par-open';b.hidden=true;document.body.appendChild(b);window.__nfPass?window.__nfPass(function(){b.click()}):b.click();b.remove();var n=0,iv=setInterval(function(){n++;var l=document.getElementById('lesson');if(n>3&&(!l||l.hidden)||n>7200){clearInterval(iv);if(W.step==='parent'){if(S.ppin)go(after('parent'));else render()}}},400)},true)}
-    else if(a==='quick'){collect();if(W.a.goal==null)W.a.goal='learn';if(W.a.lvl==null)W.a.lvl='b';if(W.a.mins==null)W.a.mins=10;if(W.a.rem==null)W.a.rem='none';go('build')}
+    else if(a==='quick'){collect();if(W.a.goal==null)W.a.goal='learn';if(W.a.lvl==null)W.a.lvl='b';if(W.a.mins==null)W.a.mins=10;go('build')}
     else if(a==='back')back();
     else if(a==='finish')finish(false);
     else if(a==='explore')finish(true);
@@ -447,7 +471,7 @@
    '.w2-vals{list-style:none;margin:2px 0 0;padding:0;display:grid;gap:8px}.w2-vals li{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:16px;background:var(--card);border:2px solid var(--line);font-weight:700;line-height:1.5;font-size:.98rem}',
    '.w2-oi{flex:0 0 auto;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:var(--sage);color:var(--br)}.w2-oi svg{width:26px;height:26px}',
    'html[data-theme=dark] .w2-oi{color:var(--gold)}',
-   '.w2-oi .ei,.w2-pv i .ei,.w2-gift .ei{display:block;flex:none;width:26px;height:26px}',
+   '.w2-oi .ei,.w2-gift .ei{display:block;flex:none;width:26px;height:26px}',
    '.w2-opts{display:flex;flex-direction:column;gap:9px}',
    '.w2-o{display:flex;align-items:center;gap:12px;width:100%;min-height:68px;padding:9px 12px;border-radius:18px;border:2px solid var(--line);border-bottom-width:4px;background:var(--card);color:var(--ink);text-align:start;cursor:pointer;font-family:inherit;transition:transform .12s,border-color .15s,background .15s}',
    '.w2-o:active{transform:scale(.98)}.w2-o.on{border-color:var(--br);background:var(--sage)}',
@@ -463,9 +487,6 @@
    '.w2-m:active{transform:scale(.98)}.w2-m.on{border-color:var(--br);box-shadow:0 0 0 3px rgba(14,107,87,.18)}',
    '.w2-est{display:flex;flex-direction:column;gap:3px;padding:12px 14px;border-radius:16px;background:var(--sand);border:2px solid var(--line);line-height:1.7;animation:w2in .35s both}.w2-est b{font-size:1rem}.w2-est span{color:var(--mute);font-size:.95rem}',
    '.w2-hint{margin:0;color:var(--mute);text-align:center;font-size:.95rem}',
-   '.w2-pv{display:flex;gap:12px;align-items:center;padding:11px 14px;border-radius:18px;background:var(--card);border:2px solid var(--line);box-shadow:0 6px 16px rgba(0,0,0,.08);animation:w2in .35s both}.w2-pv i{flex:0 0 auto;width:40px;height:40px;border-radius:12px;background:var(--br);color:#FFE08A;display:grid;place-items:center}.w2-pv i svg{width:22px;height:22px}.w2-pv div{display:flex;flex-direction:column;min-width:0;line-height:1.6}.w2-pv b{font-size:.98rem}.w2-pv em{font-style:normal;color:var(--mute);font-weight:600;font-size:.9rem;margin-inline-start:6px}.w2-pv span{color:var(--mute);font-size:.92rem}',
-   '.w2-stats{display:grid;grid-template-columns:repeat(3,1fr);border-radius:22px;border:2px solid var(--line);background:var(--card);box-shadow:0 8px 22px rgba(0,0,0,.12);overflow:hidden}.w2-st{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:16px 4px 14px;text-align:center}.w2-st+.w2-st{border-inline-start:2px solid var(--line)}.w2-st i{display:grid;place-items:center;width:34px;height:34px;border-radius:11px;background:rgba(232,176,60,.16);color:#E8B03C;margin-bottom:2px}.w2-st i svg{width:20px;height:20px}.w2-st b{font-size:1.85rem;line-height:1.2;font-weight:800;color:#E8B03C}.w2-st span{font-size:.9rem;font-weight:700;line-height:1.4;color:var(--mute)}',
-   '.w2-vals li.v-a{--vc:#4FB0E8}.w2-vals li.v-b{--vc:#A78BFA}.w2-vals li.v-c{--vc:#E8B03C}.w2-vals li .w2-oi{background:color-mix(in srgb,var(--vc) 18%,transparent)!important;border-radius:14px}.w2-vals li{border-inline-start:5px solid var(--vc)!important}.w2-vt{display:flex;flex-direction:column;gap:1px;min-width:0;line-height:1.55}.w2-vt b{font-size:1.02rem}.w2-vt small{color:var(--mute);font-size:.9rem;font-weight:600}',
    '.w2-nc{display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:22px;border:2px solid var(--line);background:var(--card);box-shadow:0 6px 18px rgba(0,0,0,.07);transition:border-color .2s,box-shadow .2s}.w2-nc:focus-within{border-color:var(--br);box-shadow:0 0 0 4px rgba(14,107,87,.18),0 6px 18px rgba(0,0,0,.07)}',
    '.w2-av{flex:none;display:flex}.w2-av b{width:60px;height:60px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#F7D072,#E3A236);color:#4A3200;font-size:1.8rem;font-weight:800;box-shadow:0 6px 16px rgba(227,162,54,.38),0 0 0 4px rgba(232,176,60,.22)}.w2-av b svg{width:30px;height:30px}',
    '.w2-ncf{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;cursor:text}.w2-ncf span{font-size:.85rem;font-weight:700;color:var(--mute)}',
@@ -516,13 +537,12 @@
    '.w2-m{min-height:clamp(128px,17vh,164px);border-radius:24px;border-bottom-width:5px;gap:2px}.w2-m .w2-i{width:clamp(42px,6vh,54px);height:clamp(42px,6vh,54px);margin-bottom:2px}.w2-m b{font-size:clamp(2.1rem,4.6vh,2.7rem)}.w2-m span{font-size:1.02rem}.w2-m small{font-size:.98rem}',
    '.w2-m.on{background:var(--sage);border-color:var(--br);box-shadow:0 0 0 3px rgba(14,107,87,.16)}',
    '.w2-vals li{min-height:clamp(60px,8vh,76px);border-radius:20px;border-bottom-width:4px;font-size:1.05rem}',
-   '.w2-st{padding:clamp(16px,2.6vh,26px) 4px;border-radius:22px}.w2-st b{font-size:clamp(1.8rem,4vh,2.4rem)}',
+   '.w2 .w2-sum .w2-sr.wide{grid-column:1/-1}',
    '.w2-sr{border-radius:20px;border-bottom-width:4px;padding:10px 14px}',
    '.w2-cta{height:clamp(58px,7.4vh,70px);border-radius:20px;border-bottom-width:5px;border-bottom-color:#08392F;background:linear-gradient(180deg,#16886E,#0E6B57);font-size:clamp(1.15rem,2.4vh,1.3rem);box-shadow:inset 0 2px 0 rgba(255,255,255,.22)}',
    '.w2-cta:active:not(:disabled){border-bottom-width:2px;transform:translateY(3px)}.w2-cta:disabled{background:var(--line);box-shadow:none;border-bottom-color:#CFC6AA}',
    '.w2-sec{height:50px;border-radius:16px;border:2px solid var(--line);border-bottom-width:4px;background:var(--card);color:var(--br);font-size:1rem}.w2-sec:active{transform:translateY(2px);border-bottom-width:2px}',
    '.w2-foot{gap:9px;padding-top:12px}',
-   '.w2-pv{border-radius:20px}',
    /* شاشات الأسئلة: الهدهد بجانب فقاعته لتتّسع الورقة */
    '.w2-band:not(.big){display:grid;grid-template-columns:auto 1fr;column-gap:10px;align-items:center;padding-bottom:40px}.w2-band:not(.big) .w2-top{grid-column:1/-1}',
    '.w2-band:not(.big) .w2-art{width:clamp(96px,14vh,124px);height:clamp(92px,13vh,116px);margin:0}.w2-band:not(.big) .w2-bird svg{height:clamp(84px,12vh,108px)!important}.w2-band:not(.big) .w2-sun{width:clamp(120px,17vh,150px)}',
@@ -534,7 +554,7 @@
    '.w2.f1 .w2-scroll{padding-top:16px;gap:8px}.w2.f1 .w2-h{font-size:1.35rem}.w2.f1 .w2-o{min-height:60px;padding:6px 12px;gap:10px}.w2.f1 .w2-o .w2-ot b{font-size:1.05rem}.w2.f1 .w2-o .w2-ot small{font-size:.9rem}.w2.f1 .w2-oi{width:40px;height:40px}.w2.f1 .w2-band{padding-bottom:34px}.w2.f1 .w2-band:not(.big) .w2-art{width:84px;height:80px}.w2.f1 .w2-band:not(.big) .w2-bird svg{height:72px!important}.w2.f1 .big .w2-art{height:130px}.w2.f1 .big .w2-bird svg{height:112px!important}.w2.f1 .w2-ageval{font-size:2.1rem}.w2.f1 .w2-nc{padding:10px 14px}.w2.f1 .w2-av b{width:50px;height:50px;font-size:1.5rem}.w2.f1 .w2-st{padding:10px 4px}.w2.f1 .w2-st b{font-size:1.5rem}.w2.f1 .w2-vals li{padding:7px 10px}',
    '.w2.f2 .w2-sub,.w2.f2 .w2-note,.w2.f2 .w2-gr,.w2.f2 .w2-tk{display:none}.w2.f2 .w2-h{font-size:1.25rem}.w2.f2 .w2-scroll{padding-top:12px;gap:6px}.w2.f2 .w2-o{min-height:50px;padding:4px 10px}.w2.f2 .w2-oi{width:34px;height:34px}.w2.f2 .w2-cta{height:52px}.w2.f2 .w2-sec{height:42px}.w2.f2 .w2-foot{gap:6px;padding-top:8px}.w2.f2 .w2-sr{padding:5px 10px}.w2.f2 .w2-gift{padding:7px 12px}.w2.f2 .big .w2-art{height:96px}.w2.f2 .big .w2-bird svg{height:84px!important}.w2.f2 .w2-range{height:36px}.w2.f2 .w2-st i{display:none}',
    '.w2.f3 .w2-o .w2-ot small,.w2.f3 .w2-sr .w2-ot small,.w2.f3 .w2-gift{display:none}.w2.f3 .w2-o{min-height:44px}.w2.f3 .w2-art{display:none}.w2.f3 .w2-band{padding-bottom:28px}.w2.f3 .w2-ageval{font-size:1.7rem}.w2.f3 .w2-al,.w2.f3 .w2-rt{display:none}',
-   '@media (prefers-reduced-motion:reduce){.w2-bird,.w2-scroll,.w2-sr,.w2-est,.w2-pv,.w2-bub.pop{animation:none!important}.w2-build li{animation:none;opacity:1}.w2-bk{animation:none;background:#2E9E62;border-color:#2E9E62;color:#fff}.w2-prog i{transition:none}}'
+   '@media (prefers-reduced-motion:reduce){.w2-bird,.w2-scroll,.w2-sr,.w2-est,.w2-bub.pop{animation:none!important}.w2-build li{animation:none;opacity:1}.w2-bk{animation:none;background:#2E9E62;border-color:#2E9E62;color:#fff}.w2-prog i{transition:none}}'
   ].join('');
   document.head.appendChild(st);
 })();

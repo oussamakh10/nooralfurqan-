@@ -85,7 +85,7 @@
     ring.insertAdjacentHTML('afterbegin','<svg viewBox="0 0 120 120" aria-hidden="true"><path class="s0" d="'+d+'"/>'+(v?'<path class="s1" pathLength="100" stroke-dasharray="'+v.toFixed(1)+' 100" d="'+d+'"/>':'')+'</svg>');
   }
   function current(){
-    try{for(var i=0;i<DATA.length;i++){if(unitLocked(i))continue;var p=true;try{p=examPassed(i)}catch(e){}if(unitDone(DATA[i])<DATA[i].lessons.length||!p)return i}}catch(e){}
+    try{for(var i=nfStartIdx();i<DATA.length;i++){if(unitLocked(i))continue;var p=true;try{p=examPassed(i)}catch(e){}if(unitDone(DATA[i])<DATA[i].lessons.length||!p)return i}}catch(e){}
     return -1;
   }
   function units(){

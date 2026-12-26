@@ -12,7 +12,7 @@
     if(typeof LTAB!=='undefined'&&LTAB!=='path')return;
     const pg=document.getElementById('page');if(!pg||pg.querySelector('.ln-hero'))return;
     try{
-      const dn=doneN(),tot=ALL.length,cur=ALL.find(function(l){return !S.done[l.id]});
+      const dn=doneN(),tot=ALL.length,cur=nfNext();
       const pct=Math.round(dn/tot*100);
       const tools=pg.querySelectorAll('.lgrid button');
       const tl=document.createElement('div');tl.className='ln-tools';
@@ -147,7 +147,7 @@
       if(!L||L.review||L.hifzTest||!L.lesson)return;
       const acc=Math.max(0,Math.round((L.total/(L.total+L.wrongs))*100));
       const g=acc>=90?['ممتاز',3]:acc>=75?['جيد جدًا',2]:acc>=60?['جيد',1]:['مقبول',1];
-      const nx=ALL.find(function(l){return !S.done[l.id]});window.__lacc=window.__lacc||{};window.__lacc[L.lesson.id]=acc;
+      const nx=nfNext();window.__lacc=window.__lacc||{};window.__lacc[L.lesson.id]=acc;
       let st='';for(let i=1;i<=3;i++)st+='<span class="lr-s'+(i<=g[1]?' on':'')+'" style="animation-delay:'+(.15*i)+'s">★</span>';
       $('#lesson').innerHTML='<div class="lmain lr-main"><div class="mas">'+hoopoe(acc>=90?'love':acc>=60?'cheer':'think',120)+'</div><p class="lr-k">تقرير الدرس</p><h2>'+L.lesson.title+'</h2>'+
         '<div class="lr-stars" aria-hidden="true">'+st+'</div><div class="lr-grade">التقدير: <b>'+g[0]+'</b></div>'+

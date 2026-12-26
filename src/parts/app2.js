@@ -50,6 +50,9 @@ function loadVod(){
 let LTAB='path',UO=null;
 function lvf(){return S.lvf||0}
 function unitDone(u){let d=0;u.lessons.forEach(function(l){if(S.done[l.id])d++});return d}
+/* وحدة البداية التي حدّدها اختبار التعريف (S.startL = أول درس فيها) */
+function nfStartIdx(){if(!S.startL)return 0;const l=ALL.find(function(z){return z.id===S.startL});return l?l.unit:0}
+function nfNext(){const s=nfStartIdx();return ALL.find(function(l){return !S.done[l.id]&&l.unit>=s})||ALL.find(function(l){return !S.done[l.id]})}
 /* الوحدة مغلقة حتى تُكمل السابقة لها في المسار نفسه (أساسي أو متقدّم) */
 function unitLocked(ui){const u=DATA[ui];if(!u)return false;let p=ui-1;while(p>=0&&!!DATA[p].lv!==!!u.lv)p--;return p>=0&&unitDone(DATA[p])<DATA[p].lessons.length}
 function pageLearn(){
@@ -57,7 +60,7 @@ function pageLearn(){
   let h='<div class="seg" style="margin-top:16px" role="group" aria-label="أقسام التعلّم">'+[['path','المسار'],['review','مراجعة'+(due?' ('+N(due)+')':'')],['hifz','حفظ']].map(function(x){return '<button data-ltab="'+x[0]+'" aria-pressed="'+(LTAB===x[0])+'">'+x[1]+'</button>'}).join('')+'</div>';
   if(LTAB==='review'){$('#page').innerHTML=h+learnReview();return}
   if(LTAB==='hifz'){$('#page').innerHTML=h+'<div id="hifzbox"></div>';learnHifz();return}
-  const cur=ALL.find(function(l){return !S.done[l.id]}),dn=doneN();
+  const cur=nfNext(),dn=doneN();
   let msg,mood='happy';
   if(dn===0)msg='مرحبًا'+(S.prof&&S.prof.name?' يا '+esc(S.prof.name):'')+'! أنا هدهد. اختر وحدة وابدأ.';
   else if(!cur){msg='ما شاء الله! أتممت كل الدروس. كرّر ما شئت ليثبت العلم.';mood='cheer'}

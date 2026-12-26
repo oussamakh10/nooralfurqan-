@@ -38,6 +38,7 @@
   function tick(){
     try{
       const a=A();if(!a.on)return;
+      if((!S.welcomed&&!(S.prof&&S.prof.done))||document.getElementById('wl'))return;
       const d=new Date(),t=times(d),nowH=d.getHours()+d.getMinutes()/60+d.getSeconds()/3600;
       K.forEach(function(k){
         const key=k[0],v=t[key];if(isNaN(v)||!a.p[key])return;

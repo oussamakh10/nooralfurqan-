@@ -14,7 +14,7 @@
       const alld=today?Array.prototype.slice.call(today.querySelectorAll('.card.day')):[],days=alld.filter(function(d){return d.querySelector('.pill')}),dateC=alld.filter(function(d){return !d.querySelector('.pill')})[0],dateT=dateC?dateC.textContent.trim():'';
       const guide=today&&today.querySelector('[data-act="guide-open"]');
       const nm=S.prof&&S.prof.name?esc(S.prof.name):'';
-      const cur=(typeof ALL!=='undefined')&&ALL.find(function(l){return !S.done[l.id]});
+      const cur=(typeof ALL!=='undefined')&&nfNext();
       const dn=typeof doneN==='function'?doneN():0,tot=(typeof ALL!=='undefined'&&ALL.length)||1,pc=Math.round(dn*100/tot);
       const due=typeof srDue==='function'?srDue().length:0;
       const tile=function(attr,ic,t,s){return '<button class="hmt" '+attr+'><i aria-hidden="true">'+ic+'</i><b>'+t+'</b>'+(s?'<small>'+s+'</small>':'')+'</button>'};

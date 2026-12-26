@@ -30,6 +30,7 @@
   /* قفل الوحدة التالية حتى اجتياز الاختبار */
   var _ul=unitLocked;
   unitLocked=function(ui){
+    if(DATA[ui]&&!DATA[ui].lv&&ui<=nfStartIdx())return false;
     if(_ul(ui))return true;
     var p=prevIdx(ui);
     return p>=0&&!examPassed(p);
