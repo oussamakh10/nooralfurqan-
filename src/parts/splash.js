@@ -71,6 +71,7 @@
       try{reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){}
       if(seen||reduce){d.classList.add('quick');ms=reduce?600:(d.className==='vm'?900:1500)}else ms=Math.min(ms,d.className==='vm'?1900:3000);d.setAttribute('title','اضغط للتخطي');
       document.body.appendChild(d);
+      document.documentElement.classList.remove('nfboot');
       const end=function(){if(!d.isConnected||d.classList.contains('out'))return;d.classList.add('out');setTimeout(function(){d.remove()},d.classList.contains('vm')?300:d.classList.contains('quick')?450:650)};
       d.addEventListener('click',end);setTimeout(end,ms);
     }catch(e){}
