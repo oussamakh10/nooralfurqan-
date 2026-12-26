@@ -365,7 +365,6 @@ select,input[type=text],input[type=search],input[type=number]{width:100%;backgro
 .lb div{display:flex;gap:10px;align-items:center;border:2px solid var(--line);border-radius:14px;background:var(--surface);padding:4px 12px;font-weight:700}
 .lb div.me{border-color:var(--gold);background:color-mix(in srgb,var(--gold) 18%,var(--surface))}
 .lb span:last-child{margin-inline-start:auto;font-variant-numeric:tabular-nums}
-.dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--gold);margin-inline-end:6px}
 
 .ayt{font-size:calc(1.75rem*var(--qs,1))}
 .bsm{font-size:calc(1.7rem*var(--qs,1))}
@@ -800,13 +799,7 @@ html:not([data-theme="light"])[data-pal="teal"]{--accent:#3FC8C4;--accent-d:#2BB
 html:not([data-theme="light"])[data-pal="brown"]{--accent:#C8905F;--accent-d:#B67C48;--accent-soft:#33241A;--on-accent:#2A180B;--c1:#C8905F}
 }
 /* ===== المتجر v2 ===== */
-.fitroom{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:center;padding:14px 16px;background:radial-gradient(80% 90% at 15% 20%,color-mix(in srgb,var(--gold,#C8A24A) 26%,transparent),transparent 70%),var(--surface)}
-.fr-art{position:relative;width:150px;height:150px;display:grid;place-items:center}
 .fr-glow{position:absolute;inset:6px;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--accent) 28%,transparent),transparent 70%);filter:blur(2px)}
-.fr-art svg{position:relative}
-.fr-info{display:grid;gap:6px;min-width:0}
-.fr-bal{display:flex;align-items:center;gap:8px;font:800 1.7rem var(--display)}
-.fr-bal svg{width:26px;height:26px}.fr-bal span{font-size:.95rem;color:var(--muted,inherit);font-weight:700}
 .shoptabs{display:flex;overflow-x:auto;gap:6px;padding:4px;margin:6px 0 4px;scrollbar-width:none}
 .shoptabs::-webkit-scrollbar{display:none}
 .shoptabs button{flex:none;white-space:nowrap;padding:8px 14px;border-radius:999px}
@@ -825,7 +818,6 @@ html:not([data-theme="light"])[data-pal="brown"]{--accent:#C8905F;--accent-d:#B6
 .dealbox{position:relative;padding:12px;border-radius:26px;background:linear-gradient(135deg,color-mix(in srgb,var(--gold,#C8A24A) 38%,transparent),color-mix(in srgb,var(--accent) 14%,transparent));border:2px solid color-mix(in srgb,var(--gold,#C8A24A) 70%,transparent)}
 .dealbox .dealtag{font:800 .85rem var(--display);color:var(--accent-d);margin:0 4px 8px}
 .dealbox .shopit.v2{max-width:260px;margin-inline:auto}
-@media (max-width:360px){.fitroom{grid-template-columns:1fr;justify-items:center;text-align:center}}
 .shopit.v2 .shi.big[style*="background"]{background:var(--sw)!important}
 .shopit.v2 .shi.big.sw{box-shadow:inset 0 0 0 4px rgba(255,255,255,.55),0 4px 12px rgba(0,0,0,.2)}
 /* ===== تحسينات: شريط التقدم، القراءة، الألعاب ===== */
@@ -1163,19 +1155,9 @@ section.unit .uh .un small{font:700 .62rem var(--display);opacity:.85}
 .ln-row.cur .ln-st{background:var(--accent);color:var(--on-accent,#04210f)}
 .ln-row.lock{opacity:.55;cursor:default}
 .ln-row:focus-visible,.ln-go:focus-visible,.ln-tool:focus-visible{outline:3px solid #d9b45a;outline-offset:2px}
-.lt-t{flex:1;text-align:center;font-weight:800;opacity:.8;font-size:.95rem}
-.li-hero{text-align:center;padding:14px 0 6px}
-.li-no{display:grid;place-items:center;align-content:center;width:84px;height:84px;margin:0 auto 12px;border-radius:24px;background:var(--accent);color:var(--on-accent,#04210f);font:900 2rem/1 var(--display)}
-.li-no small{font:700 .7rem var(--display)}
-.li-hero h2{margin:0 0 4px;font-size:1.5rem}.li-hero p{margin:0}
 .li-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:16px 0}
 .li-stats div{display:grid;gap:2px;padding:12px 6px;border-radius:16px;border:1px solid var(--line);background:var(--surface);text-align:center}
 .li-stats b{font:900 1.4rem var(--display);color:var(--accent)}.li-stats span{font-size:.82rem;opacity:.75}
-.li-h{margin:18px 4px 8px;font-size:1rem}
-.li-pts,.li-how{margin:0;padding:0;list-style:none;display:grid;gap:8px;counter-reset:n}
-.li-pts li,.li-how li{position:relative;padding:12px 14px 12px 14px;padding-inline-start:44px;border-radius:14px;border:1px solid var(--line);background:var(--surface);line-height:1.7;font-size:.95rem}
-.li-pts li::before{content:"✦";position:absolute;inset-inline-start:14px;top:11px;color:#d9b45a}
-.li-how li{counter-increment:n}.li-how li::before{content:counter(n);position:absolute;inset-inline-start:12px;top:10px;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--accent);color:var(--on-accent,#04210f);font:800 .8rem var(--display)}
 .lq-meta{display:flex;justify-content:space-between;gap:8px;margin:6px 2px 0;font-size:.82rem;font-weight:700;opacity:.7}
 .opt{border-radius:16px;min-height:58px}
 .opt .k{border-radius:50%;width:34px;height:34px;font-weight:800}
@@ -1632,15 +1614,6 @@ html[data-season="jumua"] .seasonbar{background:linear-gradient(135deg,var(--acc
 #lgm .bc-t{font:800 1.2rem var(--display);margin-bottom:6px}
 #lgm p{margin:0 0 12px;line-height:1.7}
 /* ===== رسالة الدعاء (نفس هيكل شاشة الترحيب) ===== */
-#duam{position:fixed;inset:0;z-index:99;background:color-mix(in srgb,var(--bg) 90%,transparent);display:grid;place-items:center;padding:16px;overflow:auto}
-#duam[hidden]{display:none}
-#duam .obx{width:min(100%,420px);display:grid;gap:12px}
-#duam .obbub{line-height:1.95;min-height:9em}
-#duam .duafade{display:grid;gap:12px;opacity:0;transform:translateY(10px);transition:opacity .8s,transform .8s;pointer-events:none}
-#duam .duafade.on{opacity:1;transform:none;pointer-events:auto}
-#duam .duat{margin:0;font-family:'Amiri Quran','Amiri',serif;font-size:1.25rem;line-height:2.1;color:var(--accent);text-align:center}
-#duam .obfoot{display:grid;gap:8px}
-@media (prefers-reduced-motion:reduce){#duam .duafade{transition:none}}
 
 /* ===== لمسات يدوية: عدم التناظر الكامل ===== */
 .mggrid .mgcard:nth-child(odd){border-radius:24px 8px 24px 8px}
@@ -1909,9 +1882,6 @@ body[data-tab=ach]{--tabtint:#D9A21B}
 .r5-head{padding:6px 2px 2px}
 .r5-head b{display:block;font:700 2.2rem/1.3 var(--quran)}
 .r5-head p{margin:0;color:var(--mut,#68716c);font-size:.85rem}
-#page .r5 .rd-cont{display:flex!important;align-items:center;justify-content:space-between;width:100%;padding:18px!important;border:0!important;border-radius:20px!important;background:#0e3f37!important;color:#eef3ee!important;box-shadow:none!important;text-align:start;margin:4px 0 0!important}
-#page .r5 .rd-cont b{font:700 1.65rem/1.4 var(--quran)!important;color:#fff!important;display:block}
-#page .r5 .rd-cont small{opacity:.8;color:#cfe3da!important}
 .r5-tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .r5-tile{display:grid;align-content:start;gap:3px;padding:14px;border-radius:18px;border:1.5px solid var(--line);background:none;color:inherit;text-align:start;font:inherit;min-height:104px}
 .r5-tile small{color:var(--mut,#68716c);font-size:.78rem}
@@ -1930,7 +1900,6 @@ body[data-tab=ach]{--tabtint:#D9A21B}
 #page #rlist .srow.r4-done{border-bottom-color:#2f9e6a!important}
 body:has(.bk3) #top,body:has(.bk3) .topwrap,body:has(.bk3) #nav{display:none!important}
 .r5-head p{margin-top:6px!important}
-#page .r5 .rd-cont{background-image:none!important}
 .bk3 .bk-pick .btn{background:none!important;color:var(--fg)!important;border:1px solid var(--line)!important;box-shadow:none!important}
 .bk3 .bk-pick .btn.gold{background:var(--acc)!important;color:var(--bg)!important;border-color:var(--acc)!important}
 /* ===== القارئ الصامت v3: أشرطة ثابتة، ألوان حية ===== */
@@ -5552,12 +5521,6 @@ function loadEN(){
 /* ترجمة الآيات: الإنجليزية (Pickthall) مضمّنة، والفرنسية تُجلب وقت الحاجة من خدمة خارجية وتُخزَّن في المتصفح */
 let FRC={};
 function trLang(){return LANG==='fr'?'fr':'en'}
-function loadFR(n){
-  if(FRC[n])return Promise.resolve(FRC[n]);
-  try{const c=localStorage.getItem('nf-fr-'+n);if(c){FRC[n]=JSON.parse(c);return Promise.resolve(FRC[n])}}catch(e){}
-  return fetch('https://api.alquran.cloud/v1/surah/'+n+'/fr.hamidullah').then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){
-    const arr=j.data.ayahs.map(function(x){return x.text});if(!arr.length)throw 0;FRC[n]=arr;try{localStorage.setItem('nf-fr-'+n,JSON.stringify(arr))}catch(e){}return arr});
-}
 /* الترجمة الفرنسية (Hamidullah عبر alquran.cloud) معطّلة مؤقتًا حتى يُتحقق من ترخيصها */
 function loadTR(n){return trLang()==='fr'?Promise.resolve(null):loadEN()}
 function trAyah(i,k){if(trLang()==='fr')return FRC[i]&&FRC[i][k];return EN&&EN[i-1]&&EN[i-1][k]}
@@ -5833,27 +5796,7 @@ const HG=[['الفاتحة',[1]],['جزء عمّ',range(78,114).reverse()],['ج�
 const HS=[].concat.apply([],HG.map(function(g){return g[1]}));
 function hCount(s){return (S.hifz[s]||[]).length}
 let HV=0;
-function learnHifz(){
-  const box=$('#hifzbox');if(!box)return;
-  if(HV)return hifzSurah(HV);
-  let tot=0,done=0;HS.forEach(function(s){tot+=AYC[s-1];done+=hCount(s)});
-  box.innerHTML='<div class="say"><div class="mas">'+hoopoe('happy',88)+'</div><div class="bubble"><p>مسار الحفظ يشمل كل سور القرآن: يبدأ بالفاتحة ثم قصار السور من الناس صعودًا حتى البقرة. استمع إلى الآية، كرّرها، ثم اختبر نفسك.</p></div></div>'+
-   '<div class="card" style="margin-bottom:10px"><div class="row" style="display:flex;justify-content:space-between"><b>تقدّمك في الحفظ</b><small class="muted">'+N(done)+' من '+N(tot)+' آية</small></div><div class="pbar gold" style="margin-top:6px"><i style="width:'+(done/tot*100)+'%"></i></div></div>'+
-   HG.map(function(g){return '<h3 class="hgh">'+g[0]+'</h3><div class="hifz">'+g[1].map(function(s){const c=hCount(s),t=AYC[s-1];return '<button class="hrow" data-hs="'+s+'"><b>'+SN[s-1]+'</b><div class="pbar"><i style="width:'+(c/t*100)+'%"></i></div><small class="muted">'+N(c)+'/'+N(t)+'</small></button>'}).join('')+'</div>'}).join('')+
-   '<p class="fine">كل سور المصحف مرتبة للحفظ: الفاتحة، ثم من الناس صعودًا إلى البقرة. مراجعة الحفظ على شيخ متقن تبقى الأصل.</p>';
-}
-function hifzSurah(s){
-  const box=$('#hifzbox');
-  loadQ().then(function(){
-    const vs=Q.v[s-1],mem=S.hifz[s]||[];
-    box.innerHTML='<div class="rhead"><button class="iconbtn" data-act="hback" aria-label="رجوع">'+IC.back+'</button><h2>حفظ سورة '+SN[s-1]+'</h2><span></span></div>'+
-     '<div class="opts2" style="margin:6px 0"><button class="tag" data-act="hhide" aria-pressed="'+(!!HV_HIDE)+'">إخفاء النص (اختبر نفسك)</button></div>'+
-     '<div class="hifz">'+vs.map(function(t,k){const a=k+1,m=mem.includes(a);
-       return '<div class="card day"><p class="ayt'+(HV_HIDE&&!m?' hid':'')+'" style="font:400 1.45rem/2.1 var(--quran)'+(HV_HIDE?';filter:blur(7px)':'')+'" data-ht>'+t+' <span class="no" style="cursor:default">'+N(a)+'</span></p>'+
-       '<div class="acts"><button data-hpa="'+a+'" data-hs2="'+s+'">استمع</button><button data-hvoice="'+a+'" data-hs2="'+s+'">نطقي</button>'+(HV_HIDE?'<button data-hpeek>أظهر</button>':'')+'<button class="rd'+(m?' done':'')+'" data-hmem="'+a+'" data-hs2="'+s+'">'+(m?'حفظتها ✓':'حفظتها')+'</button></div></div>'}).join('')+'</div>'+
-     '<button class="btn gold" style="margin-top:10px" data-act="hquiz" data-hs2="'+s+'">اختبرني في هذه السورة</button>';
-  });
-}
+var learnHifz,hifzSurah; /* تعريفهما في hifz2.js */
 let HV_HIDE=false;
 function hifzMem(s,a){
   const m=S.hifz[s]||(S.hifz[s]=[]),i=m.indexOf(a);
@@ -6143,7 +6086,7 @@ function obFinish(){
 }
 
 /* ---------- الحساب والمزامنة ---------- */
-let ACCT=null,PUSHT=0,LASTPULL=0;
+let ACCT=null,PUSHT=0;
 function schedulePush(){
   if(!DBH||!UID||!(S.acct&&S.acct.linked))return;
   clearTimeout(PUSHT);PUSHT=setTimeout(pushNow,4000);
@@ -6324,11 +6267,7 @@ function hpImage(mood,size){
     im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);
   });
 }
-function shareApp(){
-  const txt='نور الفرقان — تعلّم دينك خطوة خطوة مع الهدهد';let url='';try{url=location.href}catch(e){}
-  const copy=function(){try{navigator.clipboard.writeText(txt+(url?'\n'+url:'')).then(function(){toast('تم نسخ نص المشاركة')},function(){shareCard()})}catch(e){shareCard()}};
-  if(navigator.share){navigator.share({title:'نور الفرقان',text:txt,url:url||undefined}).catch(function(e){if(e&&e.name!=='AbortError')copy()})}else copy();
-}
+var shareApp; /* تعريفها في ui3.js */
 function shareCard(){
   const cs=getComputedStyle(document.documentElement),g=function(v){return cs.getPropertyValue(v).trim()};
   hpImage('cheer',360).then(function(im){
@@ -6358,26 +6297,6 @@ function shareCard(){
 /* ---------- المساعد ---------- */
 let AS=[];
 function openAssistant(){openOverlay();renderAssistant()}
-function renderAssistant(){
-  $('#lesson').innerHTML='<div class="ltop"><button class="xbtn" data-act="leave" aria-label="إغلاق">'+IC.x+'</button><h2 style="flex:1;font-size:1.2rem">اسأل هدهد</h2></div><div class="lmain" id="aslog">'+
-   '<div class="say"><div class="mas">'+hoopoe('think',72)+'</div><div class="bubble"><p>اسألني عن آية أو سورة أو معلومة في الدين. أجيب باختصار، وفي الفتاوى والمسائل الخلافية أحيلك إلى أهل العلم.</p></div></div>'+
-   AS.map(function(m){return '<div class="card" style="'+(m.r==='u'?'background:var(--accent-soft)':'')+'"><p style="white-space:pre-wrap">'+esc(m.t)+'</p></div>'}).join('')+'<div id="asa"></div></div>'+
-   '<div class="lfoot"><div class="in" style="display:grid;gap:8px"><p class="muted" style="font-size:.78rem;text-align:center;margin:0">'+esc(g3(['ليست فتوى. في المسائل الخلافية والحالات الخاصة اسأل عالمًا موثوقًا.','Not a fatwa. For disputed matters and personal cases, ask a trusted scholar.','Ce n’est pas une fatwa. Pour les questions controversées et les cas particuliers, demandez à un savant de confiance.']))+'</p><input type="text" id="asq" placeholder="اكتب سؤالك" maxlength="300" aria-label="سؤالك"><button class="btn" data-act="ask-send">أرسل</button></div></div>';
-}
-function askSend(){
-  const inp=$('#asq'),q=(inp.value||'').trim();if(!q)return;
-  if(!window.claude||!claude.use){toast('المساعد غير متاح في هذا العرض');return}
-  inp.value='';AS.push({r:'u',t:q});renderAssistant();
-  const out=$('#asa');out.innerHTML='<div class="card"><p class="muted">جارٍ التفكير…</p></div>';
-  const hist=AS.slice(-7,-1).map(function(m){return (m.r==='u'?'السائل: ':'المساعد: ')+m.t}).join('\n');
-  const prompt='أنت «هدهد»، مساعد تعليمي في تطبيق إسلامي. أجب بالعربية الفصحى المبسطة في خمس جمل أو أقل. اذكر الآيات والأحاديث فقط إن كنت متأكدًا من نصها ومصدرها، وإلا فاشرح المعنى دون اقتباس. لا تفتِ في المسائل الخلافية أو الشخصية، وقل إن الأولى سؤال عالم موثوق. إن لم تعرف فقل لا أعرف.\n\n'+(hist?'المحادثة السابقة:\n'+hist+'\n\n':'')+'السؤال: '+q;
-  claude.use('sample').then(function(sm){
-    if(!sm){out.innerHTML='<div class="card"><p>المساعد غير متاح في هذا العرض.</p></div>';return}
-    return sm(prompt,{cache:false,modelTier:'default',onText:function(u){out.innerHTML='<div class="card"><p style="white-space:pre-wrap">'+esc(u.text)+'</p></div>'}}).then(function(r){
-      AS.push({r:'a',t:r.text});renderAssistant();SND.coin();
-    });
-  }).catch(function(e){out.innerHTML='<div class="card"><p>تعذّر الحصول على إجابة'+(e&&e.code==='rate_limited'?' (كثرة الطلبات، حاول بعد قليل)':e&&e.code==='not_granted'?' (لم تُمنح الإذن)':'')+'.</p></div>'});
-}
 
 /* ---------- تحدٍّ مباشر بين جهازين ---------- */
 let DU=null;
@@ -6608,32 +6527,7 @@ function speakQuestion(){
   };
 })();
 /* شهادة إتمام وحدة */
-function certCard(ui){
-  const u=DATA[ui];if(!u)return;
-  const cs=getComputedStyle(document.documentElement),g=function(v,d){return (cs.getPropertyValue(v)||'').trim()||d};
-  hpImage('cheer',300).then(function(im){
-    const c=document.createElement('canvas');c.width=1400;c.height=990;const x=c.getContext('2d');
-    x.fillStyle='#F6EAC0';x.fillRect(0,0,1400,990);
-    x.strokeStyle='#0A5A37';x.lineWidth=18;x.strokeRect(36,36,1328,918);
-    x.strokeStyle='#D9A21B';x.lineWidth=5;x.strokeRect(66,66,1268,858);
-    x.textAlign='center';x.direction=LANG==='ar'?'rtl':'ltr';
-    x.fillStyle='#0A4A30';x.font='700 76px "Tajawal",Tahoma,sans-serif';x.fillText(g3(["شهادة إتمام","Certificate of Completion","Certificat de réussite"]),700,200);
-    if(im)x.drawImage(im,550,230,300,300);
-    x.fillStyle='#10241B';x.font='500 40px Tahoma,sans-serif';
-    const nm=(S.prof&&S.prof.name)?S.prof.name:g3(["صديقي","Friend","Cher ami"]);
-    x.font='700 62px Tahoma,sans-serif';x.fillText(nm,700,610);
-    x.font='500 38px Tahoma,sans-serif';x.fillStyle='#46563E';x.fillText(g3(["أتمّ جميع دروس الوحدة","has completed all lessons of the unit","a terminé toutes les leçons de l’unité"]),700,675);
-    x.fillStyle='#0A5A37';x.font='700 56px Tahoma,sans-serif';x.fillText('« '+T(u.title)+' »',700,755);
-    x.fillStyle='#46563E';x.font='500 32px Tahoma,sans-serif';
-    let ds='';try{ds=new Date().toLocaleDateString(LANG==='ar'?'ar-DZ-u-nu-latn':LANG)}catch(e){ds=ymd(new Date())}
-    x.fillText(ds+'  ·  '+T('نور الفرقان'),700,860);
-    c.toBlob(function(b){if(!b){toast(g3(["تعذّر إنشاء الشهادة","Could not create the certificate","Impossible de créer le certificat"]));return}
-      if(!window.claude||!claude.use){toast(g3(["الحفظ غير متاح","Saving is not available","L’enregistrement n’est pas disponible"]));return}
-      claude.use('downloads').then(function(D){if(!D){toast(g3(["الحفظ غير متاح في هذا العرض","Saving is not available in this view","L’enregistrement n’est pas disponible ici"]));return}
-        D.save({filename:'certificate-'+(ui+1)+'.png',data:b}).then(function(){toast(g3(["تم الحفظ","Saved","Enregistré"]))}).catch(function(){toast(g3(["لم تُحفظ الشهادة","Certificate not saved","Certificat non enregistré"]))})}).catch(function(){});
-    },'image/png');
-  });
-}
+var certCard; /* تعريفها في cert2.js */
 (function(){
   const _pl=pageLearn;
   pageLearn=function(){
@@ -7443,7 +7337,6 @@ function pageSchool(){
 }
 
 /* ---------- قارئ الدرس ---------- */
-function openSchLesson(id){openOverlay();renderSchLesson(id)}
 function renderSchLesson(id){
   const l=schLes(id);if(!l)return;
   const s=schS(),r=s['r:'+id],i=SCH.indexOf(l),nx=SCH[i+1];

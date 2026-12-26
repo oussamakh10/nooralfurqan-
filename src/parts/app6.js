@@ -80,7 +80,7 @@ function obFinish(){
 }
 
 /* ---------- الحساب والمزامنة ---------- */
-let ACCT=null,PUSHT=0,LASTPULL=0;
+let ACCT=null,PUSHT=0;
 function schedulePush(){
   if(!DBH||!UID||!(S.acct&&S.acct.linked))return;
   clearTimeout(PUSHT);PUSHT=setTimeout(pushNow,4000);
@@ -261,11 +261,7 @@ function hpImage(mood,size){
     im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);
   });
 }
-function shareApp(){
-  const txt='نور الفرقان — تعلّم دينك خطوة خطوة مع الهدهد';let url='';try{url=location.href}catch(e){}
-  const copy=function(){try{navigator.clipboard.writeText(txt+(url?'\n'+url:'')).then(function(){toast('تم نسخ نص المشاركة')},function(){shareCard()})}catch(e){shareCard()}};
-  if(navigator.share){navigator.share({title:'نور الفرقان',text:txt,url:url||undefined}).catch(function(e){if(e&&e.name!=='AbortError')copy()})}else copy();
-}
+var shareApp; /* تعريفها في ui3.js */
 function shareCard(){
   const cs=getComputedStyle(document.documentElement),g=function(v){return cs.getPropertyValue(v).trim()};
   hpImage('cheer',360).then(function(im){
@@ -295,26 +291,6 @@ function shareCard(){
 /* ---------- المساعد ---------- */
 let AS=[];
 function openAssistant(){openOverlay();renderAssistant()}
-function renderAssistant(){
-  $('#lesson').innerHTML='<div class="ltop"><button class="xbtn" data-act="leave" aria-label="إغلاق">'+IC.x+'</button><h2 style="flex:1;font-size:1.2rem">اسأل هدهد</h2></div><div class="lmain" id="aslog">'+
-   '<div class="say"><div class="mas">'+hoopoe('think',72)+'</div><div class="bubble"><p>اسألني عن آية أو سورة أو معلومة في الدين. أجيب باختصار، وفي الفتاوى والمسائل الخلافية أحيلك إلى أهل العلم.</p></div></div>'+
-   AS.map(function(m){return '<div class="card" style="'+(m.r==='u'?'background:var(--accent-soft)':'')+'"><p style="white-space:pre-wrap">'+esc(m.t)+'</p></div>'}).join('')+'<div id="asa"></div></div>'+
-   '<div class="lfoot"><div class="in" style="display:grid;gap:8px"><p class="muted" style="font-size:.78rem;text-align:center;margin:0">'+esc(g3(['ليست فتوى. في المسائل الخلافية والحالات الخاصة اسأل عالمًا موثوقًا.','Not a fatwa. For disputed matters and personal cases, ask a trusted scholar.','Ce n’est pas une fatwa. Pour les questions controversées et les cas particuliers, demandez à un savant de confiance.']))+'</p><input type="text" id="asq" placeholder="اكتب سؤالك" maxlength="300" aria-label="سؤالك"><button class="btn" data-act="ask-send">أرسل</button></div></div>';
-}
-function askSend(){
-  const inp=$('#asq'),q=(inp.value||'').trim();if(!q)return;
-  if(!window.claude||!claude.use){toast('المساعد غير متاح في هذا العرض');return}
-  inp.value='';AS.push({r:'u',t:q});renderAssistant();
-  const out=$('#asa');out.innerHTML='<div class="card"><p class="muted">جارٍ التفكير…</p></div>';
-  const hist=AS.slice(-7,-1).map(function(m){return (m.r==='u'?'السائل: ':'المساعد: ')+m.t}).join('\n');
-  const prompt='أنت «هدهد»، مساعد تعليمي في تطبيق إسلامي. أجب بالعربية الفصحى المبسطة في خمس جمل أو أقل. اذكر الآيات والأحاديث فقط إن كنت متأكدًا من نصها ومصدرها، وإلا فاشرح المعنى دون اقتباس. لا تفتِ في المسائل الخلافية أو الشخصية، وقل إن الأولى سؤال عالم موثوق. إن لم تعرف فقل لا أعرف.\n\n'+(hist?'المحادثة السابقة:\n'+hist+'\n\n':'')+'السؤال: '+q;
-  claude.use('sample').then(function(sm){
-    if(!sm){out.innerHTML='<div class="card"><p>المساعد غير متاح في هذا العرض.</p></div>';return}
-    return sm(prompt,{cache:false,modelTier:'default',onText:function(u){out.innerHTML='<div class="card"><p style="white-space:pre-wrap">'+esc(u.text)+'</p></div>'}}).then(function(r){
-      AS.push({r:'a',t:r.text});renderAssistant();SND.coin();
-    });
-  }).catch(function(e){out.innerHTML='<div class="card"><p>تعذّر الحصول على إجابة'+(e&&e.code==='rate_limited'?' (كثرة الطلبات، حاول بعد قليل)':e&&e.code==='not_granted'?' (لم تُمنح الإذن)':'')+'.</p></div>'});
-}
 
 /* ---------- تحدٍّ مباشر بين جهازين ---------- */
 let DU=null;

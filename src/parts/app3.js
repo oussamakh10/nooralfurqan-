@@ -35,12 +35,6 @@ function loadEN(){
 /* ترجمة الآيات: الإنجليزية (Pickthall) مضمّنة، والفرنسية تُجلب وقت الحاجة من خدمة خارجية وتُخزَّن في المتصفح */
 let FRC={};
 function trLang(){return LANG==='fr'?'fr':'en'}
-function loadFR(n){
-  if(FRC[n])return Promise.resolve(FRC[n]);
-  try{const c=localStorage.getItem('nf-fr-'+n);if(c){FRC[n]=JSON.parse(c);return Promise.resolve(FRC[n])}}catch(e){}
-  return fetch('https://api.alquran.cloud/v1/surah/'+n+'/fr.hamidullah').then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){
-    const arr=j.data.ayahs.map(function(x){return x.text});if(!arr.length)throw 0;FRC[n]=arr;try{localStorage.setItem('nf-fr-'+n,JSON.stringify(arr))}catch(e){}return arr});
-}
 /* الترجمة الفرنسية (Hamidullah عبر alquran.cloud) معطّلة مؤقتًا حتى يُتحقق من ترخيصها */
 function loadTR(n){return trLang()==='fr'?Promise.resolve(null):loadEN()}
 function trAyah(i,k){if(trLang()==='fr')return FRC[i]&&FRC[i][k];return EN&&EN[i-1]&&EN[i-1][k]}

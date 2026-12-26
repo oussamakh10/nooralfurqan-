@@ -47,32 +47,7 @@ function speakQuestion(){
   };
 })();
 /* شهادة إتمام وحدة */
-function certCard(ui){
-  const u=DATA[ui];if(!u)return;
-  const cs=getComputedStyle(document.documentElement),g=function(v,d){return (cs.getPropertyValue(v)||'').trim()||d};
-  hpImage('cheer',300).then(function(im){
-    const c=document.createElement('canvas');c.width=1400;c.height=990;const x=c.getContext('2d');
-    x.fillStyle='#F6EAC0';x.fillRect(0,0,1400,990);
-    x.strokeStyle='#0A5A37';x.lineWidth=18;x.strokeRect(36,36,1328,918);
-    x.strokeStyle='#D9A21B';x.lineWidth=5;x.strokeRect(66,66,1268,858);
-    x.textAlign='center';x.direction=LANG==='ar'?'rtl':'ltr';
-    x.fillStyle='#0A4A30';x.font='700 76px "Tajawal",Tahoma,sans-serif';x.fillText(g3(["شهادة إتمام","Certificate of Completion","Certificat de réussite"]),700,200);
-    if(im)x.drawImage(im,550,230,300,300);
-    x.fillStyle='#10241B';x.font='500 40px Tahoma,sans-serif';
-    const nm=(S.prof&&S.prof.name)?S.prof.name:g3(["صديقي","Friend","Cher ami"]);
-    x.font='700 62px Tahoma,sans-serif';x.fillText(nm,700,610);
-    x.font='500 38px Tahoma,sans-serif';x.fillStyle='#46563E';x.fillText(g3(["أتمّ جميع دروس الوحدة","has completed all lessons of the unit","a terminé toutes les leçons de l’unité"]),700,675);
-    x.fillStyle='#0A5A37';x.font='700 56px Tahoma,sans-serif';x.fillText('« '+T(u.title)+' »',700,755);
-    x.fillStyle='#46563E';x.font='500 32px Tahoma,sans-serif';
-    let ds='';try{ds=new Date().toLocaleDateString(LANG==='ar'?'ar-DZ-u-nu-latn':LANG)}catch(e){ds=ymd(new Date())}
-    x.fillText(ds+'  ·  '+T('نور الفرقان'),700,860);
-    c.toBlob(function(b){if(!b){toast(g3(["تعذّر إنشاء الشهادة","Could not create the certificate","Impossible de créer le certificat"]));return}
-      if(!window.claude||!claude.use){toast(g3(["الحفظ غير متاح","Saving is not available","L’enregistrement n’est pas disponible"]));return}
-      claude.use('downloads').then(function(D){if(!D){toast(g3(["الحفظ غير متاح في هذا العرض","Saving is not available in this view","L’enregistrement n’est pas disponible ici"]));return}
-        D.save({filename:'certificate-'+(ui+1)+'.png',data:b}).then(function(){toast(g3(["تم الحفظ","Saved","Enregistré"]))}).catch(function(){toast(g3(["لم تُحفظ الشهادة","Certificate not saved","Certificat non enregistré"]))})}).catch(function(){});
-    },'image/png');
-  });
-}
+var certCard; /* تعريفها في cert2.js */
 (function(){
   const _pl=pageLearn;
   pageLearn=function(){

@@ -65,7 +65,6 @@ function pageSchool(){
 }
 
 /* ---------- قارئ الدرس ---------- */
-function openSchLesson(id){openOverlay();renderSchLesson(id)}
 function renderSchLesson(id){
   const l=schLes(id);if(!l)return;
   const s=schS(),r=s['r:'+id],i=SCH.indexOf(l),nx=SCH[i+1];

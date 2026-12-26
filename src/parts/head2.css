@@ -63,7 +63,6 @@
 .lb div{display:flex;gap:10px;align-items:center;border:2px solid var(--line);border-radius:14px;background:var(--surface);padding:4px 12px;font-weight:700}
 .lb div.me{border-color:var(--gold);background:color-mix(in srgb,var(--gold) 18%,var(--surface))}
 .lb span:last-child{margin-inline-start:auto;font-variant-numeric:tabular-nums}
-.dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--gold);margin-inline-end:6px}
 
 .ayt{font-size:calc(1.75rem*var(--qs,1))}
 .bsm{font-size:calc(1.7rem*var(--qs,1))}
@@ -498,13 +497,7 @@ html:not([data-theme="light"])[data-pal="teal"]{--accent:#3FC8C4;--accent-d:#2BB
 html:not([data-theme="light"])[data-pal="brown"]{--accent:#C8905F;--accent-d:#B67C48;--accent-soft:#33241A;--on-accent:#2A180B;--c1:#C8905F}
 }
 /* ===== المتجر v2 ===== */
-.fitroom{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:center;padding:14px 16px;background:radial-gradient(80% 90% at 15% 20%,color-mix(in srgb,var(--gold,#C8A24A) 26%,transparent),transparent 70%),var(--surface)}
-.fr-art{position:relative;width:150px;height:150px;display:grid;place-items:center}
 .fr-glow{position:absolute;inset:6px;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--accent) 28%,transparent),transparent 70%);filter:blur(2px)}
-.fr-art svg{position:relative}
-.fr-info{display:grid;gap:6px;min-width:0}
-.fr-bal{display:flex;align-items:center;gap:8px;font:800 1.7rem var(--display)}
-.fr-bal svg{width:26px;height:26px}.fr-bal span{font-size:.95rem;color:var(--muted,inherit);font-weight:700}
 .shoptabs{display:flex;overflow-x:auto;gap:6px;padding:4px;margin:6px 0 4px;scrollbar-width:none}
 .shoptabs::-webkit-scrollbar{display:none}
 .shoptabs button{flex:none;white-space:nowrap;padding:8px 14px;border-radius:999px}
@@ -523,7 +516,6 @@ html:not([data-theme="light"])[data-pal="brown"]{--accent:#C8905F;--accent-d:#B6
 .dealbox{position:relative;padding:12px;border-radius:26px;background:linear-gradient(135deg,color-mix(in srgb,var(--gold,#C8A24A) 38%,transparent),color-mix(in srgb,var(--accent) 14%,transparent));border:2px solid color-mix(in srgb,var(--gold,#C8A24A) 70%,transparent)}
 .dealbox .dealtag{font:800 .85rem var(--display);color:var(--accent-d);margin:0 4px 8px}
 .dealbox .shopit.v2{max-width:260px;margin-inline:auto}
-@media (max-width:360px){.fitroom{grid-template-columns:1fr;justify-items:center;text-align:center}}
 .shopit.v2 .shi.big[style*="background"]{background:var(--sw)!important}
 .shopit.v2 .shi.big.sw{box-shadow:inset 0 0 0 4px rgba(255,255,255,.55),0 4px 12px rgba(0,0,0,.2)}
 /* ===== تحسينات: شريط التقدم، القراءة، الألعاب ===== */
@@ -861,19 +853,9 @@ section.unit .uh .un small{font:700 .62rem var(--display);opacity:.85}
 .ln-row.cur .ln-st{background:var(--accent);color:var(--on-accent,#04210f)}
 .ln-row.lock{opacity:.55;cursor:default}
 .ln-row:focus-visible,.ln-go:focus-visible,.ln-tool:focus-visible{outline:3px solid #d9b45a;outline-offset:2px}
-.lt-t{flex:1;text-align:center;font-weight:800;opacity:.8;font-size:.95rem}
-.li-hero{text-align:center;padding:14px 0 6px}
-.li-no{display:grid;place-items:center;align-content:center;width:84px;height:84px;margin:0 auto 12px;border-radius:24px;background:var(--accent);color:var(--on-accent,#04210f);font:900 2rem/1 var(--display)}
-.li-no small{font:700 .7rem var(--display)}
-.li-hero h2{margin:0 0 4px;font-size:1.5rem}.li-hero p{margin:0}
 .li-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:16px 0}
 .li-stats div{display:grid;gap:2px;padding:12px 6px;border-radius:16px;border:1px solid var(--line);background:var(--surface);text-align:center}
 .li-stats b{font:900 1.4rem var(--display);color:var(--accent)}.li-stats span{font-size:.82rem;opacity:.75}
-.li-h{margin:18px 4px 8px;font-size:1rem}
-.li-pts,.li-how{margin:0;padding:0;list-style:none;display:grid;gap:8px;counter-reset:n}
-.li-pts li,.li-how li{position:relative;padding:12px 14px 12px 14px;padding-inline-start:44px;border-radius:14px;border:1px solid var(--line);background:var(--surface);line-height:1.7;font-size:.95rem}
-.li-pts li::before{content:"✦";position:absolute;inset-inline-start:14px;top:11px;color:#d9b45a}
-.li-how li{counter-increment:n}.li-how li::before{content:counter(n);position:absolute;inset-inline-start:12px;top:10px;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--accent);color:var(--on-accent,#04210f);font:800 .8rem var(--display)}
 .lq-meta{display:flex;justify-content:space-between;gap:8px;margin:6px 2px 0;font-size:.82rem;font-weight:700;opacity:.7}
 .opt{border-radius:16px;min-height:58px}
 .opt .k{border-radius:50%;width:34px;height:34px;font-weight:800}
@@ -1330,15 +1312,6 @@ html[data-season="jumua"] .seasonbar{background:linear-gradient(135deg,var(--acc
 #lgm .bc-t{font:800 1.2rem var(--display);margin-bottom:6px}
 #lgm p{margin:0 0 12px;line-height:1.7}
 /* ===== رسالة الدعاء (نفس هيكل شاشة الترحيب) ===== */
-#duam{position:fixed;inset:0;z-index:99;background:color-mix(in srgb,var(--bg) 90%,transparent);display:grid;place-items:center;padding:16px;overflow:auto}
-#duam[hidden]{display:none}
-#duam .obx{width:min(100%,420px);display:grid;gap:12px}
-#duam .obbub{line-height:1.95;min-height:9em}
-#duam .duafade{display:grid;gap:12px;opacity:0;transform:translateY(10px);transition:opacity .8s,transform .8s;pointer-events:none}
-#duam .duafade.on{opacity:1;transform:none;pointer-events:auto}
-#duam .duat{margin:0;font-family:'Amiri Quran','Amiri',serif;font-size:1.25rem;line-height:2.1;color:var(--accent);text-align:center}
-#duam .obfoot{display:grid;gap:8px}
-@media (prefers-reduced-motion:reduce){#duam .duafade{transition:none}}
 
 /* ===== لمسات يدوية: عدم التناظر الكامل ===== */
 .mggrid .mgcard:nth-child(odd){border-radius:24px 8px 24px 8px}
@@ -1607,9 +1580,6 @@ body[data-tab=ach]{--tabtint:#D9A21B}
 .r5-head{padding:6px 2px 2px}
 .r5-head b{display:block;font:700 2.2rem/1.3 var(--quran)}
 .r5-head p{margin:0;color:var(--mut,#68716c);font-size:.85rem}
-#page .r5 .rd-cont{display:flex!important;align-items:center;justify-content:space-between;width:100%;padding:18px!important;border:0!important;border-radius:20px!important;background:#0e3f37!important;color:#eef3ee!important;box-shadow:none!important;text-align:start;margin:4px 0 0!important}
-#page .r5 .rd-cont b{font:700 1.65rem/1.4 var(--quran)!important;color:#fff!important;display:block}
-#page .r5 .rd-cont small{opacity:.8;color:#cfe3da!important}
 .r5-tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .r5-tile{display:grid;align-content:start;gap:3px;padding:14px;border-radius:18px;border:1.5px solid var(--line);background:none;color:inherit;text-align:start;font:inherit;min-height:104px}
 .r5-tile small{color:var(--mut,#68716c);font-size:.78rem}
@@ -1628,7 +1598,6 @@ body[data-tab=ach]{--tabtint:#D9A21B}
 #page #rlist .srow.r4-done{border-bottom-color:#2f9e6a!important}
 body:has(.bk3) #top,body:has(.bk3) .topwrap,body:has(.bk3) #nav{display:none!important}
 .r5-head p{margin-top:6px!important}
-#page .r5 .rd-cont{background-image:none!important}
 .bk3 .bk-pick .btn{background:none!important;color:var(--fg)!important;border:1px solid var(--line)!important;box-shadow:none!important}
 .bk3 .bk-pick .btn.gold{background:var(--acc)!important;color:var(--bg)!important;border-color:var(--acc)!important}
 /* ===== القارئ الصامت v3: أشرطة ثابتة، ألوان حية ===== */

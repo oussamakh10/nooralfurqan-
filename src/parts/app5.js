@@ -49,27 +49,7 @@ const HG=[['الفاتحة',[1]],['جزء عمّ',range(78,114).reverse()],['ج�
 const HS=[].concat.apply([],HG.map(function(g){return g[1]}));
 function hCount(s){return (S.hifz[s]||[]).length}
 let HV=0;
-function learnHifz(){
-  const box=$('#hifzbox');if(!box)return;
-  if(HV)return hifzSurah(HV);
-  let tot=0,done=0;HS.forEach(function(s){tot+=AYC[s-1];done+=hCount(s)});
-  box.innerHTML='<div class="say"><div class="mas">'+hoopoe('happy',88)+'</div><div class="bubble"><p>مسار الحفظ يشمل كل سور القرآن: يبدأ بالفاتحة ثم قصار السور من الناس صعودًا حتى البقرة. استمع إلى الآية، كرّرها، ثم اختبر نفسك.</p></div></div>'+
-   '<div class="card" style="margin-bottom:10px"><div class="row" style="display:flex;justify-content:space-between"><b>تقدّمك في الحفظ</b><small class="muted">'+N(done)+' من '+N(tot)+' آية</small></div><div class="pbar gold" style="margin-top:6px"><i style="width:'+(done/tot*100)+'%"></i></div></div>'+
-   HG.map(function(g){return '<h3 class="hgh">'+g[0]+'</h3><div class="hifz">'+g[1].map(function(s){const c=hCount(s),t=AYC[s-1];return '<button class="hrow" data-hs="'+s+'"><b>'+SN[s-1]+'</b><div class="pbar"><i style="width:'+(c/t*100)+'%"></i></div><small class="muted">'+N(c)+'/'+N(t)+'</small></button>'}).join('')+'</div>'}).join('')+
-   '<p class="fine">كل سور المصحف مرتبة للحفظ: الفاتحة، ثم من الناس صعودًا إلى البقرة. مراجعة الحفظ على شيخ متقن تبقى الأصل.</p>';
-}
-function hifzSurah(s){
-  const box=$('#hifzbox');
-  loadQ().then(function(){
-    const vs=Q.v[s-1],mem=S.hifz[s]||[];
-    box.innerHTML='<div class="rhead"><button class="iconbtn" data-act="hback" aria-label="رجوع">'+IC.back+'</button><h2>حفظ سورة '+SN[s-1]+'</h2><span></span></div>'+
-     '<div class="opts2" style="margin:6px 0"><button class="tag" data-act="hhide" aria-pressed="'+(!!HV_HIDE)+'">إخفاء النص (اختبر نفسك)</button></div>'+
-     '<div class="hifz">'+vs.map(function(t,k){const a=k+1,m=mem.includes(a);
-       return '<div class="card day"><p class="ayt'+(HV_HIDE&&!m?' hid':'')+'" style="font:400 1.45rem/2.1 var(--quran)'+(HV_HIDE?';filter:blur(7px)':'')+'" data-ht>'+t+' <span class="no" style="cursor:default">'+N(a)+'</span></p>'+
-       '<div class="acts"><button data-hpa="'+a+'" data-hs2="'+s+'">استمع</button><button data-hvoice="'+a+'" data-hs2="'+s+'">نطقي</button>'+(HV_HIDE?'<button data-hpeek>أظهر</button>':'')+'<button class="rd'+(m?' done':'')+'" data-hmem="'+a+'" data-hs2="'+s+'">'+(m?'حفظتها ✓':'حفظتها')+'</button></div></div>'}).join('')+'</div>'+
-     '<button class="btn gold" style="margin-top:10px" data-act="hquiz" data-hs2="'+s+'">اختبرني في هذه السورة</button>';
-  });
-}
+var learnHifz,hifzSurah; /* تعريفهما في hifz2.js */
 let HV_HIDE=false;
 function hifzMem(s,a){
   const m=S.hifz[s]||(S.hifz[s]=[]),i=m.indexOf(a);
