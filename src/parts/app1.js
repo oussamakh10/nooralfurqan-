@@ -51,6 +51,18 @@ try{
   else{const o=localStorage.getItem('hudhud-v1');if(o){const j=JSON.parse(o);S.xp=j.xp||0;S.done=j.done||{};if(j.last)S.days[j.last]=1}}
 }catch(e){}
 (function(){const t=ymd(new Date());for(const k in S.ayd)if(S.ayd[k]!==t)delete S.ayd[k]})();
+/* مسح التقدّم: نوقف كل كتابة أولًا، وإلا أعاد الحفظ التلقائي عند إغلاق الصفحة ما مسحناه */
+function nfWipe(){
+  let cloud=Promise.resolve();
+  try{if(typeof PUSHT!=='undefined')clearTimeout(PUSHT);
+    if(typeof DBH!=='undefined'&&DBH&&UID&&S.acct&&S.acct.linked)cloud=Promise.all(['data/users/'+UID+'/state','board/'+UID,'reports/'+UID].map(function(p){return Promise.resolve().then(function(){return DBH.doc(p).delete()}).catch(function(){})}))}catch(e){}
+  try{Storage.prototype.setItem=function(){}}catch(e){}
+  Promise.race([cloud,new Promise(function(r){setTimeout(r,4000)})]).then(function(){
+    try{const pr=JSON.parse(localStorage.getItem('nf18-prof'));if(pr&&pr.active)localStorage.removeItem('nf18-snap-'+pr.active)}catch(e){}
+    try{Object.keys(localStorage).forEach(function(k){if(/^(hudhud-|nf-)/.test(k))localStorage.removeItem(k)});sessionStorage.clear()}catch(e){}
+    location.reload();
+  });
+}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}if(typeof schedulePush==='function')schedulePush()}
 function today(){return ymd(new Date())}
 function dayState(){if(S.daily.d!==today())S.daily={d:today(),p:{},c:{}};return S.daily}
