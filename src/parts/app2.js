@@ -36,7 +36,15 @@ function pageHome(){
    '<li>الدروس وبنك الأسئلة كتبها منشئ الموقع من مبادئ متفق عليها، وتُستحسن مراجعتها على يد أهل العلم.</li></ul></div></section>'+
   '<section class="sec"><h2>المنشئ</h2><div class="card creator"><div class="mas">'+hoopoe('cheer',64)+'</div><div><div class="nm">خلوفي أسامة</div><p class="muted">منشئ تطبيق نور الفرقان</p><p class="muted" style="margin-top:6px;font-size:.85rem;font-weight:700;color:var(--ink,inherit)">'+esc(g3(['مساعدة في الحماية والأمان: مصعب شكري','Security & safety assistance: Mosaab Chokri','Aide en protection et sécurité : Mosaab Chokri']))+'</p><p class="muted" style="margin-top:2px;font-size:.85rem;font-weight:700;color:var(--ink,inherit)">'+esc(g3(['مساعدة في التصميم: أسيل','Design assistance: Aseel','Aide en design : Aseel']))+'</p></div></div></section>'+
   '<p class="fine">المحتوى للتعلّم والمراجعة. للفتوى والمسائل الخلافية راجع أهل العلم الموثوقين.</p>';
-  loadVod();renderPrayer();
+  lazyVod();renderPrayer();
+}
+/* آية اليوم تُحمَّل عند الاقتراب منها أو بعد هدوء التطبيق (ملف المصحف 1.3MB) */
+function lazyVod(){
+  const el=$('#vod');if(!el)return;
+  if(Q||!window.IntersectionObserver)return loadVod();
+  let done=false;const run=function(){if(done)return;done=true;io.disconnect();loadVod()};
+  const io=new IntersectionObserver(function(es){if(es.some(function(e){return e.isIntersecting}))run()},{rootMargin:'100px'});
+  io.observe(el);setTimeout(run,6000);
 }
 function loadVod(){
   const v=VOD[dayNo()%VOD.length];
