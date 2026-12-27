@@ -50,7 +50,6 @@ native
 polish
 polish2
 polish3
-splash
 store
 entry
 app9
@@ -162,3 +161,4 @@ homefx58
 homecalm
 welcomefx59
 perf60
+home61

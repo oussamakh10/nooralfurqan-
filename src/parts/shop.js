@@ -44,9 +44,7 @@
     {id:'set:night',sec:'مجموعات',t:'مجموعة الليل',d:'طاقية + وشاح أخضر + فانوس (خصم 20%)',p:0,k:'set',parts:['hat:kufi','neck:scarf','hand:lantern']},
     {id:'scn:sunset',sec:'مشاهد',t:'غروب',d:'مشهد متجر الهدهد',p:150,k:'own',col:'linear-gradient(#f2a65a,#c4506b 60%,#3a2a5e)',eq:'scn',v:'sunset'},
     {id:'scn:oasis',sec:'مشاهد',t:'واحة',d:'مشهد متجر الهدهد',p:150,k:'own',col:'linear-gradient(#7fd1c7,#2f8f6b 65%,#164d3b)',eq:'scn',v:'oasis'},
-    {id:'scn:dawn',sec:'مشاهد',t:'فجر',d:'مشهد متجر الهدهد',p:130,k:'own',col:'linear-gradient(#1b2a5c,#6b6bb0 55%,#f4c58b)',eq:'scn',v:'dawn'},
-    {id:'spv:a',sec:'شاشة الدخول',t:'الزخرفية',d:'شاشة افتتاح مزخرفة',p:100,k:'own',ic:'✦',eq:'spv',v:'a'},
-    {id:'spv:c',sec:'شاشة الدخول',t:'المصحف',d:'شاشة افتتاح بالمصحف',p:100,k:'own',ic:'📖',eq:'spv',v:'c'}
+    {id:'scn:dawn',sec:'مشاهد',t:'فجر',d:'مشهد متجر الهدهد',p:130,k:'own',col:'linear-gradient(#1b2a5c,#6b6bb0 55%,#f4c58b)',eq:'scn',v:'dawn'}
   ];
   function own(){if(!S.own||typeof S.own!=='object')S.own={};return S.own}
   function owned(id){return !!own()[id]}
