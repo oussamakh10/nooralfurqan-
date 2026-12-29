@@ -301,6 +301,7 @@ function nfHomeBy(){
   /* آية وحديث */
   P+' .h-quote{display:grid;justify-items:center;text-align:center;gap:10px;padding:18px 16px 14px;border-radius:24px}'+
   P+' .h-aya{background:linear-gradient(180deg,#FBF1D2,#F3E4B6);color:#231B04;border:1px solid #E9C25A;box-shadow:inset 0 0 0 5px #FBF1D2,inset 0 0 0 6px rgba(138,102,14,.4)}'+
+  P+' .h-aya .q .no{color:#6d500c!important;border-color:#9c7414!important}'+
   P+' .h-had{'+panel+'}'+
   P+' .h-quote .pill{justify-self:center;background:#14594A!important;color:#FFF3C4!important}'+
   P+' .h-quote .q{font:400 1.45rem/2.1 var(--quran);padding:0;margin:0;background:none;border:0}'+
