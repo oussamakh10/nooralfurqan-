@@ -85,14 +85,6 @@
     }
   }
 
-  /* البحث أعلى الرئيسية */
-  function search(){
-    var s=document.getElementById('gsearch'),pg=document.getElementById('page');
-    if(!s||!pg||!document.querySelector('#page>.hm'))return;
-    var hm=pg.querySelector(':scope>.hm');
-    if(hm&&s.nextElementSibling!==hm)pg.insertBefore(s,hm);
-  }
-
   /* مسار التعلّم */
   var CHK='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   var PLAY='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>';
@@ -115,6 +107,6 @@
     });
   }
   var q=0;
-  new MutationObserver(function(){if(q)return;q=requestAnimationFrame(function(){q=0;try{hintBadge();search();path()}catch(e){}})}).observe(document.body,{childList:true,subtree:true});
-  css();try{hintBadge();search();path()}catch(e){}
+  new MutationObserver(function(){if(q)return;q=requestAnimationFrame(function(){q=0;try{hintBadge();path()}catch(e){}})}).observe(document.body,{childList:true,subtree:true});
+  css();try{hintBadge();path()}catch(e){}
 })();

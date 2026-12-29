@@ -1,58 +1,5 @@
 /* ================= الرئيسية ================= */
-function ficon(p){return '<span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true">'+p+'</svg></span>'}
-const VOD=[[2,255],[2,286],[94,5],[94,6],[13,28],[65,3],[2,152],[39,53],[3,139],[93,3],[2,186],[40,60],[55,13],[14,7],[2,153],[16,128],[11,115],[49,13]];
 function dayNo(){return Math.floor((Date.now()-new Date().getTimezoneOffset()*6e4)/864e5)}
-function pageHome(){
-  const feats=[
-   [NAVI.learn,'دروس ومراجعة ذكية','ثلاث وعشرون وحدة وأكثر من مئة درس، ومراجعة متباعدة تعيد إليك الأسئلة التي أخطأت فيها في الوقت المناسب.'],
-   [NAVI.read,'المصحف مع تفسيرين وترجمة','التفسير الميسر والجلالين تحت كل آية، وترجمة إنجليزية اختيارية، وعدّاد حسنات وورد يومي.'],
-   [NAVI.listen,'خمسة عشر قارئًا','السورة كاملة أو آية بآية مع تتبّع النص، وأحاديث بقراءة آلية.'],
-   [NAVI.ach,'حسناتك وإنجازاتك','حسنات اليوم والأسبوع والشهر والمسيرة كلها، وتحديات وأوسمة.'],
-   [NAVI.play,'ألعاب تنافسية','مع نفسك أو أصدقائك: أسئلة، أكمل الآية، غريب القرآن، ترتيب، وجولة ستين ثانية.'],
-   [NAVI.learn,'حفظ وأذكار ومواقيت','مسار حفظ، سبحة وأذكار الصباح والمساء، ومواقيت الصلاة واتجاه القبلة.']
-  ];
-  const due=srDue().length,nx=S.has.t;
-  $('#page').innerHTML=
-  '<section class="hero"><div class="arch"><div class="mas">'+hoopoe('happy',150)+'</div><h1>نور الفرقان</h1><p>رفيقك لتعلّم الدين خطوة خطوة</p></div>'+
-   '<p class="lead">'+(S.prof&&S.prof.name?'السلام عليكم يا '+esc(S.prof.name)+'. ':'')+'دروس قصيرة تُنجزها في دقائق، ومصحف بتفسيره، وتلاوات تسمعها في طريقك.</p>'+
-   '<div class="cta"><button class="btn" data-go="learn">'+(typeof doneN==='function'&&doneN()?'تابع التعلّم':'ابدأ التعلّم')+'</button><button class="btn gold" data-go="read">افتح المصحف</button></div></section>'+
-  '<section class="sec"><h2>اليوم</h2>'+'<button class="card feat" style="text-align:start" data-act="guide-open"><b>'+g3(["جديد على الإسلام أو زائر؟ دليل المبتدئين","New here? Beginner’s guide","Nouveau ici ? Guide du débutant"])+'</b><span>'+g3(["أساسيات الإسلام والوضوء والصلاة ومصطلحات مفيدة وأسئلة شائعة.","Islam basics, wudu, prayer, useful terms and common questions.","Bases de l’islam, ablutions, prière, termes utiles et questions fréquentes."])+'</span></button>'+reminderBanner()+seasonHtml()+
-   '<div class="card day"><span class="pill" style="justify-self:start">آية اليوم</span><div id="vod"><p class="muted">جارٍ التحميل…</p></div></div>'+
-   '<div class="card day"><span class="pill" style="justify-self:start">حديث اليوم</span><p class="q" style="font:400 1.2rem/2 var(--quran)">'+HADS[dayNo()%HADS.length].t+'</p><small class="muted">'+HADS[dayNo()%HADS.length].r+'</small></div>'+
-   (due?'<button class="card feat" style="text-align:start" data-act="review-go"><b>مراجعة اليوم: '+N(due)+' '+(due===1?'سؤال':'أسئلة')+'</b><span>راجع ما أخطأت فيه لتثبت المعلومة.</span></button>':'')+
-   '<div class="grid2"><button class="card feat" style="text-align:start" data-act="ask-open"><b>اسأل هدهد</b><span>مساعد يجيب عن أسئلتك الدينية باختصار.</span></button><button class="card feat" style="text-align:start" data-act="duel-open"><b>تحدٍّ مباشر مع صديق</b><span>على جهازين في اللحظة نفسها.</span></button><button class="card feat" style="text-align:start" data-act="dhikr-open"><b>السبحة والأذكار</b><span>'+(S.adk.d===today()&&S.adk.m?'أذكار الصباح تمت ✓':'عدّاد تسبيح وأذكار الصباح والمساء')+'</span></button>'+
-   '<button class="card feat" style="text-align:start" data-go="ach"><b>حسناتك: '+cnum(nx)+'</b><span>من قراءتك للقرآن: اعرف أين أنت.</span></button></div>'+
-  '</section>'+
-  '<section class="sec"><h2>مواقيت الصلاة</h2><div id="ptmini"></div></section>'+
-  '<section class="sec"><h2>عن التطبيق</h2><div class="card"><p>نور الفرقان موقع تعليمي لأساسيات الدين الإسلامي، مبني على فكرة الدروس القصيرة والتكرار والتحفيز اليومي. يناسب المبتدئ والمسلم الجديد والطالب وكل من يريد أن يراجع ما تعلّمه. ومرشدك في كل صفحة هدهد، الطائر الذي ذُكر في سورة النمل.</p></div></section>'+
-  '<section class="sec"><h2>عن الموقع</h2><div class="grid2">'+
-   [['learn','تعلّم','مسار الدروس والمراجعة والحفظ'],['read','القراءة','المصحف الكامل والتفاسير والحسنات'],['listen','الاستماع','تلاوات وأحاديث مختارة'],['ach','إنجازاتي','الحسنات والتحديات والأوسمة'],['play','الألعاب','تحدَّ نفسك أو أصدقاءك']].map(function(x){
-     return '<button class="card feat" style="text-align:start" data-go="'+x[0]+'"><b>'+x[1]+'</b><span>'+x[2]+'</span></button>'}).join('')+'</div></section>'+
-  '<section class="sec"><h2>المميزات</h2><div class="grid2">'+feats.map(function(f){return '<div class="card feat">'+ficon(f[0])+'<b>'+f[1]+'</b><span>'+f[2]+'</span></div>'}).join('')+'</div></section>'+
-  '<section class="sec"><h2>مصادر المحتوى</h2><div class="card"><ul class="src">'+
-   '<li>نص المصحف بالرسم العثماني من مشروع تنزيل (tanzil.net) عبر مستودع quran-json، ويُعرض دون تعديل وفق رخصة تنزيل.</li>'+
-   '<li>التفسير الميسر (مجمع الملك فهد) وتفسير الجلالين، من مستودع tafsir_api. الترجمة الإنجليزية: بيكثال (يُتحقق من وضعها القانوني).</li>'+
-   '<li>التلاوات مربوطة من موقعي EveryAyah وMP3Quran، ولا تُحفظ على هذا الموقع.</li>'+
-   '<li>الدروس وبنك الأسئلة كتبها منشئ الموقع من مبادئ متفق عليها، وتُستحسن مراجعتها على يد أهل العلم.</li></ul></div></section>'+
-  '<section class="sec"><h2>المنشئ</h2><div class="card creator"><div class="mas">'+hoopoe('cheer',64)+'</div><div><div class="nm">خلوفي أسامة</div><p class="muted">منشئ تطبيق نور الفرقان</p><p class="muted" style="margin-top:6px;font-size:.85rem;font-weight:700;color:var(--ink,inherit)">'+esc(g3(['مساعدة في الحماية والأمان: مصعب شكري','Security & safety assistance: Mosaab Chokri','Aide en protection et sécurité : Mosaab Chokri']))+'</p><p class="muted" style="margin-top:2px;font-size:.85rem;font-weight:700;color:var(--ink,inherit)">'+esc(g3(['مساعدة في التصميم: أسيل','Design assistance: Aseel','Aide en design : Aseel']))+'</p></div></div></section>'+
-  '<p class="fine">المحتوى للتعلّم والمراجعة. للفتوى والمسائل الخلافية راجع أهل العلم الموثوقين.</p>';
-  lazyVod();renderPrayer();
-}
-/* آية اليوم تُحمَّل عند الاقتراب منها أو بعد هدوء التطبيق (ملف المصحف 1.3MB) */
-function lazyVod(){
-  const el=$('#vod');if(!el)return;
-  if(Q||!window.IntersectionObserver)return loadVod();
-  let done=false;const run=function(){if(done)return;done=true;io.disconnect();loadVod()};
-  const io=new IntersectionObserver(function(es){if(es.some(function(e){return e.isIntersecting}))run()},{rootMargin:'100px'});
-  io.observe(el);setTimeout(run,6000);
-}
-function loadVod(){
-  const v=VOD[dayNo()%VOD.length];
-  loadQ().then(function(){
-    const el=$('#vod');if(!el)return;
-    el.innerHTML='<p class="q" style="font:400 1.35rem/2 var(--quran)">'+Q.v[v[0]-1][v[1]-1]+' <span class="no" style="cursor:default">'+N(v[1])+'</span></p><small class="muted">سورة '+SN[v[0]-1]+'، آية '+N(v[1])+'</small><div><button class="btn sm ghost" data-surah="'+v[0]+'" data-jump="'+v[1]+'">افتحها في المصحف</button></div>';
-  }).catch(function(){const el=$('#vod');if(el)el.innerHTML='<p class="muted">تعذّر تحميل الآية.</p>'});
-}
 
 /* ================= تعلّم ================= */
 let LTAB='path',UO=null;

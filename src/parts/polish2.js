@@ -1,9 +1,5 @@
 /* ===== هدف يومي، وتدريب على الأخطاء ===== */
 (function(){
-  const _ph=pageHome;
-  pageHome=function(){
-    _ph();
-  };
   const _act=act;
   act=function(kind,n){
     const before=dayState().p.q||0;_act(kind,n);
@@ -32,19 +28,11 @@
 })();
 /* ===== مشاركة آية/حديث اليوم كصورة ===== */
 (function(){
-  const _ph2=pageHome;
-  pageHome=function(){
-    _ph2();
-    document.querySelectorAll('.card.day').forEach(function(c){if(!c.querySelector('.pill')||!(c.querySelector('p.q')||c.querySelector('#vod')))return;
-      if(c.querySelector('[data-dshare]'))return;
-      const b=document.createElement('button');b.className='tag';b.setAttribute('data-dshare','1');b.textContent='📤 '+g3(['مشاركة','Share','Partager']);b.style.justifySelf='start';c.appendChild(b);
-    });
-  };
   function wrap(ctx,t,w){const ws=t.split(/\s+/),ls=[];let l='';ws.forEach(function(x){const m=l?l+' '+x:x;if(ctx.measureText(m).width>w&&l){ls.push(l);l=x}else l=m});if(l)ls.push(l);return ls}
   document.addEventListener('click',function(e){
     const b=e.target.closest&&e.target.closest('[data-dshare]');if(!b)return;
-    const c=b.closest('.card.day');const title=c.querySelector('.pill').textContent;
-    const body=(c.querySelector('p.q')||c.querySelector('#vod p')||{}).textContent||'';
+    const c=b.closest('.h-quote');const title=c.querySelector('.pill').textContent;
+    const body=(c.querySelector('p.q')||{}).textContent||'';
     const src=(c.querySelector('small')||{}).textContent||'';
     const cv=document.createElement('canvas');cv.width=1080;cv.height=1350;const x=cv.getContext('2d');
     const g=x.createLinearGradient(0,0,0,1350);g.addColorStop(0,'#0f3b3a');g.addColorStop(1,'#0b2a28');x.fillStyle=g;x.fillRect(0,0,1080,1350);

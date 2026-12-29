@@ -31,29 +31,12 @@
     '@media (prefers-reduced-motion:reduce){.e44fl{animation:none}.e44r .pg{transition:none}}';
   document.head.appendChild(st);
 
-  /* ---------- 1) هدف اليوم على الرئيسية ---------- */
+  /* ---------- 1) حلقة الهدف (للاحتفال؛ بطاقة الرئيسية في home.js) ---------- */
   function ring(p,txt){
     var C=2*Math.PI*26;
     return '<div class="e44r"><svg viewBox="0 0 64 64" aria-hidden="true"><circle class="tr" cx="32" cy="32" r="26" fill="none" stroke-width="7"/><circle class="pg" cx="32" cy="32" r="26" fill="none" stroke-width="7" stroke-linecap="round" stroke-dasharray="'+C.toFixed(1)+'" stroke-dashoffset="'+(C*(1-Math.min(1,p))).toFixed(1)+'" transform="rotate(-90 32 32)"/></svg><b>'+txt+'</b></div>';
   }
-  function paintCard(){
-    try{
-      if(!ready())return;
-      var host=document.querySelector('#page .hm-hero');if(!host||!host.parentNode)return;
-      var old=document.getElementById('e44card');
-      var g=goal(),x=xpToday(),ok=x>=g,n=streak(),done=!!S.days[today()];
-      var line=ok?tt(['أنجزت هدف اليوم، أحسنت!','Daily goal done, well done!','Objectif du jour atteint, bravo !']):
-        (n>0&&!done?tt(['سلسلتك '+n+' يوم، درس واحد يحفظها','Your '+n+'-day streak: one lesson keeps it','Votre série de '+n+' jours : une leçon la garde']):
-        tt(['بقي '+(g-x)+' نقطة لهدف اليوم','Only '+(g-x)+' points to today’s goal','Plus que '+(g-x)+' points pour l’objectif du jour']));
-      var html=ring(x/g,ok?'★':String(Math.round(Math.min(1,x/g)*100))+'%')+'<div class="e44t"><b>'+tt(['هدف اليوم','Today’s goal','Objectif du jour'])+'</b><small>'+x+' / '+g+' '+tt(['نقطة','points','points'])+'</small><div class="e44s">'+(ok?'':FL)+'<span>'+line+'</span></div></div>';
-      if(old){if(old.dataset.k===x+':'+g+':'+n+done)return;old.className='e44c'+(ok?' ok':'');old.dataset.k=x+':'+g+':'+n+done;old.innerHTML=html;return}
-      var d=document.createElement('div');d.id='e44card';d.className='e44c'+(ok?' ok':'');d.dataset.k=x+':'+g+':'+n+done;d.innerHTML=html;
-      host.parentNode.insertBefore(d,host.nextSibling);
-    }catch(e){}
-  }
-  var _rp=renderPage;
-  renderPage=function(){var r=_rp.apply(this,arguments);paintCard();return r};
-  var rq=0;new MutationObserver(function(){if(rq)return;rq=requestAnimationFrame(function(){rq=0;if(!document.getElementById('e44card'))paintCard()})}).observe(document.body,{childList:true,subtree:true});
+  function paintCard(){if(window.nfHomeGoalPaint)window.nfHomeGoalPaint()}
 
   /* ---------- 2) احتفال بلوغ هدف اليوم وهدايا المعالم (بعد شاشة السلسلة الموجودة) ---------- */
   var MS=[3,7,14,30,50,100,200,365];
@@ -97,6 +80,9 @@
       if(!ready()||document.getElementById('e44cb'))return;
       var gap=gapDays();if(gap<3||S.e44cb===today())return;
       if(document.querySelector('#lesson.on,.lesson.on'))return;
+      /* لا تتراكب مع نافذة «اشتقتُ إليك» أو الدرس: انتظر حتى تُغلق */
+      var ce=document.getElementById('cele'),le=document.getElementById('lesson');
+      if((ce&&!ce.hidden)||(le&&!le.hidden)){setTimeout(comeback,1500);return}
       var big=gap>=7,gift=big?40:20;
       var d=document.createElement('div');d.id='e44cb';d.className='e44bg';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');
       d.innerHTML='<div class="e44m"><div class="mas" style="display:grid;place-items:center">'+hoopoe('happy',96)+'</div><h3>'+tt(['اشتقنا إليك!','We missed you!','Vous nous avez manqué !'])+'</h3><p>'+

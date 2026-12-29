@@ -83,13 +83,5 @@
     else if(a==='next'&&SS){SS.i++;SS.ans=null;render();if(ov)ov.scrollTop=0}
   });
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&ov)close()});
-  function card(){
-    var h=document.querySelector('.hm-hero');if(!h||!h.parentNode||document.querySelector('.mn-card'))return;css();
-    var b=document.createElement('button');b.className='mn-card';b.setAttribute('data-mn','open');
-    var seen=Object.keys((S.mn&&S.mn.seen)||{}).length;
-    b.innerHTML='<i aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.500-9-9a5 5 0 0 1 9-3 5 5 0 0 1 9 3c-2 4.500-9 9-9 9z"/></svg></i><div style="flex:1;min-width:0"><b>'+E(tt(['ركن الآداب','Manners corner','Coin des bonnes manières']))+'</b><span>'+E(tt(['ماذا تفعل في هذا الموقف؟','What would you do?','Que feriez-vous ?']))+' · '+seen+'/'+SCN.length+'</span></div>';
-    h.parentNode.insertBefore(b,h.nextSibling);
-  }
-  var r=0;new MutationObserver(function(){if(r)return;r=requestAnimationFrame(function(){r=0;try{card()}catch(e){}})}).observe(document.body,{childList:true,subtree:true});
   window.__nfManners=SCN;
 })();

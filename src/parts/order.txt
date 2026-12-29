@@ -27,6 +27,8 @@ app3
 app5
 app6
 guide
+vod
+home
 extra
 safe
 fb
@@ -63,7 +65,6 @@ hearts
 features10
 legal
 duas
-home2
 read2
 listen2
 ach2
@@ -86,8 +87,6 @@ book2
 book3
 read4
 read5
-credit
-ux1
 sira
 docs_data
 dlg
@@ -157,8 +156,5 @@ readfx55
 playfx56
 quizfx57
 qbank58
-homefx58
-homecalm
 welcomefx59
 perf60
-home61

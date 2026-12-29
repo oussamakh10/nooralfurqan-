@@ -146,12 +146,4 @@
     else if(a==='again'){PT++;stopAudio();ST={mode:'list'};render()}
   });
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&ov)close()});
-  function card(){
-    var h=document.querySelector('.hm-hero');if(!h||!h.parentNode||document.querySelector('.kq-card'))return;css();
-    var b=document.createElement('button');b.className='kq-card';b.setAttribute('data-kq','open-card');
-    var n=Object.keys(S.kq||{}).length;
-    b.innerHTML='<i aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 14a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v5a3 3 0 0 0 3 3z"/><path d="M19 11a7 7 0 0 1-14 0M12 18v3"/></svg></i><div style="flex:1;min-width:0"><b>'+E(tt(['تلاوة الأطفال','Kids’ recitation','Récitation des enfants']))+'</b><span>'+E(tt(['استمع ثم كرّر آية آية','Listen, then repeat verse by verse','Écoutez puis répétez verset par verset']))+' · '+n+'/'+SL.length+'</span></div>';
-    h.parentNode.insertBefore(b,h.nextSibling);
-  }
-  var r=0;new MutationObserver(function(){if(r)return;r=requestAnimationFrame(function(){r=0;try{card()}catch(e){}})}).observe(document.body,{childList:true,subtree:true});
 })();

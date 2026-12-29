@@ -31,36 +31,5 @@
   '.hp-happy{animation:bob 3.4s ease-in-out infinite!important}'+
   '@media (prefers-reduced-motion:reduce){.hmt{transition:none}}';
   function css(){if(document.getElementById('d17css'))return;var s=document.createElement('style');s.id='d17css';s.textContent=CSS;document.head.appendChild(s)}
-  var MAP=[['.gm-card','first'],['.kq-card','last']];
-  function tiles(){
-    var q=document.querySelector('.hm-quick');if(!q||!q.parentNode)return;
-    css();
-    if(!document.querySelector('.d17-h')){var h=document.createElement('h2');h.className='d17-h';h.textContent='اكتشف';q.parentNode.insertBefore(h,q)}
-    MAP.forEach(function(m){
-      var o=document.querySelector('.hm>'+m[0]);if(!o)return;
-      var key=m[0].slice(1),t=q.querySelector('[data-d17="'+key+'"]');
-      var ic=o.querySelector('i'),b=o.querySelector('b'),s=o.querySelector('span');
-      var title=b?b.textContent:'',sub=s?s.textContent:'';
-      if(!t){
-        t=document.createElement('button');t.className='hmt d17-t';t.setAttribute('data-d17',key);
-        t.innerHTML='<i aria-hidden="true"></i><b></b><small></small>';
-        if(m[1]==='first')q.insertBefore(t,q.firstChild);else q.appendChild(t);
-      }
-      var ti=t.querySelector('i');if(ic&&ti.innerHTML!==ic.innerHTML)ti.innerHTML=ic.innerHTML;
-      /* عنوان أقصر للبطاقات داخل الشبكة */
-      var G=function(x){try{return g3(x)}catch(e){return x[0]}};
-      var short={'gm-card':G(['ألعاب وتحدّيات','Games & challenges','Jeux et défis']),'kq-card':G(['تلاوة الأطفال','Kids recitation','Récitation enfants']),'mn-card':G(['ركن الآداب','Manners corner','Coin des manières'])}[key]||title;
-      if(t.querySelector('b').textContent!==short)t.querySelector('b').textContent=short;
-      var parts=sub.split('·'),last=parts[parts.length-1].trim();
-      var sm=key==='gm-card'?sub:(last||sub);
-      if(t.querySelector('small').textContent!==sm)t.querySelector('small').textContent=sm;
-    });
-  }
-  document.addEventListener('click',function(e){
-    var t=e.target.closest&&e.target.closest('[data-d17]');if(!t)return;
-    var o=document.querySelector('.hm>.'+t.getAttribute('data-d17'));if(o)o.click();
-  });
-  var r=0;
-  new MutationObserver(function(){if(r)return;r=requestAnimationFrame(function(){r=0;try{tiles()}catch(e){}})}).observe(document.body,{childList:true,subtree:true});
-  css();try{tiles()}catch(e){}
+  css();
 })();

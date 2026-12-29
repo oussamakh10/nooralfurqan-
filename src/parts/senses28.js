@@ -94,13 +94,4 @@
     else if(a==='next'&&SS){SS.i++;SS.ans=null;render();if(ov)ov.scrollTop=0}
   });
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&ov)close()});
-  function card(){
-    var h=document.querySelector('.hm-hero');if(!h||!h.parentNode||document.querySelector('.sn-card'))return;css();
-    var b=document.createElement('button');b.className='sn-card';b.setAttribute('data-sn','open');
-    var m=sn();
-    b.innerHTML='<i aria-hidden="true">👂</i><div style="flex:1;min-width:0"><b>'+E(tt(['اسمع وانظر','Listen & look','Écoute et regarde']))+'</b><span>'+E(tt(['أسئلة بالصوت والصور','Questions with sound and pictures','Questions avec sons et images']))+(m.best?' · '+N(m.best)+'/6':'')+'</span></div>';
-    var ref=document.querySelector('.mn-card')||h;
-    ref.parentNode.insertBefore(b,ref.nextSibling);
-  }
-  var r=0;new MutationObserver(function(){if(r)return;r=requestAnimationFrame(function(){r=0;try{card()}catch(e){}})}).observe(document.body,{childList:true,subtree:true});
 })();

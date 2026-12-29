@@ -62,21 +62,8 @@
     var n=streak(),f=S.freeze||0;
     return '<div class="card skcard" id="skcard"><div class="sk-i">'+ico('🔥')+'</div><div class="sk-t"><b>'+esc(tt(['سلسلتك '+n+' يوم في خطر!','Your '+n+'-day streak is at risk!','Votre série de '+n+' jours est en danger !']))+'</b><small>'+esc(tt(['درس واحد من دقيقة يحفظها'+(f?' (لديك '+f+' تجميد احتياطي)':''),'A one-minute lesson saves it'+(f?' ('+f+' freeze in reserve)':''),'Une leçon d’une minute la sauve'+(f?' ('+f+' gel en réserve)':'')]))+'</small></div><button class="btn sm" data-act="sk-go">'+esc(tt(['ابدأ','Start','Go']))+'</button></div>';
   }
-  function put(){
-    if(!ready()||TAB!=='home'){paintStars();return}
-    var hero=document.querySelector('.hm-hero');if(!hero)return;
-    var risk=atRisk(),sk=document.getElementById('skcard');
-    if(risk&&!sk){var d=document.createElement('div');d.innerHTML=banner();d.firstChild.style.margin='12px 0';hero.after(d.firstChild)}
-    else if(!risk&&sk)sk.remove();
-    if(!document.getElementById('rscard')&&window.NF_SHOP&&NF_SHOP.restoreCard){
-      var rh=NF_SHOP.restoreCard();
-      if(rh){var rw=document.createElement('div');rw.innerHTML=rh;var rc=rw.firstChild;rc.style.margin='12px 0';(document.getElementById('skcard')||hero).after(rc)}
-    }
-    if(!document.getElementById('dqcard')){
-      var e=document.createElement('div');e.innerHTML=dqCard();var n=e.firstChild;n.style.margin='12px 0';
-      var pt=document.getElementById('ptcard');if(pt)pt.before(n);else (document.getElementById('skcard')||hero).after(n);
-    }
-  }
+  function put(){paintStars()}
+  window.nfLoop={dq:function(){return ready()?dqCard():''},banner:banner,atRisk:atRisk};
   function refreshDq(){var o=document.getElementById('dqcard');if(!o)return;var e=document.createElement('div');e.innerHTML=dqCard();o.replaceWith(e.firstChild)}
   document.addEventListener('click',function(e){
     var b=e.target.closest&&e.target.closest('[data-act^="dq-"],[data-act^="sk-"],[data-claim]');if(!b)return;

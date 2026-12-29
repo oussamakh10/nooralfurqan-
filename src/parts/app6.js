@@ -11,17 +11,6 @@ function hijri(){
     return {d:g('day'),m:g('month'),y:g('year')};
   }catch(e){return null}
 }
-function seasonHtml(){
-  const h=hijri();if(!h)return '';
-  let t='',unit='',msg='';
-  if(h.m===9){t='رمضان مبارك';msg='موسم القرآن والصيام. ابدأ وردك وراجع درس الصيام.';unit='الصيام والزكاة والحج'}
-  else if(h.m===12&&h.d<=13){t='عشر ذي الحجة';msg='أيام فاضلة. تعرّف على الحج ويوم عرفة والأضحية.';unit='التقويم والمناسبات الإسلامية'}
-  else if(h.m===1&&h.d<=12){t='شهر الله المحرم';msg='تعرّف على عاشوراء وبداية التقويم الهجري.';unit='التقويم والمناسبات الإسلامية'}
-  else if(h.m===8){t='شعبان';msg='مرحلة التهيئة لرمضان. راجع أحكام الصيام.';unit='الصيام والزكاة والحج'}
-  const date='<small class="muted">'+toAr(h.d)+' '+HM[h.m-1]+' '+toAr(h.y)+' هـ</small>';
-  if(!t)return '<div class="card day">'+date+'</div>';
-  return '<button class="card feat" style="text-align:start;border-color:var(--gold)" data-uopen="'+esc(unit)+'"><b>'+t+'</b><span>'+msg+'</span>'+date+'</button>';
-}
 function openUnitByTitle(title){
   const i=DATA.findIndex(function(u){return u.title===title});
   if(i<0)return;UO={};UO[i]=1;LTAB='path';go('learn');
@@ -203,13 +192,6 @@ function reminderICS(hhmm){
   const L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Nur Al-Furqan//AR','CALSCALE:GREGORIAN','BEGIN:VEVENT','UID:nur-alfurqan-daily@local','DTSTAMP:'+now,'DTSTART:'+dt,'DURATION:PT10M','RRULE:FREQ=DAILY','SUMMARY:نور الفرقان: وقت وردك اليومي','DESCRIPTION:افتح نور الفرقان وأتمّ وردك ومراجعتك.','BEGIN:VALARM','TRIGGER:PT0M','ACTION:DISPLAY','DESCRIPTION:وقت وردك اليومي','END:VALARM','END:VEVENT','END:VCALENDAR'];
   return L.join('\r\n');
 }
-function reminderBanner(){
-  if(!S.rem||S.days[today()])return '';
-  const n=new Date(),hm=S.rem.split(':');
-  if(n.getHours()*60+n.getMinutes()<(+hm[0])*60+(+hm[1]))return '';
-  return '<button class="card feat" style="text-align:start;border-color:var(--gold)" data-go="read"><b>حان وقت وردك اليوم</b><span>لم تسجّل نشاطًا بعد اليوم. ابدأ ولو بآية.</span></button>';
-}
-
 /* ---------- تجميد السلسلة ---------- */
 function applyFreeze(){
   const y=new Date();y.setDate(y.getDate()-1);const yy=ymd(y);

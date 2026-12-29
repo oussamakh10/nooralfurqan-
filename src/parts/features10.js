@@ -45,15 +45,6 @@
   }
   const _act=act;
   act=function(k,n){_act(k,n);checkMission()};
-  function missionHtml(){
-    const pr=mProg(),done=pr.filter(function(x){return x.n>=x.max}).length,all=done===pr.length;
-    return '<section class="sec" id="mission"><h2>مهمة اليوم</h2><div class="card mission'+(all?' all':'')+'">'+
-      '<ul class="mlist">'+pr.map(function(x){return '<li class="'+(x.n>=x.max?'ok':'')+'"><span class="mck" aria-hidden="true">'+(x.n>=x.max?'✓':'')+'</span><span>'+x.t+'</span><small>'+N(x.n)+'/'+N(x.max)+'</small></li>'}).join('')+'</ul>'+
-      (function(){const p=done/pr.length,mp='M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z';return '<div class="cres" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+Math.round(p*100)+'" aria-label="تقدّم مهمة اليوم"><svg viewBox="0 0 24 24" width="46" height="46" aria-hidden="true"><defs><clipPath id="mcc"><rect x="'+(24*(1-p))+'" y="0" width="'+(24*p)+'" height="24"/></clipPath></defs><path d="'+mp+'" fill="color-mix(in srgb,var(--gold) 14%,transparent)" stroke="var(--gold-d)" stroke-width="1.4" stroke-linejoin="round"/><path d="'+mp+'" fill="var(--gold)" clip-path="url(#mcc)"/></svg><b>'+N(done)+'/'+N(pr.length)+'</b></div>'})()+
-      '<p class="muted" style="margin:6px 0 0;font-size:.85rem">'+(all?'أتممت المهام الثلاث، تقبّل الله منك.':'أتمم المهام الثلاث لتحصل على 20 نقطة إضافية.')+'</p>'+
-      '<button class="btn sm ghost" data-f10="share" style="margin-top:8px">شارك إنجازك</button></div></section>';
-  }
-
   /* ---- بحث شامل ---- */
   function norm(s){return typeof normAr==='function'?normAr(String(s||'')).toLowerCase():String(s||'').toLowerCase()}
   function searchRes(q){
@@ -63,9 +54,6 @@
     SN.forEach(function(n,i){if(norm(n).includes(q)||String(i+1)===q)out.push({k:'s',id:i+1,t:'سورة '+n,s:'المصحف'})});
     (typeof HAD!=='undefined'?HAD:[]).forEach(function(h,i){if(h.t&&norm(h.t).includes(q))out.push({k:'h',id:i,t:h.t.slice(0,60),s:'حديث'})});
     return out.slice(0,8);
-  }
-  function searchHtml(){
-    return '<section class="sec" id="gsearch"><h2>بحث</h2><div class="card field"><input type="search" id="gsq" placeholder="ابحث عن درس أو سورة أو حديث" aria-label="بحث شامل" autocomplete="off"><div id="gsr" class="gsr"></div></div></section>';
   }
   document.addEventListener('input',function(e){
     const t=e.target;if(!t||t.id!=='gsq')return;
@@ -105,23 +93,10 @@
     });
   }
 
-  /* ---- ربط الصفحة الرئيسية ---- */
-  const _ph=pageHome;
-  pageHome=function(){
-    _ph();
-    const pg=$('#page'),hero=pg&&pg.querySelector('.hero');if(!pg)return;
-    const s=applySeason();
-    const frag=document.createElement('div');
-    frag.innerHTML=(s?'<div class="seasonbar" role="status"><b>'+SEASON_TXT[s][0]+'</b><span>'+SEASON_TXT[s][1]+'</span></div>':'')+missionHtml()+searchHtml();
-    const nodes=Array.prototype.slice.call(frag.children);
-    let ref=hero;nodes.forEach(function(n){if(ref&&ref.after){ref.after(n);ref=n}else pg.insertBefore(n,pg.firstChild)});
-  };
   document.addEventListener('click',function(e){
     const rb=e.target.closest('[data-act="rretry"]');
     if(rb){e.stopPropagation();try{Q=null;openSurah(RV.s||1)}catch(x){}return}
   },true);
-  /* إعادة رسم الرئيسية بعد تحميل كل الإضافات حتى تظهر مهمة اليوم من أول فتح */
-  try{if(typeof TAB!=='undefined'&&TAB==='home')renderPage()}catch(e){}
   /* تذكير يومي بإشعار المتصفح إن سمح المستخدم، ولا يُرسل إن كان قد تعلّم اليوم */
   function remBody(){var n=streak(),a=['وردك اليوم بانتظارك، درس قصير أو 10 أسئلة تكفي','الهدهد يهمس: دقيقة واحدة تكفي اليوم','لنُنهِ درسًا صغيرًا معًا، قليل دائم خير من كثير منقطع','اشتقتُ إليك! درس صغير ثم ترتاح'],k=new Date().getDate()%a.length;return n>=2&&k===0?('سلسلتك '+n+' يومًا، لا تدعها تنطفئ الليلة'):a[k]}
   function remCheck(){try{if(!S.rem||!('Notification' in window)||Notification.permission!=='granted')return;const p=S.rem.split(':'),t=new Date();t.setHours(+p[0],+p[1]||0,0,0);const d=dayState().p;if(new Date()>=t&&S.remd!==today()&&!(d.lesson||d.q||d.ayah)){S.remd=today();save();const o={body:T(remBody()),icon:'icon-192.png',tag:'daily'};if(navigator.serviceWorker&&navigator.serviceWorker.ready){navigator.serviceWorker.ready.then(function(r){return r.showNotification(T('نور الفرقان'),o)}).catch(function(){try{new Notification(T('نور الفرقان'),o)}catch(e){}})}else{new Notification(T('نور الفرقان'),o)}}}catch(e){}}

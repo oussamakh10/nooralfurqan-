@@ -36,8 +36,7 @@
   function put(){
     if(!(S.prof&&S.prof.done)||document.getElementById('ptcard'))return;
     var host=null,after=true;
-    if(TAB==='home')host=document.querySelector('.hm-hero');
-    else if(TAB==='learn'&&(typeof LTAB==='undefined'||LTAB==='path'))host=document.querySelector('#page .seg');
+    if(TAB==='learn'&&(typeof LTAB==='undefined'||LTAB==='path'))host=document.querySelector('#page .seg');
     if(!host||!host.parentNode)return;
     var d=document.createElement('div');d.innerHTML=card();var n=d.firstChild;n.style.margin='12px 0';
     host.parentNode.insertBefore(n,host.nextSibling);

@@ -337,16 +337,6 @@
     if(TAB==='shop'){if(pageTimer){clearInterval(pageTimer);pageTimer=0}return pageShop()}
     return _rp();
   };
-  /* بطاقة المتجر في الرئيسية + زر حقيبة في الشريط العلوي */
-  const _ph=pageHome;
-  pageHome=function(){
-    _ph();
-    const pg=document.getElementById('page');if(!pg||document.getElementById('shopcard'))return;
-    const sec=document.createElement('section');sec.className='sec';sec.id='shopcard';
-    sec.innerHTML='<button class="card shopit" data-go="shop"><div class="shi"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1 12H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg></div><div class="shd"><b>المتجر</b><small>اشترِ إكسسوارات للهدهد وألوانًا بنقاطك: '+N(S.xp)+' نقطة</small></div><span class="btn sm gold">افتح</span></button>';
-    const first=pg.querySelector('section.sec');
-    if(first)pg.insertBefore(sec,first);else pg.appendChild(sec);
-  };
   /* زر النقاط في الشريط العلوي يفتح المتجر */
   const _rt=renderTop;
   renderTop=function(){
