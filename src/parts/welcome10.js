@@ -1,4 +1,4 @@
-/* رحلة البداية (الإصدار الثاني): فجر فوق المحراب. تعارف ← هدف ← مستوى (أو 3 أسئلة متدرجة) ← وقت ← بناء المسار ← خطة جاهزة ← أول درس. للأقل من 13 كلام وأسئلة خاصة */
+/* رحلة البداية (الإصدار الثاني): تعارف ← هدف ← مستوى (أو 3 أسئلة متدرجة) ← وقت ← بناء المسار ← خطة جاهزة ← أول درس. للأقل من 13 كلام وأسئلة خاصة */
 (function(){
   function tt(a){try{return g3(a)}catch(e){return a[0]}}
   var SEQ=['hi','who','parent','goal','lvl','mins','build','end'];
@@ -7,36 +7,6 @@
   var W={step:'hi',a:{},edit:false,hist:[]};
   var BT=0,FIRST=true;
   function rm(){try{return !!S.rm||matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){return false}}
-  var P=function(b){return '<svg class="w2-i" viewBox="0 0 48 48" aria-hidden="true">'+b+'</svg>'};
-  function pie(f,c){return '<circle cx="24" cy="24" r="19" fill="#fff"/><circle cx="24" cy="24" r="19" fill="none" stroke="'+c+'" stroke-opacity=".3" stroke-width="2"/><circle cx="24" cy="24" r="9.5" fill="none" stroke="'+c+'" stroke-width="19" stroke-dasharray="'+(f*59.7).toFixed(1)+' 59.7" transform="rotate(-90 24 24)"/>'}
-  var OI={
-   'i-learn':P('<path d="M24 8 3 19l21 11 21-11z" fill="#0E6B57"/><path d="M12 25v9c0 3.5 5.4 6.5 12 6.5S36 37.5 36 34v-9l-12 6z" fill="#18A184"/><path d="M43 20v13" stroke="#F2B94B" stroke-width="3.4" stroke-linecap="round"/><circle cx="43" cy="35" r="3.4" fill="#F2B94B"/>'),
-   'i-quran':P('<path d="M4 11c7-2.4 14-1.4 20 3v27c-6-4.4-13-5.4-20-3z" fill="#F7D277"/><path d="M44 11c-7-2.4-14-1.4-20 3v27c6-4.4 13-5.4 20-3z" fill="#EDAE3C"/><path d="M24 14v27" stroke="#0E6B57" stroke-width="3"/><path d="M9 17c4-.8 8-.4 11 1.2M9 23c4-.8 8-.4 11 1.2M28 18.2c3-1.6 7-2 11-1.2M28 24.2c3-1.6 7-2 11-1.2" stroke="#B7791F" stroke-width="2" stroke-linecap="round" fill="none"/>'),
-   'i-hifz':P('<rect x="9" y="9" width="30" height="30" rx="5" fill="#E8744F"/><rect x="9" y="9" width="30" height="30" rx="5" fill="#F4A07F" transform="rotate(45 24 24)"/><circle cx="24" cy="24" r="6.5" fill="#FFF3D6"/><circle cx="24" cy="24" r="2.8" fill="#E8744F"/>'),
-   'i-review':P('<circle cx="24" cy="24" r="19" fill="#4F9BC4"/><path d="M14.5 25l7 7 12.5-14.5" stroke="#fff" stroke-width="5.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'),
-   'i-all':P('<circle cx="24" cy="24" r="20" fill="#8B7CC8"/><circle cx="24" cy="24" r="13" fill="#fff"/><circle cx="24" cy="24" r="7" fill="#8B7CC8"/><circle cx="24" cy="24" r="2.6" fill="#fff"/>'),
-   'i-seed':P('<path d="M24 41V24" stroke="#7A5230" stroke-width="4" stroke-linecap="round"/><path d="M24 26C12 26 8 18 8 11c10 0 16 5 16 15z" fill="#58C28F"/><path d="M24 30c10 0 15-6.5 15-12.5-9.5 0-15 3.5-15 12.5z" fill="#2E9E62"/><ellipse cx="24" cy="41" rx="10" ry="2.6" fill="#C9A26B"/>'),
-   'i-sapling':P('<path d="M24 42V20" stroke="#7A5230" stroke-width="4.2" stroke-linecap="round"/><path d="M24 24C12 24 7 16 7 8c11 0 17 6 17 16z" fill="#58C28F"/><path d="M24 29c11 0 17-7 17-14-10.5 0-17 4-17 14z" fill="#2E9E62"/><path d="M24 20c-5-1-8-5-8-10 5 0 8 3 8 10z" fill="#8EDDB4"/><ellipse cx="24" cy="42" rx="11" ry="2.8" fill="#C9A26B"/>'),
-   'i-tree':P('<rect x="21" y="26" width="6" height="16" rx="2.5" fill="#7A5230"/><circle cx="24" cy="19" r="14" fill="#2E9E62"/><circle cx="16" cy="22" r="8" fill="#58C28F"/><circle cx="32" cy="14" r="6" fill="#58C28F"/><circle cx="31" cy="24" r="5" fill="#1F7F4E"/>'),
-   'i-compass':P('<circle cx="24" cy="24" r="19" fill="#4F9BC4"/><circle cx="24" cy="24" r="14.5" fill="#fff"/><path d="M31 17l-5 10-10 5 5-10z" fill="#E8744F"/><path d="M31 17l-5 10-4.5-4.5z" fill="#F4A07F"/><circle cx="24" cy="24" r="2.2" fill="#fff"/>'),
-   'i-pie5':P(pie(1/6,'#17A184')),'i-pie10':P(pie(1/3,'#E7A92F')),'i-pie20':P(pie(2/3,'#E8744F')),'i-pie30':P(pie(1,'#4F9BC4')),
-   'i-sunrise':P('<path d="M6 34a18 18 0 0 1 36 0z" fill="#F7B545"/><path d="M6 38h36" stroke="#E8744F" stroke-width="3.6" stroke-linecap="round"/><path d="M24 6v6M9 14l4 4M39 14l-4 4" stroke="#F7B545" stroke-width="3.6" stroke-linecap="round"/>'),
-   'i-sun':P('<circle cx="24" cy="24" r="10" fill="#F7B545"/><path d="M24 4v6M24 38v6M4 24h6M38 24h6M10 10l4 4M34 34l4 4M38 10l-4 4M14 34l-4 4" stroke="#F2A230" stroke-width="3.6" stroke-linecap="round"/>'),
-   'i-sunset':P('<path d="M8 36a16 16 0 0 1 32 0z" fill="#E8744F"/><path d="M4 40h40" stroke="#8B7CC8" stroke-width="3.6" stroke-linecap="round"/><path d="M12 28l-4-3M36 28l4-3M24 16V10" stroke="#F4A07F" stroke-width="3.6" stroke-linecap="round"/>'),
-   'i-moon':P('<path d="M38 28A16 16 0 1 1 20 8a13 13 0 0 0 18 20z" fill="#F2C94C"/><circle cx="35" cy="12" r="2.6" fill="#F2C94C"/><circle cx="41" cy="20" r="1.8" fill="#F2C94C"/>'),
-   'i-bell':P('<path d="M24 6a12 12 0 0 0-12 12v8l-4 6h32l-4-6V18A12 12 0 0 0 24 6z" fill="#F2B94B"/><path d="M19 36a5 5 0 0 0 10 0z" fill="#C9951A"/><circle cx="24" cy="6" r="2.6" fill="#C9951A"/>'),
-   'i-bellx':P('<path d="M24 6a12 12 0 0 0-12 12v8l-4 6h32l-4-6V18A12 12 0 0 0 24 6z" fill="#B9B3C9"/><path d="M19 36a5 5 0 0 0 10 0z" fill="#8F88A5"/><path d="M8 8l32 32" stroke="#E8744F" stroke-width="4.4" stroke-linecap="round"/>'),
-   'i-q':P('<rect x="6" y="6" width="36" height="36" rx="9" fill="#17A184"/><path d="M15 25l6.5 6.5L34 17" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'),
-   'i-fire':P('<path d="M24 44c9 0 15-6 15-14 0-6-4-10-6-16-3 3-5 5-6 9-2-5-2-9 1-13-9 4-15 11-15 20 0 8 5 14 11 14z" fill="#E8744F"/><path d="M24 44c5 0 8-3.5 8-8 0-4-3-6-4-9-3 2.5-4 4.5-4 8-2-2-2-4-1-7-4 3-7 6-7 10 0 4 3 6 8 6z" fill="#F7B545"/>'),
-   'i-lock':P('<path d="M24 5l16 6v12c0 10-7 17-16 20C15 40 8 33 8 23V11z" fill="#17A184"/><path d="M24 5l16 6v12c0 10-7 17-16 20z" fill="#0E6B57"/><rect x="17" y="21" width="14" height="11" rx="3" fill="#fff"/><path d="M20 21v-3a4 4 0 0 1 8 0v3" stroke="#fff" stroke-width="3" fill="none"/>'),
-   'i-book':P('<rect x="9" y="6" width="28" height="36" rx="4" fill="#4F9BC4"/><rect x="13" y="6" width="24" height="36" rx="3" fill="#7DBBDD"/><path d="M19 15h13M19 22h13M19 29h8" stroke="#fff" stroke-width="3" stroke-linecap="round"/>'),
-   'i-sound':P('<path d="M7 18h8l10-8v28l-10-8H7z" fill="#8B7CC8"/><path d="M31 17c3 3 3 11 0 14M36 12c6 6 6 18 0 24" stroke="#B3A7E0" stroke-width="3.6" stroke-linecap="round" fill="none"/>'),
-   'i-star':P('<path d="M24 4l6 12.5 13.5 1.8-9.8 9.5 2.4 13.7L24 35l-12.1 6.5 2.4-13.7-9.8-9.5L18 16.5z" fill="#F2B94B"/><path d="M24 4l6 12.5 13.5 1.8-9.8 9.5L24 35z" fill="#E9A32A"/>')
-  };
-  OI['i-user']='<svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="8" r="4.2" fill="currentColor" opacity=".28"/><circle cx="12" cy="8" r="4.2" stroke="currentColor" stroke-width="1.8"/><path d="M4.5 20c.6-3.7 3.7-5.8 7.5-5.8s6.9 2.1 7.5 5.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>';
-  function grTxt(n){n=String(n||'').trim();return n?esc(tt(['أهلًا بك يا ','Welcome, ','Bienvenue, '])+n):esc(tt(['كيف نناديك؟','What should we call you?','Comment vous appeler ?']))}
-  function ico(n){return OI[n]||(function(){try{return icoSvg(n)}catch(e){return ''}})()}
-  function icoOf(step,v){var o=QQ(step).o.filter(function(x){return String(x[0])===String(v)})[0];return o?o[1]:''}
   function isNew(){return !(S.prof&&S.prof.done)&&!S.welcomed}
   function running(){return !!document.getElementById('wl')}
   function nm(){return (W.a.name||'').trim()}
@@ -126,7 +96,6 @@
       return '<button class="w2-l'+(LANG===x[0]?' on':'')+'" data-wl-lang="'+x[0]+'" aria-pressed="'+(LANG===x[0])+'" aria-label="'+({ar:'العربية',en:'English',fr:'Français'})[x[0]]+'">'+x[1]+'</button>'}).join('')+'</div>';
   }
   var STARSVG=(function(){var d='';for(var i=0;i<16;i++){var r=i%2?13:16.5,a=i*Math.PI/8;d+=(i?'L':'M')+(18+r*Math.sin(a)).toFixed(1)+' '+(18-r*Math.cos(a)).toFixed(1)}return '<svg viewBox="0 0 36 36" aria-hidden="true"><path d="'+d+'z"/></svg>'})();
-  var ARCH='<svg class="w2-arch" viewBox="0 0 220 160" aria-hidden="true"><path d="M8 158V88C8 46 62 30 110 4c48 26 102 42 102 84v70z" fill="#0C3947" stroke="#F6C646" stroke-width="3.5"/><path d="M22 158V92c0-32 46-46 88-70 42 24 88 38 88 70v66" fill="none" stroke="#F6C646" stroke-width="1.6"/><path d="M52 62l2.4 5 5.4.7-4 3.800 1 5.4-4.800-2.6-4.800 2.6 1-5.400-4-3.800 5.4-.7z" fill="#FFF1BC"/><circle cx="163" cy="62" r="3" fill="#FFF1BC"/><circle cx="40" cy="108" r="2" fill="#FFF1BC"/><circle cx="180" cy="102" r="2" fill="#FFF1BC"/><circle cx="142" cy="40" r="1.800" fill="#FFF1BC"/></svg>';
   function topRow(){
     var qi=PROG.indexOf(W.step==='try'?'lvl':W.step),h='<div class="w2-top">';
     h+=(W.hist.length&&W.step!=='hi'?'<button class="w2-back" data-wl="back" aria-label="'+esc(tt(['رجوع','Back','Retour']))+'"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>':'<span class="w2-back ph"></span>');
@@ -137,31 +106,31 @@
   }
   function head(s,mood,title,line){
     var hi=s==='hi';
-    return '<div class="w2-head"><div class="w2-art" aria-hidden="true">'+(hi?ARCH:'')+
+    return '<div class="w2-head"><div class="w2-art" aria-hidden="true">'+
       '<div class="w2-bird '+(FIRST?'fly':'hop')+'" id="wlbird">'+hoopoe(mood,hi?150:96)+'</div></div>'+
-      '<div class="w2-cart"><span class="w2-orn a" aria-hidden="true"></span><span class="w2-orn b" aria-hidden="true"></span><h1 class="w2-h">'+esc(title)+'</h1>'+
+      '<div class="w2-cart"><h1 class="w2-h">'+esc(title)+'</h1>'+
       (line?'<p class="w2-bub" aria-live="polite" id="wlsay">'+esc(line)+'</p>':'')+'</div></div>';
   }
   function optRows(step){
     return '<div class="w2-opts" role="radiogroup">'+QQ(step).o.map(function(o){
       var on=String(W.a[step])===String(o[0]);
-      return '<button class="w2-o t-'+o[4]+(on?' on':'')+'" role="radio" aria-checked="'+on+'" data-wl-opt="'+o[0]+'"><span class="w2-oi">'+ico(o[1])+'</span><span class="w2-ot"><b>'+esc(tt(o[2]))+'</b><small>'+esc(tt(o[3]))+'</small></span><span class="w2-ck" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></button>'}).join('')+'</div>';
+      return '<button class="w2-o t-'+o[4]+(on?' on':'')+'" role="radio" aria-checked="'+on+'" data-wl-opt="'+o[0]+'"><span class="w2-ot"><b>'+esc(tt(o[2]))+'</b><small>'+esc(tt(o[3]))+'</small></span><span class="w2-ck" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></button>'}).join('')+'</div>';
   }
   function minsGrid(){
     return '<div class="w2-mgrid" role="radiogroup">'+QQ('mins').o.map(function(o){
       var on=String(W.a.mins)===String(o[0]);
-      return '<button class="w2-m t-'+o[4]+(on?' on':'')+'" role="radio" aria-checked="'+on+'" data-wl-opt="'+o[0]+'">'+ico(o[1])+'<b>'+esc(tt(o[2]))+'</b><span>'+esc(tt(['دقيقة','min','min']))+'</span><small>'+esc(tt(o[3]))+'</small></button>'}).join('')+'</div><div id="w2est" aria-live="polite">'+estHtml()+'</div>';
+      return '<button class="w2-m t-'+o[4]+(on?' on':'')+'" role="radio" aria-checked="'+on+'" data-wl-opt="'+o[0]+'"><b>'+esc(tt(o[2]))+'</b><span>'+esc(tt(['دقيقة','min','min']))+'</span><small>'+esc(tt(o[3]))+'</small></button>'}).join('')+'</div><div id="w2est" aria-live="polite">'+estHtml()+'</div>';
   }
   function tBody(){
     var t=tState(),T3=tq(),q=T3[t.i],L=LANG==='ar'?['أ','ب','ج','د']:['A','B','C','D'];
     if(t.res){var id=W.a.startL,i=unitOf(id);
-      return '<div class="w2-sum"><div class="w2-sr"><span class="w2-oi">'+ico('i-compass')+'</span><span class="w2-ot"><small>'+esc(tt(['ستبدأ من','You will start at','Vous commencez à']))+'</small><b>'+esc(unitName(id))+'</b></span></div></div>'+
+      return '<div class="w2-sum"><div class="w2-sr"><small>'+esc(tt(['ستبدأ من','You will start at','Vous commencez à']))+'</small><b>'+esc(unitName(id))+'</b></div></div>'+
         (i>0?'<p class="w2-note">'+esc(tt(['وما قبلها مفتوح لك، تعود إليه متى شئت.','Earlier units stay open, go back whenever you like.','Les unités précédentes restent ouvertes.']))+'</p>':'');
     }
     var dots='<div class="w2-qd" aria-hidden="true">'+T3.map(function(_,i){return '<i class="'+(i<t.i?'d':i===t.i?'c':'')+'"></i>'}).join('')+'</div>';
     return dots+'<div class="w2-opts">'+q.o.map(function(o,i){
       var cls=t.sel==null?'':(i===q.c?' right':(i===t.sel?' wrong':''));
-      return '<button class="w2-o t-'+'abcd'[i]+cls+'" data-wl-try="'+i+'"'+(t.sel!=null?' disabled':'')+'><span class="w2-oi w2-let">'+L[i]+'</span><span class="w2-ot"><b>'+esc(tt(o))+'</b></span><span class="w2-ck" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></button>'}).join('')+'</div>';
+      return '<button class="w2-o t-'+'abcd'[i]+cls+'" data-wl-try="'+i+'"'+(t.sel!=null?' disabled':'')+'><span class="w2-let">'+L[i]+'</span><span class="w2-ot"><b>'+esc(tt(o))+'</b></span><span class="w2-ck" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></button>'}).join('')+'</div>';
   }
   function tSay(){
     var t=tState(),q=tq()[t.i],n=nm();
@@ -178,13 +147,12 @@
   function summaryRows(){
     function lab(step,v){var o=QQ(step).o.filter(function(x){return String(x[0])===String(v)})[0];return o?tt(o[2]):''}
     var m=W.a.mins?(tt([W.a.mins+' دقيقة يوميًا',W.a.mins+' min a day',W.a.mins+' min par jour'])):'';
-    var mk=W.a.mins?'i-pie'+W.a.mins:'i-star';
-    var rows=[[icoOf('goal',W.a.goal)||'i-all',tt(['هدفك','Your goal','Votre objectif']),lab('goal',W.a.goal)],
-      [mk,tt(['وردك اليومي','Daily time','Temps quotidien']),m],
-      [icoOf('lvl',W.a.lvl)||'i-seed',tt(['مستواك','Your level','Votre niveau']),W.a.startL?'':lab('lvl',W.a.lvl)],
-      ['i-compass',tt(['تبدأ من','You start at','Vous commencez à']),W.a.startL?unitName(W.a.startL):'']].filter(function(r){return r[2]});
-    if(!rows.length)rows=[['i-star',tt(['مسارك','Your path','Votre parcours']),tt(['جاهز للبدء','Ready to begin','Prêt à commencer'])]];
-    return '<div class="w2-sum">'+rows.map(function(r,i){return '<div class="w2-sr'+(r[0]==='i-compass'?' wide':'')+'" style="animation-delay:'+(.15+i*.12)+'s"><span class="w2-oi">'+ico(r[0])+'</span><span class="w2-ot"><small>'+esc(r[1])+'</small><b>'+esc(r[2])+'</b></span></div>'}).join('')+'</div>';
+    var rows=[[tt(['هدفك','Your goal','Votre objectif']),lab('goal',W.a.goal)],
+      [tt(['وردك اليومي','Daily time','Temps quotidien']),m],
+      [tt(['مستواك','Your level','Votre niveau']),W.a.startL?'':lab('lvl',W.a.lvl)],
+      [tt(['تبدأ من','You start at','Vous commencez à']),W.a.startL?unitName(W.a.startL):'']].filter(function(r){return r[1]});
+    if(!rows.length)rows=[[tt(['مسارك','Your path','Votre parcours']),tt(['جاهز للبدء','Ready to begin','Prêt à commencer'])]];
+    return '<div class="w2-sum">'+rows.map(function(r){return '<div class="w2-sr"><small>'+esc(r[0])+'</small><b>'+esc(r[1])+'</b></div>'}).join('')+'</div>';
   }
   function ctaEnd(){var g=W.a.goal;return (g==='khatma'||g==='hifz')?tt(['افتح المصحف','Open the Qur’an','Ouvrir le Coran']):isKid()?tt(['هيا نبدأ!','Let’s go!','C’est parti !']):tt(['ابدأ أول درس','Start the first lesson','Commencer la première leçon'])}
   function sayFor(s){
@@ -215,7 +183,7 @@
     if(hi){
       title=tt(['تعلّم دينك في دقائق كل يوم','Learn your faith in minutes a day','Apprenez votre foi en quelques minutes par jour']);
       sub=tt(['دروس قصيرة، قرآن، أذكار ومواقيت الصلاة.','Short lessons, Qur’an, adhkar and prayer times.','Leçons courtes, Coran, adhkar et heures de prière.']);
-      body='<ul class="w2-vals">'+[['i-q',['أسئلة متنوعة بتصحيح وشرح فوري','Varied questions with instant feedback','Des questions variées, corrigées et expliquées']],['i-fire',['سلسلة أيام تحفّزك كل يوم','A daily streak that keeps you going','Une série quotidienne qui motive']],['i-lock',['تقدّمك على جهازك، بلا إعلانات','Your progress stays on your device, no ads','Votre progression reste sur votre appareil, sans pub']]].map(function(v){return '<li><span class="w2-oi">'+ico(v[0])+'</span><span>'+esc(tt(v[1]))+'</span></li>'}).join('')+'</ul>';
+      body='<ul class="w2-vals">'+[['أسئلة متنوعة بتصحيح وشرح فوري','Varied questions with instant feedback','Des questions variées, corrigées et expliquées'],['سلسلة أيام تحفّزك كل يوم','A daily streak that keeps you going','Une série quotidienne qui motive'],['تقدّمك على جهازك، بلا إعلانات','Your progress stays on your device, no ads','Votre progression reste sur votre appareil, sans pub']].map(function(v){return '<li><span>'+esc(tt(v))+'</span></li>'}).join('')+'</ul>';
       foot='<button class="w2-cta" data-wl="next">'+esc(tt(['ابدأ','Begin','Commencer']))+'</button>'+
         '<p class="w2-legal">'+esc(tt(['بالمتابعة توافق على','By continuing you accept the','En continuant vous acceptez la']))+' <a href="privacy.html" target="_blank" rel="noopener">'+esc(tt(['سياسة الخصوصية','Privacy policy','politique de confidentialité']))+'</a> '+esc(tt(['و','and','et']))+' <a href="terms.html" target="_blank" rel="noopener">'+esc(tt(['شروط الاستخدام','Terms of use','conditions d’utilisation']))+'</a></p>';
     }else if(s==='try'){
@@ -233,21 +201,17 @@
     }else if(s==='end'){
       title=isKid()?tt(['رحلتك','Your journey','Votre aventure']):tt(['خطتك الأولى','Your first plan','Votre premier plan']);
       body=summaryRows()+(W.a.goal==='khatma'||W.a.goal==='hifz'?'':'<div class="w2-est end"><b>'+esc(tt(['الوجهة','Destination','Destination']))+'</b><span>'+esc(tt(['منهج كامل من '+lessons()+' درسًا، تنهيه في '+est(W.a.mins||10)+'.','A full path of '+lessons()+' lessons, finished in '+est(W.a.mins||10)+'.','Un parcours de '+lessons()+' leçons, terminé en '+est(W.a.mins||10)+'.']))+'</span></div>')+
-        '<div class="w2-gift">'+ico('i-fire')+'<span>'+esc(tt(['هديتي: درع يحمي سلسلتك ليلةً واحدة إن غبتَ يومًا.','My gift: a shield that protects your streak for one night if you miss a day.','Mon cadeau : un bouclier qui protège votre série une nuit si vous manquez un jour.']))+'</span></div>';
+        '<div class="w2-gift"><span>'+esc(tt(['هديتي: درع يحمي سلسلتك ليلةً واحدة إن غبتَ يومًا.','My gift: a shield that protects your streak for one night if you miss a day.','Mon cadeau : un bouclier qui protège votre série une nuit si vous manquez un jour.']))+'</span></div>';
       foot='<button class="w2-cta" data-wl="finish">'+esc(ctaEnd())+'</button><button class="w2-sec" data-wl="explore">'+esc(tt(['أستكشف التطبيق أولًا','Explore the app first','Explorer d’abord']))+'</button>';
     }else{
       title=tt(Q[s]?QQ(s).h:['','','']);
       if(s==='who'){
         title=tt(['بماذا أناديك؟','What should I call you?','Comment vous appeler ?']);
         var ag0=+W.a.age||0,sv=ag0||18;
-        body='<div class="w2-nc"><div class="w2-av"><b id="w2av">'+(W.a.name?esc(String(W.a.name).trim().charAt(0)):ico('i-user'))+'</b></div>'+
-          '<label class="w2-ncf" for="wlin"><span>'+esc(tt(['اسمك','Your name','Votre prénom']))+'</span><input class="w2-name" type="text" id="wlin" maxlength="24" autocomplete="given-name" placeholder="'+esc(tt(['اكتب اسمك أو اسمًا مستعارًا','Type your name or a nickname','Votre prénom ou un pseudo']))+'" value="'+esc(W.a.name||'')+'"></label></div>'+
+        body='<input class="w2-name" type="text" id="wlin" maxlength="24" autocomplete="given-name" enterkeyhint="done" aria-label="'+esc(tt(['اسمك','Your name','Votre prénom']))+'" placeholder="'+esc(tt(['اسمك','Your name','Votre prénom']))+'" value="'+esc(W.a.name||'')+'">'+
           '<div class="w2-fl"><span>'+esc(tt(['كم عمرك؟','How old are you?','Quel âge avez-vous ?']))+'</span><div class="w2-agebox'+(ag0?' set':'')+'" id="w2ab">'+
-          '<div class="w2-ar" dir="ltr"><button type="button" class="w2-sb" data-wl-step="-1" aria-label="'+esc(tt(['أنقص سنة','One year less','Un an de moins']))+'"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></button>'+
-          '<output class="w2-ageval" id="w2ao" for="w2age">'+(ag0?esc(String(ag0)):tt(['؟','?','?']))+'</output>'+
-          '<button type="button" class="w2-sb" data-wl-step="1" aria-label="'+esc(tt(['زد سنة','One year more','Un an de plus']))+'"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></button></div>'+
-          '<small class="w2-al" id="w2al">'+(ag0&&ag0<13?esc(tt(['سنفعّل الوضع الآمن للأطفال','We will turn on the safe kids mode','Nous activerons le mode enfant sûr'])):(ag0?'':esc(tt(['مرّر المسطرة لاختيار عمرك','Swipe the ruler to set your age','Faites glisser la règle pour choisir votre âge']))))+'</small>'+
-          '<div class="w2-rw" dir="ltr" aria-hidden="true"><div class="w2-rl" id="w2rl"><u></u>'+rulerTicks()+'<u></u></div><b class="w2-nd"></b></div>'+
+          '<div class="w2-rw"><b class="w2-nd" aria-hidden="true"><s>'+esc(tt(['سنة','years','ans']))+'</s></b><div class="w2-rl" id="w2rl" aria-hidden="true"><u></u>'+wheelRows(sv)+'<u></u></div></div>'+
+          '<small class="w2-al" id="w2al">'+(ag0&&ag0<13?esc(tt(['سنفعّل الوضع الآمن للأطفال','We will turn on the safe kids mode','Nous activerons le mode enfant sûr'])):(ag0?'':esc(tt(['مرّر لاختيار عمرك','Scroll to choose your age','Faites défiler pour choisir']))))+'</small>'+
           '<input type="range" id="w2age" class="w2-range" min="3" max="80" step="1" value="'+sv+'" dir="ltr" aria-label="'+esc(tt(['العمر','Age','Âge']))+'"><input type="hidden" id="wlin2" value="'+esc(W.a.age||'')+'"></div></div>'+
           '<p class="w2-note">'+esc(tt(['العمر يضبط الواجهة، وللأقل من 13 سنة وضع آمن خاص بإشراف ولي الأمر.','Age sets up the interface. Under 13 there is a safe mode supervised by a parent.','L’âge adapte l’interface. Sous 13 ans, un mode sûr supervisé par un parent est proposé.']))+'</p>';
       }else if(s==='mins')body=minsGrid();
@@ -272,9 +236,10 @@
     fit();
     if(!W.edit){S.ws=s;S.wa=W.a;try{save()}catch(e){}}
   }
-  var RW=12,RUL=0,RTOUCH=0;
-  function rulerTicks(){var h='';for(var v=3;v<=80;v++){h+='<i'+(v%10===0?' class="m10"><s>'+v+'</s>':(v%5===0?' class="m5">':'>'))+'</i>'}return h}
-  function rulerTo(v,smooth){var el=document.getElementById('w2rl');if(!el)return;RUL=1;el.scrollTo({left:(v-3)*RW,behavior:(smooth&&!rm())?'smooth':'auto'});clearTimeout(rulerTo.t);rulerTo.t=setTimeout(function(){RUL=0},smooth?420:120)}
+  var RW=48,RUL=0,RTOUCH=0,FROMW=0;
+  function wheelRows(on){var h='';for(var v=3;v<=80;v++){h+='<i data-v="'+v+'"'+(v===on?' class="on"':'')+'>'+(v===80?'80+':v)+'</i>'}return h}
+  function mark(v){var el=document.getElementById('w2rl');if(!el)return;var o=el.querySelector('i.on'),n=el.querySelector('i[data-v="'+v+'"]');if(o===n)return;if(o)o.classList.remove('on');if(n)n.classList.add('on')}
+  function rulerTo(v,smooth){var el=document.getElementById('w2rl');if(!el)return;RUL=1;mark(v);el.scrollTo({top:(v-3)*RW,behavior:(smooth&&!rm())?'smooth':'auto'});clearTimeout(rulerTo.t);rulerTo.t=setTimeout(function(){RUL=0},smooth?420:120)}
   function initRuler(){var r=document.getElementById('w2age');if(!r)return;var go=function(){rulerTo(+r.value,false)};go();requestAnimationFrame(go);RTOUCH=0}
   function fit(){
     var r=document.getElementById('wl');if(!r)return;
@@ -371,23 +336,22 @@
   }
   document.addEventListener('scroll',function(e){
     var el=e.target;if(!el||el.id!=='w2rl'||!running()||RUL||!RTOUCH)return;
-    if(el._r)return;el._r=requestAnimationFrame(function(){el._r=0;var v=Math.max(3,Math.min(80,3+Math.round(el.scrollLeft/RW))),r=document.getElementById('w2age');if(r&&(+r.value!==v||!document.getElementById('w2ab').classList.contains('set'))){r.value=v;r.dispatchEvent(new Event('input',{bubbles:true}))}})
+    if(el._r)return;el._r=requestAnimationFrame(function(){el._r=0;var v=Math.max(3,Math.min(80,3+Math.round(el.scrollTop/RW))),r=document.getElementById('w2age');if(r&&(+r.value!==v||!document.getElementById('w2ab').classList.contains('set'))){r.value=v;FROMW=1;r.dispatchEvent(new Event('input',{bubbles:true}));FROMW=0}})
   },true);
   ['pointerdown','touchstart','wheel','keydown'].forEach(function(n){document.addEventListener(n,function(e){if(e.target&&e.target.closest&&e.target.closest('.w2-rw'))RTOUCH=1},{passive:true,capture:true})});
   document.addEventListener('click',function(e){
-    if(!running())return;var b=e.target.closest&&e.target.closest('[data-wl-step]');if(!b)return;
-    var r=document.getElementById('w2age');if(!r)return;var set=document.getElementById('w2ab').classList.contains('set'),v=Math.max(3,Math.min(80,(+r.value)+(set?+b.dataset.wlStep:0)));
-    r.value=v;r.dispatchEvent(new Event('input',{bubbles:true}));rulerTo(v,true);
+    if(!running())return;var n=e.target.closest&&e.target.closest('#w2rl i');if(!n)return;
+    var r=document.getElementById('w2age');if(!r)return;var v=+n.dataset.v;
+    r.value=v;RUL=1;r.dispatchEvent(new Event('input',{bubbles:true}));rulerTo(v,true);
   });
   document.addEventListener('input',function(e){
-    if(!running()||!e.target||e.target.id!=='w2age'||RTOUCH)return;rulerTo(+e.target.value,true);
+    if(FROMW||!running()||!e.target||e.target.id!=='w2age')return;rulerTo(+e.target.value,true);
   });
   document.addEventListener('input',function(e){
     var t=e.target;if(!t||!running())return;
     if(t.id==='w2age'){
       var v=+t.value;if(RAF)cancelAnimationFrame(RAF);
-      RAF=requestAnimationFrame(function(){RAF=0;var h=document.getElementById('wlin2'),o=document.getElementById('w2ao'),bx=document.getElementById('w2ab');if(h)h.value=v;if(o)o.textContent=v>=80?'80+':String(v);var al=document.getElementById('w2al');if(al)al.textContent=v<13?tt(['سنفعّل الوضع الآمن للأطفال','We will turn on the safe kids mode','Nous activerons le mode enfant sûr']):'';ageTick(v);if(bx){bx.classList.add('set');bx.classList.toggle('kid',v<13)}t.style.setProperty('--p',((v-3)/77*100)+'%')})}
-    else if(t.id==='wlin'){var av=document.getElementById('w2av'),n=t.value.trim(),g=document.getElementById('w2gr');if(av)av.innerHTML=n?esc(n.charAt(0)):ico('i-user');if(g)g.innerHTML=grTxt(n)}
+      RAF=requestAnimationFrame(function(){RAF=0;var h=document.getElementById('wlin2'),bx=document.getElementById('w2ab');if(h)h.value=v;mark(v);var al=document.getElementById('w2al');if(al)al.textContent=v<13?tt(['سنفعّل الوضع الآمن للأطفال','We will turn on the safe kids mode','Nous activerons le mode enfant sûr']):'';ageTick(v);if(bx){bx.classList.add('set');bx.classList.toggle('kid',v<13)}})}
   });
   document.addEventListener('click',function(e){
     if(!running())return;
