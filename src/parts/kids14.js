@@ -7,7 +7,7 @@
    '.kids .lb,.kids .gsm,.kids [data-gmode="friends"],.kids [data-gmode="blitz"],.kids .tmb{display:none!important}'+
    '.kids #lesson .opt{display:flex;align-items:center;gap:12px;min-height:64px}'+
    '.kids #lesson .opt>span:not(.k):not(.ospk){flex:1;text-align:start}'+
-   '.kids #lesson .ospk{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;font-size:1.25rem;background:rgba(242,201,76,.16);border:1.5px solid rgba(242,201,76,.4);cursor:pointer;-webkit-tap-highlight-color:transparent}'+
+   '.kids #lesson .ospk{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;font-size:1.25rem;background:rgba(242,201,76,.16);border:1.5px solid rgba(242,201,76,.78);cursor:pointer;-webkit-tap-highlight-color:transparent}'+
    '.kids #lesson .ospk:active{transform:scale(.92)}';
   document.head.appendChild(st);
 

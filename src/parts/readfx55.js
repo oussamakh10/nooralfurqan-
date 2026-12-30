@@ -9,31 +9,31 @@
   var CLIP=(function(){var o=[];for(var i=0;i<16;i++){var r=i%2?38.3:50,a=i*Math.PI/8;o.push((50+r*Math.sin(a)).toFixed(1)+'% '+(50-r*Math.cos(a)).toFixed(1)+'%')}return 'polygon('+o.join(',')+')'})();
 
   var H='html.lp55',P=H+' #page',R=P+' .rd2';
-  var LIGHT='--bg:#F8EBC4;--surface:#F3E1AE;--fg:#2A2008;--muted:#6D5B2A;--mut:#6D5B2A;--line:#C9A84F;--accent:#14594A;--accent-t:#14594A;--accent-soft:#DCE8C6;--on-accent:#FFF6D5';
+  var LIGHT='--bg:#F8EBC4;--surface:#F3E1AE;--fg:#2A2008;--muted:#6D5B2A;--mut:#6D5B2A;--line:#9E7D26;--accent:#14594A;--accent-t:#14594A;--accent-soft:#DCE8C6;--on-accent:#FFF6D5';
   var CSS=
   H+' body{background:transparent!important}'+
   H+'{color-scheme:dark;background:radial-gradient(120% 50% at 50% 0,rgba(242,201,76,.13),transparent 70%),repeating-linear-gradient(45deg,transparent 0 26px,rgba(242,201,76,.04) 26px 27px),repeating-linear-gradient(-45deg,transparent 0 26px,rgba(242,201,76,.04) 26px 27px),#081F16!important}'+
   H+' body::before,'+H+' body::after{opacity:0!important}'+
-  P+','+P+' *,'+H+' #nav,'+H+' #nav *,'+H+' #mini,'+H+' #mini *{--bg:#081F16;--surface:#123526;--fg:#FAF1CC;--muted:#C8C19A;--mut:#C8C19A;--line:#2F5A41;--accent:#F2C94C;--accent-t:#F2C94C;--accent-soft:#1F4D37;--on-accent:#1C1503;--gold:#F2C94C;--g1:#8A7230}'+
+  P+','+P+' *,'+H+' #nav,'+H+' #nav *,'+H+' #mini,'+H+' #mini *{--bg:#081F16;--surface:#123526;--fg:#FAF1CC;--muted:#E3DEB9;--mut:#E3DEB9;--line:#4F9370;--accent:#F2C94C;--accent-t:#F2C94C;--accent-soft:#1F4D37;--on-accent:#1C1503;--gold:#F2C94C;--g1:#8A7230}'+
   P+'{color:#FAF1CC}'+
-  H+' #nav{background:#0A2A1D!important;border-color:rgba(242,201,76,.3)!important}'+
-  H+' #nav button{color:#B9C9A8!important;background:transparent!important}'+
+  H+' #nav{background:#0A2A1D!important;border-color:rgba(242,201,76,.64)!important}'+
+  H+' #nav button{color:#D6E3C6!important;background:transparent!important}'+
   H+' #nav button[aria-current],'+H+' #nav button.on,'+H+' #nav button[aria-pressed="true"]{color:#F7DE7A!important;background:#1C4A34!important}'+
-  H+' #mini .mini{background:#123526!important;border:1.5px solid rgba(242,201,76,.5)!important;color:#FAF1CC!important}'+
-  H+' #mini .mini b{color:#FFF4D0!important}'+H+' #mini .mini small{color:#C8C19A!important}'+
+  H+' #mini .mini{background:#123526!important;border:1.5px solid rgba(242,201,76,.9)!important;color:#FAF1CC!important}'+
+  H+' #mini .mini b{color:#FFF4D0!important}'+H+' #mini .mini small{color:#E3DEB9!important}'+
   /* ── العنوان ── */
   R+' .r5-head{background:none!important;border:0!important;box-shadow:none!important;padding:8px 4px 0!important;overflow:visible!important}'+
   R+' .r5-head:before{display:none!important}'+
   R+' .r5-head b{color:#F7DE7A!important;text-shadow:0 0 24px rgba(242,201,76,.4)!important}'+
   R+' .r5-head p{margin-top:12px!important}'+
-  R+' .r5-head p span{background:rgba(242,201,76,.1)!important;border:1px solid rgba(242,201,76,.28);color:#E9DCA8!important}'+
+  R+' .r5-head p span{background:rgba(242,201,76,.1)!important;border:1.5px solid rgba(242,201,76,.61);color:#E9DCA8!important}'+
   /* ── المصحف على الرحل ── */
   R+' .rd-cont.l55{display:block!important;position:relative;margin:12px 0 20px!important;padding:0 4px!important;background:none!important;border:0!important;box-shadow:none!important;color:#2A2008!important;perspective:1100px;overflow:visible}'+
   R+' .rd-cont.l55:active{transform:scale(.985)}'+
   '.l55-glow{position:absolute;left:50%;top:-34px;width:320px;height:230px;margin-left:-160px;border-radius:50%;pointer-events:none;background:radial-gradient(closest-side,rgba(255,226,130,.34),transparent 100%)}'+
   R+' .l55-book{position:relative;z-index:1;display:grid;grid-template-columns:1fr 1fr;direction:rtl;padding:6px 6px 0;border-radius:14px;background:linear-gradient(180deg,#6A3F1C,#43250E);box-shadow:0 0 0 1.5px rgba(242,201,76,.55),0 16px 26px rgba(0,0,0,.45);transform-style:preserve-3d}'+
   R+' .l55-pg{position:relative;display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:142px;padding:12px 8px 16px;text-align:center;background:linear-gradient(180deg,#FFF6D6,#EFDCA4)}'+
-  R+' .l55-pg::before{content:"";position:absolute;inset:6px;border:1.5px solid rgba(154,116,16,.55);border-radius:6px;box-shadow:inset 0 0 0 3px rgba(154,116,16,.14);pointer-events:none}'+
+  R+' .l55-pg::before{content:"";position:absolute;inset:6px;border:1.5px solid rgba(154,116,16,.9);border-radius:6px;box-shadow:inset 0 0 0 3px rgba(154,116,16,.14);pointer-events:none}'+
   R+' .l55-r{border-radius:4px 10px 0 0;transform-origin:left center;box-shadow:inset 14px 0 18px -10px rgba(90,60,10,.45),0 5px 0 #D5BC7A,0 8px 0 #B89A55}'+
   R+' .l55-l{border-radius:10px 4px 0 0;transform-origin:right center;box-shadow:inset -14px 0 18px -10px rgba(90,60,10,.45),0 5px 0 #D5BC7A,0 8px 0 #B89A55}'+
   R+' .l55-pg small{font:700 .72rem/1.5 var(--text);color:#7A6428!important;opacity:1}'+
@@ -61,15 +61,15 @@
   R+' .r5-pb u{display:block;height:100%;background:linear-gradient(90deg,#F8DD76,#D5A52A)}'+
   R+' .r5-khat{justify-self:start;color:#F7DE7A!important;margin-top:4px}'+
   /* ── البحث وقائمة السور ── */
-  R+' #rsearch{background-color:#0C2A1D!important;border:1.5px solid rgba(242,201,76,.4)!important;color:#FAF1CC!important;margin-top:18px;box-shadow:0 0 0 10px rgba(8,31,22,.94)!important}'+
-  R+' #rsearch::placeholder{color:#9AA88C}'+
-  R+' #rlist .srow{display:flex!important;flex-direction:row;align-items:center;justify-items:start;gap:14px;text-align:start;padding:11px 14px 13px!important;margin:0 0 10px;min-height:68px;border:1px solid rgba(242,201,76,.22)!important;background:linear-gradient(135deg,#184530,#0F3022)!important;color:#FFF4D0!important;box-shadow:0 3px 0 #05170F!important}'+
+  R+' #rsearch{background-color:#0C2A1D!important;border:1.5px solid rgba(242,201,76,.78)!important;color:#FAF1CC!important;margin-top:18px;box-shadow:0 0 0 10px rgba(8,31,22,.94)!important}'+
+  R+' #rsearch::placeholder{color:#C2CEB5}'+
+  R+' #rlist .srow{display:flex!important;flex-direction:row;align-items:center;justify-items:start;gap:14px;text-align:start;padding:11px 14px 13px!important;margin:0 0 10px;min-height:68px;border:1.5px solid rgba(242,201,76,.53)!important;background:linear-gradient(135deg,#184530,#0F3022)!important;color:#FFF4D0!important;box-shadow:0 3px 0 #05170F!important}'+
   R+' #rlist .srow .num{width:46px;height:46px;border-radius:0!important;background:linear-gradient(160deg,#F8DD76,#C9961F)!important;color:#1C1503!important;clip-path:'+CLIP+'!important;font:800 .9rem var(--display)!important}'+
   R+' #rlist .srow:has(.r4-end.md) .num{background:linear-gradient(160deg,#8FE0CC,#2F9C86)!important}'+
   R+' #rlist .srow .num::before{display:none!important}'+
   R+' #rlist .srow>span:nth-child(2){flex:1;min-width:0}'+
   R+' #rlist .srow b{font:700 1.4rem/1.5 var(--quran)!important;color:#FFF4D0}'+
-  R+' #rlist .srow small{display:block;margin-top:5px;color:#B9C9A8;opacity:1}'+
+  R+' #rlist .srow small{display:block;margin-top:5px;color:#D6E3C6;opacity:1}'+
   R+' #rlist .srow .r4-end{margin-inline-start:auto}'+
   R+' #rlist .srow .r4-end.mk{background:rgba(242,201,76,.16)!important;color:#F7DE7A!important}'+
   R+' #rlist .srow .r4-end.md{background:rgba(95,200,175,.18)!important;color:#9CE5D2!important}'+
@@ -77,26 +77,26 @@
   /* ── داخل السورة ── */
   P+' .rd-sban{border:1.5px solid rgba(242,201,76,.6)!important;border-image:none!important;border-radius:90px 90px 22px 22px!important;background:linear-gradient(180deg,#1B4A34,#0E3022)!important;box-shadow:inset 0 0 0 5px rgba(8,31,22,.55),inset 0 0 0 6px rgba(242,201,76,.22),0 10px 24px rgba(0,0,0,.35)!important}'+
   P+' .rd-sban .rhead h2{color:#F7DE7A!important;text-shadow:0 0 22px rgba(242,201,76,.45)}'+
-  P+' .rd-sban .rd-meta{color:#D3C591!important;background:none!important;border-color:rgba(242,201,76,.35)!important}'+
-  P+' .tag{background:rgba(242,201,76,.1)!important;color:#F7DE7A!important;border:1.5px solid rgba(242,201,76,.45)!important}'+
+  P+' .rd-sban .rd-meta{color:#E8DCAE!important;background:none!important;border-color:rgba(242,201,76,.71)!important}'+
+  P+' .tag{background:rgba(242,201,76,.1)!important;color:#F7DE7A!important;border:1.5px solid rgba(242,201,76,.85)!important}'+
   P+' .tag[aria-pressed="true"]{background:#F2C94C!important;color:#1C1503!important}'+
-  P+' .wird{background:linear-gradient(135deg,#1C4A34,#0F3022)!important;border:1.5px solid rgba(242,201,76,.45)!important;color:#FAF1CC!important}'+
-  P+' .wird b{color:#F7DE7A}'+P+' .wird .muted{color:#C8C19A!important}'+
+  P+' .wird{background:linear-gradient(135deg,#1C4A34,#0F3022)!important;border:1.5px solid rgba(242,201,76,.85)!important;color:#FAF1CC!important}'+
+  P+' .wird b{color:#F7DE7A}'+P+' .wird .muted{color:#E3DEB9!important}'+
   P+' .wird .pbar{background:rgba(0,0,0,.35)!important;overflow:hidden}'+
   P+' .wird .pbar i{background:linear-gradient(90deg,#F8DD76,#D5A52A)!important}'+
   P+' .bsm{color:#F7DE7A!important;text-align:center;text-shadow:0 0 22px rgba(242,201,76,.35)}'+
   P+'.r3s .ay,'+P+'.r3s .ay *{'+LIGHT+'}'+
-  P+'.r3s .ay{background:linear-gradient(180deg,#FFF5D4,#F1DEA8)!important;border:1.5px solid #C9A84F!important;box-shadow:inset 0 0 0 4px rgba(154,116,16,.12),0 4px 0 #9A7A34,0 12px 20px rgba(0,0,0,.28)!important;color:#2A2008!important;margin:14px 0!important}'+
+  P+'.r3s .ay{background:linear-gradient(180deg,#FFF5D4,#F1DEA8)!important;border:1.5px solid #9E7D26!important;box-shadow:inset 0 0 0 4px rgba(154,116,16,.12),0 4px 0 #9A7A34,0 12px 20px rgba(0,0,0,.28)!important;color:#2A2008!important;margin:14px 0!important}'+
   P+'.r3s .ay.on{border:2.5px solid #F2C94C!important;background:linear-gradient(180deg,#FFFBE6,#F8E7B0)!important}'+
   P+'.r3s .ayt{color:#1F1703;text-align:center!important}'+
   P+'.r3s .ayt .no{display:inline-grid;place-items:center;vertical-align:middle;width:36px!important;height:36px!important;min-width:0!important;min-height:0!important;padding:0!important;margin:0 6px;border:0!important;border-radius:0!important;background:linear-gradient(160deg,#F8DD76,#C9961F)!important;color:#1C1503!important;font:800 .8rem var(--display)!important;clip-path:'+CLIP+'}'+
-  P+'.r3s .acts button{background:rgba(255,255,255,.55)!important;color:#3D2F08!important;border-color:#C9A84F!important}'+
+  P+'.r3s .acts button{background:rgba(255,255,255,.55)!important;color:#3D2F08!important;border-color:#9E7D26!important}'+
   P+'.r3s .acts button[aria-pressed="true"]{background:#14594A!important;border-color:#14594A!important;color:#FFF3C4!important}'+
   P+'.r3s .acts .rd:not(.done){background:linear-gradient(180deg,#1F7A62,#12533F)!important;border-color:#12533F!important;color:#FFF3C4!important;box-shadow:0 3px 0 #0A2F23}'+
   P+'.r3s .acts .rd.done{background:#DCE8C6!important;color:#1F5130!important;border-color:#7FA862!important;opacity:1}'+
   P+'.r3s .tf{background:rgba(20,89,74,.08);border-radius:14px;color:#2A2008}'+
   P+'.r3s .fine{color:#9FAE93!important}'+
-  P+'.r3s .btn.ghost{color:#F7DE7A!important;border-color:rgba(242,201,76,.5)!important;background:rgba(242,201,76,.08)!important}'+
+  P+'.r3s .btn.ghost{color:#F7DE7A!important;border-color:rgba(242,201,76,.9)!important;background:rgba(242,201,76,.08)!important}'+
   '.l55-bit{position:fixed;z-index:119;pointer-events:none;width:11px;height:11px;background:#F2C94C;clip-path:'+CLIP+'}'+
   '.l55-pre{opacity:0}'+
   '@media (prefers-reduced-motion:reduce){.l55-sparks{display:none}.l55-pre{opacity:1}}'+

@@ -12,7 +12,7 @@
     '.fx52-mid{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:24px 24px 64px;text-align:center;color:#FFF4D0;'+
       'background:repeating-linear-gradient(45deg,transparent 0 26px,rgba(242,201,76,.05) 26px 27px),repeating-linear-gradient(-45deg,transparent 0 26px,rgba(242,201,76,.05) 26px 27px)}'+
     '.fx52-mid>*{flex:none}'+
-    '.fx52-mid em{font:800 .95rem/1.5 var(--text);font-style:normal;color:#F7DE7A;padding:5px 18px;border-radius:99px;border:1px solid rgba(242,201,76,.55);background:#1C3F2C}'+
+    '.fx52-mid em{font:800 .95rem/1.5 var(--text);font-style:normal;color:#F7DE7A;padding:5px 18px;border-radius:99px;border:1.5px solid rgba(242,201,76,.9);background:#1C3F2C}'+
     '.fx52-mid em,.fx52-mid b,.fx52-mid small{position:relative;z-index:1}'+
     '.fx52-seal{position:relative;width:260px;height:260px;display:grid;place-items:center}'+
     '.fx52-rays{position:absolute;inset:-90px;border-radius:50%;background:repeating-conic-gradient(rgba(248,221,118,.16) 0 7deg,transparent 7deg 22.5deg);-webkit-mask:radial-gradient(circle,#000 22%,transparent 66%);mask:radial-gradient(circle,#000 22%,transparent 66%)}'+
@@ -25,7 +25,7 @@
     '.fx52-mid small{font:700 1.05rem/1.7 var(--text);color:#E3D6A4;max-width:28ch}'+
     '.fx52-go{position:absolute;left:50%;margin-left:-80px;width:160px;bottom:calc(52px + env(safe-area-inset-bottom,0px));height:5px;border-radius:9px;background:rgba(255,244,208,.16);overflow:hidden}'+
     '.fx52-go i{position:absolute;inset:0;border-radius:9px;background:linear-gradient(90deg,#E2B531,#F8DD76);transform-origin:right}'+
-    '.fx52-mid s{position:absolute;inset-inline:0;bottom:calc(20px + env(safe-area-inset-bottom,0px));text-decoration:none;font:600 .85rem var(--text);color:#B9C9A8}'+
+    '.fx52-mid s{position:absolute;inset-inline:0;bottom:calc(20px + env(safe-area-inset-bottom,0px));text-decoration:none;font:600 .85rem var(--text);color:#D6E3C6}'+
     '.fx52-sp{position:absolute;aspect-ratio:1;fill:#F8DD76}'+
     '@media (max-height:640px){.fx52-seal{margin:-26px 0;transform:scale(.8)}}'+
     '.fx52-ghost{position:absolute;left:0;right:0;pointer-events:none;overflow:hidden;z-index:1}';

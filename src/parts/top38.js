@@ -12,7 +12,7 @@
   '#top .brand span small{font:600 .74rem/1.2 var(--text);color:rgba(255,241,194,.72);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}'+
   '#top .brand span b{font:800 1.32rem/1.25 var(--display,var(--text));color:#FFE9A0;letter-spacing:0;white-space:nowrap;text-shadow:0 2px 8px rgba(0,0,0,.35)}'+
   '#top .chips{display:flex;align-items:center;gap:6px;flex:none}'+
-  '#top .chip,#top .sharebtn,#top .iconbtn.sm{height:38px;min-height:38px;border-radius:19px;border:1px solid rgba(230,196,115,.45);background:rgba(255,255,255,.1);color:#FFF1C2;display:inline-flex;align-items:center;justify-content:center;gap:5px;padding:0 11px;font:800 1rem/1 inherit;box-shadow:none}'+
+  '#top .chip,#top .sharebtn,#top .iconbtn.sm{height:38px;min-height:38px;border-radius:19px;border:1.5px solid rgba(230,196,115,.85);background:rgba(255,255,255,.1);color:#FFF1C2;display:inline-flex;align-items:center;justify-content:center;gap:5px;padding:0 11px;font:800 1rem/1 inherit;box-shadow:none}'+
   '#top .sharebtn,#top .iconbtn.sm{width:38px;padding:0}'+
   '#top .sharebtn svg,#top .iconbtn.sm svg{width:19px;height:19px;fill:none;stroke:#FFE9A0;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}'+
   '#top .chip svg{width:19px;height:19px}'+

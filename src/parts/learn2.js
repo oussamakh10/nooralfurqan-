@@ -103,12 +103,12 @@
     '.li4-rule::before,.li4-rule::after{content:"";flex:1;height:1.5px;background:linear-gradient(90deg,transparent,#B8860B,transparent)}'+
     '#lesson .li4-page h3{margin:0;font:800 .95rem/1.8 var(--display);color:#1F5B43;text-align:start}'+
     '.li4-pts{list-style:none;margin:0;padding:0;text-align:start}'+
-    '.li4-pts li{display:flex;gap:9px;padding:5px 0}.li4-pts li+li{border-top:1px dashed rgba(134,96,31,.35)}'+
+    '.li4-pts li{display:flex;gap:9px;padding:5px 0}.li4-pts li+li{border-top:1.5px dashed rgba(134,96,31,.71)}'+
     '#lesson .li4-pts li i{flex:none;color:#B8860B;line-height:0;margin-top:8px}'+
     '#lesson .li4-pts li span{font:600 .92rem/1.65 var(--text);color:#3A2810}'+
     '#lesson .li4-page .li4-how{margin:6px 0 0;font:600 .78rem/1.7 var(--text);color:#86601F}'+
-    '.li4-meta{display:grid;grid-template-columns:repeat(3,1fr);margin-top:8px;padding-top:8px;border-top:1.5px solid rgba(184,134,11,.45)}'+
-    '.li4-meta span+span{border-inline-start:1px solid rgba(184,134,11,.3)}'+
+    '.li4-meta{display:grid;grid-template-columns:repeat(3,1fr);margin-top:8px;padding-top:8px;border-top:1.5px solid rgba(184,134,11,.85)}'+
+    '.li4-meta span+span{border-inline-start:1.5px solid rgba(184,134,11,.64)}'+
     '#lesson .li4-meta span{font:700 .8rem/1.6 var(--text);color:#6E4D16}'+
     '#lesson .li4-meta b{font:900 1.05rem var(--display);color:#2E1D0A}'+
     '#lesson .lfoot.li3-foot{background:transparent;border:0;padding-top:4px}'+

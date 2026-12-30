@@ -13,7 +13,7 @@
    '#page .shp-hero .hr-chips{flex-wrap:nowrap;gap:5px;overflow:hidden}#page .shp-hero .hch{flex:none;padding:2px 8px;font-size:.78rem;gap:4px}'+
    '#page .shp-hero .hr-gift{padding:10px 12px;font-size:.92rem}'+
    '#page .shp .shoptabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:6px}#page .shp .shoptabs::-webkit-scrollbar{display:none}'+
-   '#page .shp .shoptabs button{flex:none;min-height:40px;padding:0 15px;border-radius:99px;border:1px solid transparent;background:transparent;font-weight:600;white-space:nowrap}'+
+   '#page .shp .shoptabs button{flex:none;min-height:40px;padding:0 15px;border-radius:99px;border:1.5px solid transparent;background:transparent;font-weight:600;white-space:nowrap}'+
    '#page .shp .shoptabs button.on{background:linear-gradient(180deg,#F8DD76,#E2B531);color:#2A2006;border-color:#C79A1E;box-shadow:0 2px 0 #9B7410}'+
    '#page .shp .shopgrid{gap:10px}'+
    '#page .shp .shopit.v2{padding:12px 10px 10px;gap:5px;border-radius:20px}'+

@@ -101,7 +101,7 @@
 
   /* بطاقة تنبيه ولي الأمر */
   var CSS='#ks-nag{position:fixed;inset:0;z-index:99998;display:flex;align-items:flex-end;justify-content:center;background:rgba(3,10,8,.62);padding:16px;padding-bottom:max(16px,env(safe-area-inset-bottom,0px))}'+
-   '#ks-nag .ks-card{width:100%;max-width:420px;background:#0F2B24;color:#F4EBD0;border:2px solid rgba(242,201,76,.45);border-radius:28px;padding:22px 20px 18px;text-align:center;box-shadow:0 18px 50px rgba(0,0,0,.45);animation:ksup .28s ease-out}'+
+   '#ks-nag .ks-card{width:100%;max-width:420px;background:#0F2B24;color:#F4EBD0;border:2px solid rgba(242,201,76,.85);border-radius:28px;padding:22px 20px 18px;text-align:center;box-shadow:0 18px 50px rgba(0,0,0,.45);animation:ksup .28s ease-out}'+
    '@keyframes ksup{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}@media(prefers-reduced-motion:reduce){#ks-nag .ks-card{animation:none}}'+
    '#ks-nag .ks-ic{width:64px;height:64px;margin:0 auto 10px;border-radius:50%;display:grid;place-items:center;background:rgba(242,201,76,.16);border:2px solid #F2C94C;color:#F2C94C}'+
    '#ks-nag h3{margin:0 0 6px;font-size:1.25rem}#ks-nag p{margin:0 0 12px;color:#D3DDD4;line-height:1.7}'+

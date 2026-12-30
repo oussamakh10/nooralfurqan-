@@ -16,8 +16,8 @@
       if(l>.95&&a<.5)return out(150,.55,.2,a*.6);
       if(l<.45){if(l<.08&&s<.25&&a<.85)return c;return out(h,Math.min(s,.4),Math.min(.98,.9+l*.22),a)}
       return c}
-    if(role==='fg'){if(gold&&l>.4)return out(h,.85,.24,a);if(l>.55)return out(h,Math.min(s,.5),.15+(1-l)*.45,a);return c}
-    if(role==='line'){if(l<.45)return out(h,Math.min(s,.35),.76,a);if(l>.95&&a<.5)return out(150,.4,.3,a);return c}
+    if(role==='fg'){if(gold&&l>.84)return out(155,.45,.12,a);if(gold&&l>.4)return out(h,.85,.24,a);if(l>.55)return out(h,Math.min(s,.5),.15+(1-l)*.45,a);return c}
+    if(role==='line'){if(l<.45)return out(h,Math.min(s,.35),.58,a);if(l>.95)return out(150,.35,.34,Math.min(a,.8));if(gold)return out(h,.8,.38,Math.max(a,.85));if(l>.7)return out(h,Math.min(s,.35),.45,a);return c}
     if(role==='shadow'){return l<.3?out(h,s,.25,a*.3):c}
     return c;
   }
@@ -58,7 +58,7 @@
   function build(){
     if(document.documentElement.getAttribute('data-theme')!=='light')return;
     const buf=[];
-    for(const s of document.styleSheets){if(s.ownerNode===el)continue;try{
+    for(const s of document.styleSheets){if(s.ownerNode===el||(s.ownerNode&&s.ownerNode.hasAttribute&&s.ownerNode.hasAttribute('data-nolight')))continue;try{
       /* نعيد استعمال نتيجة كل ورقة أنماط لم تتغير */
       const k=(s.ownerNode&&s.ownerNode.textContent||'');let c=cache.get(s);
       if(!c||c.k!==k){const b=[];walk(s.cssRules,b);c={k:k,v:b.join('\n')};cache.set(s,c)}

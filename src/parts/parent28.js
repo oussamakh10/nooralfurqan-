@@ -15,7 +15,7 @@
    '#lesson .lmain>div[style*="align-items:flex-end"] small{font-size:.72rem}'+
    '.px-card{background:var(--surface,rgba(255,255,255,.06));border:1.5px solid var(--line);border-radius:20px;padding:14px 12px 8px;margin:12px 0}'+
    '.px-card .px-cap{margin:0 0 4px;text-align:start;font-size:1rem}.px-card>div[style*="align-items:flex-end"]{margin:6px 0 4px!important}'+
-   '.px-lead{margin:0 0 6px;padding:12px 14px;border-radius:18px;text-align:center;line-height:1.9;font-weight:700;background:linear-gradient(135deg,rgba(242,201,76,.22),rgba(46,155,99,.18));border:1.5px solid rgba(242,201,76,.35)}'+
+   '.px-lead{margin:0 0 6px;padding:12px 14px;border-radius:18px;text-align:center;line-height:1.9;font-weight:700;background:linear-gradient(135deg,rgba(242,201,76,.22),rgba(46,155,99,.18));border:1.5px solid rgba(242,201,76,.71)}'+
    '#lesson .lmain .stat{position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;padding:14px 8px 12px;border-radius:18px;border:1.5px solid var(--line)}'+
    '#lesson .lmain .stat .px-ic{font-size:1.35rem;line-height:1;margin-bottom:2px}'+
    '#lesson .lmain .stat b{font-size:1.7rem}#lesson .lmain .stat span:not(.px-ic){font-size:.85rem;opacity:.85}'+

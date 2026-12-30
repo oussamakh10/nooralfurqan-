@@ -21,7 +21,7 @@
    '#cele .setcard .sg summary{padding:12px 14px;gap:12px;font:800 1.05rem var(--display)}'+
    '#cele .setcard .sg summary .ic{width:38px;height:38px;border-radius:13px;display:grid;place-items:center;font-size:0;color:var(--c34,#2A7F73);background:color-mix(in srgb,var(--c34,#2A7F73) 16%,transparent)}'+
    '#cele .setcard .sg summary .ic svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}'+
-   '#cele .setcard .sgb{padding:2px 14px 12px;border-top:1px dashed color-mix(in srgb,var(--line) 70%,transparent)}'+
+   '#cele .setcard .sgb{padding:2px 14px 12px;border-top:1.5px dashed color-mix(in srgb,var(--line) 70%,transparent)}'+
    '#cele .setcard .setfoot{position:sticky;bottom:0;padding:12px 14px calc(12px + env(safe-area-inset-bottom,0px));background:linear-gradient(0deg,var(--surface,#fff) 70%,transparent)}'+
    /* إخفاء: تحدي الوقت، تحدي الأصدقاء، المتصدرون */
    '.ln-tool[data-tm],.ln-tool.k-timer,.gsm{display:none!important}';

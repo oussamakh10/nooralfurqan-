@@ -17,8 +17,8 @@
   '@keyframes fxpop{0%{transform:scale(.3);opacity:0}100%{transform:none;opacity:1}}'+
   '.fx-t{display:block;font:800 1.25rem/1.3 var(--display)}'+
   '.fx-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}'+
-  '.fx-c{display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:999px;font:800 .78rem/1.5 var(--text);background:rgba(255,255,255,.14);border:1.5px solid rgba(255,255,255,.22)}'+
-  '.fx-c.xp{background:rgba(255,200,40,.22);border-color:rgba(255,200,40,.5)}'+
+  '.fx-c{display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:999px;font:800 .78rem/1.5 var(--text);background:rgba(255,255,255,.14);border:1.5px solid rgba(255,255,255,.53)}'+
+  '.fx-c.xp{background:rgba(255,200,40,.22);border-color:rgba(255,200,40,.9)}'+
   '.fx-ans{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font:700 .9rem var(--text)}'+
   '.fx-ans b{padding:5px 14px;border-radius:12px;background:rgba(46,157,91,.28);border:2px solid #2E9D5B;font:800 1.02rem var(--text)}'+
   '.fx-why{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;padding:10px 12px;border-radius:14px;background:rgba(255,255,255,.09);border-inline-start:4px solid var(--gold,#E8B923);max-height:26vh;overflow:auto}'+
@@ -38,7 +38,7 @@
   '.rs-stars svg.off{fill:rgba(255,255,255,.14)}'+
   '.rs-stars svg:nth-child(2){animation-delay:.15s}.rs-stars svg:nth-child(3){animation-delay:.3s}'+
   '.rs-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;width:100%}'+
-  '.rs-s{padding:12px 6px;border-radius:16px;background:rgba(255,255,255,.09);border:2px solid rgba(255,255,255,.16);display:grid;gap:2px}'+
+  '.rs-s{padding:12px 6px;border-radius:16px;background:rgba(255,255,255,.09);border:2px solid rgba(255,255,255,.44);display:grid;gap:2px}'+
   '.rs-s b{font:900 1.5rem/1.2 var(--display)}.rs-s span{font:700 .78rem var(--text);opacity:.85}.rs-s i{font-style:normal;font-size:1.2rem}'+
   '.rs-list{display:grid;gap:8px;width:100%;text-align:start}'+
   '.rs-n{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:start;padding:10px 12px;border-radius:14px;background:rgba(255,255,255,.07)}'+

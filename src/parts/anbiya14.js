@@ -238,7 +238,7 @@
 
   var st=document.createElement('style');
   st.textContent=
-   '.sr-art{position:relative;border-radius:22px;overflow:hidden;margin:0 0 14px;box-shadow:0 10px 24px -14px rgba(0,0,0,.55);border:1.5px solid rgba(242,201,76,.28);line-height:0}'+
+   '.sr-art{position:relative;border-radius:22px;overflow:hidden;margin:0 0 14px;box-shadow:0 10px 24px -14px rgba(0,0,0,.55);border:1.5px solid rgba(242,201,76,.61);line-height:0}'+
    '.sr-art svg{display:block;width:100%;height:auto}'+
    '.sr-art .sr-hp{position:absolute;left:50%;bottom:4%;transform:translateX(-50%);line-height:0;animation:srhp 3s ease-in-out infinite alternate}'+
    '@keyframes srhp{from{margin-bottom:0}to{margin-bottom:10px}}'+
