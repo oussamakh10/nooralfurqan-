@@ -82,15 +82,20 @@ function nfGoCard(attr,top,title,pc,sub){
     '<span class="h-bar"><i style="width:'+Math.max(4,pc)+'%"></i></span>'+(sub?'<small>'+esc(sub)+'</small>':'')+
     '</span><span class="h-play" aria-hidden="true">'+NF_IC.play1+'</span></button>';
 }
+/* الوحدة التالية مقفلة حتى ينجح في اختبار السابقة: الرئيسية و«تعلّم» تعرضان الخطوة نفسها */
+function nfGate(cur){
+  if(!cur||!unitLocked(cur.unit))return null;
+  const u=DATA[cur.unit];let p=cur.unit-1;while(p>=0&&!!DATA[p].lv!==!!u.lv)p--;
+  return {p:p,ready:p>=0&&unitDone(DATA[p])>=DATA[p].lessons.length};
+}
 function nfHomeGo(dn){
   const cur=nfNext();
   if(!cur)return nfGoCard('data-go="learn"',nfT(['طريقك','Your path','Votre parcours']),nfT(['أحسنت! أتممت كل الدروس','Well done! All lessons complete','Bravo ! Toutes les leçons sont terminées']),100,'');
   const u=DATA[cur.unit],tot=u.lessons.length,n=u.lessons.findIndex(function(l){return l.id===cur.id})+1;
   /* الوحدة التالية مقفلة حتى ينجح في اختبار السابقة: الزر يفتح الاختبار مباشرة */
-  if(unitLocked(cur.unit)){
-    let p=cur.unit-1;while(p>=0&&!!DATA[p].lv!==!!u.lv)p--;
-    const ready=p>=0&&unitDone(DATA[p])>=DATA[p].lessons.length;
-    return nfGoCard(ready?'data-exam="'+p+'"':'data-go="learn"',nfT(['خطوتك التالية','Your next step','Votre prochaine étape']),
+  const g=nfGate(cur);
+  if(g){
+    return nfGoCard(g.ready?'data-exam="'+g.p+'"':'data-go="learn"',nfT(['خطوتك التالية','Your next step','Votre prochaine étape']),
       nfT(['اختبار الوحدة','Unit exam','Examen de l’unité']),100,
       nfT(['انجح بنسبة 60% لتفتح: ','Score 60% to unlock: ','Obtenez 60 % pour débloquer : '])+T(u.title));
   }

@@ -51,9 +51,7 @@
   'input#asrh{width:22px;height:22px}'+
   '#page .rar{color:color-mix(in srgb,currentColor 58%,var(--fg))!important;font-weight:900}'+
   ':root[data-theme="dark"] .pt21-go{color:#FFE9A0!important}'+
-  '@keyframes t38in{from{opacity:0;transform:translateY(10px)}}'+
-  '#page>*{animation:t38in .34s cubic-bezier(.2,.8,.2,1) backwards}'+
-  '@media (prefers-reduced-motion:reduce){#page>*{animation:none}}';
+  '#top .chip[hidden]{display:none!important}';
   var st3=document.createElement('style');st3.id='t38css3';st3.textContent=css3;document.head.appendChild(st3);
   (function(){var last=0,busy=0;
     function tick(){busy=0;var t=document.getElementById('top');if(!t)return;

@@ -3,7 +3,7 @@
   var st=document.createElement('style');
   st.textContent=
   '#lesson,#lesson *{--bg:#081F16;--surface:#12392A;--fg:#FAF1CC;--muted:#E8DCAE;--line:#62A078;--accent:#F2C94C;--accent-d:#B88A16;--accent-soft:#1F4D37;--on-accent:#1C1503;--gold:#F2C94C;--gold-d:#B88A16;--gold-t:#F7DE7A;--accent-t:#F7DE7A;--focus:#F7DE7A;--ok-bg:#1D5237;--ok-fg:#A6F0C6;--bad-bg:#4E2523;--bad-fg:#FFB8B2;--bad:#FF7A72;--bad-d:#B8423D;--lock:#1C3B2C;--lock-d:#2B5240;--pat:rgba(242,201,76,.08);--pat2:rgba(242,201,76,.12);color-scheme:dark}'+
-  '#lesson{color:var(--fg);background:radial-gradient(circle at 50% 0,rgba(242,201,76,.20),transparent 60%),repeating-linear-gradient(45deg,transparent 0 22px,rgba(242,201,76,.045) 22px 23px),repeating-linear-gradient(-45deg,transparent 0 22px,rgba(242,201,76,.045) 22px 23px),#081F16}'+
+  '#lesson{color:var(--fg);background:radial-gradient(circle at 50% 0,rgba(242,201,76,.20),transparent 60%),#081F16}'+
   '#lesson::before{background:radial-gradient(120% 45% at 50% 100%,rgba(31,120,80,.35),transparent 70%)}'+
   '#lesson .opt{background:linear-gradient(180deg,#154431,#103526);border-color:#62A078;color:var(--fg)}'+
   '#lesson .opt.sel,#lesson .opt[aria-pressed="true"],#lesson .opt.on{background:linear-gradient(180deg,#5A4C14,#3F3510);border-color:#F2C94C}'+
@@ -29,7 +29,7 @@
   var st=document.createElement('style');var css='';
   Object.keys(BG).forEach(function(k){var c=BG[k];
     css+='#lesson[data-qbg="'+k+'"],#lesson[data-qbg="'+k+'"] *{--bg:'+c[0]+';--surface:'+c[1]+';--line:'+c[2]+';--accent-soft:'+c[1]+';--lock:'+c[1]+'}'+
-      '#lesson[data-qbg="'+k+'"]{background:radial-gradient(circle at 50% 0,rgba(242,201,76,.18),transparent 60%),repeating-linear-gradient(45deg,transparent 0 22px,rgba(255,255,255,.035) 22px 23px),'+c[0]+'}'+
+      '#lesson[data-qbg="'+k+'"]{background:radial-gradient(circle at 50% 0,rgba(242,201,76,.18),transparent 60%),'+c[0]+'}'+
       '#lesson[data-qbg="'+k+'"] .opt{background:linear-gradient(180deg,'+c[1]+','+c[0]+');border-color:'+c[2]+'}'+
       '#lesson[data-qbg="'+k+'"] .lfoot{background:'+c[0]+'}'+
       '#lesson[data-qbg="'+k+'"] .bubble,#lesson[data-qbg="'+k+'"] .card,#lesson[data-qbg="'+k+'"] .stat{background:'+c[1]+';border-color:'+c[2]+'}';

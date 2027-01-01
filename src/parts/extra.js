@@ -53,7 +53,7 @@ var certCard; /* تعريفها في cert2.js */
   pageLearn=function(){
     _pl();
     document.querySelectorAll('#page .unit').forEach(function(sec,i){
-      const u=DATA[i];if(!u||unitDone(u)<u.lessons.length||sec.querySelector('.certbtn'))return;
+      const u=DATA[i];if(!u||unitDone(u)<u.lessons.length||sec.querySelector('.certbtn')||(typeof examPassed==='function'&&!examPassed(i)))return;
       const p=sec.querySelector('.path')||sec;const b=document.createElement('button');b.className='btn sm gold certbtn';b.setAttribute('data-cert',i);b.style.margin='10px auto';b.style.display='block';b.textContent='🎓 '+g3(["احصل على شهادة الوحدة","Get your unit certificate","Obtenir le certificat de l’unité"]);
       p.appendChild(b);
     });

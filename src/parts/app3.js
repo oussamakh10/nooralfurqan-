@@ -57,8 +57,9 @@ function markRead(s,a,quiet){
 function surahDoneToday(s){const t=today();for(let a=1;a<=AYC[s-1];a++)if(S.ayd[rdKey(s,a)]!==t)return false;return true}
 function wirdCard(){
   const tgt=wirdTarget(),r=Math.min(readToday(),tgt);
-  return '<div class="card wird"><div class="wrow"><b>وردك اليوم</b><small class="muted">'+N(r)+' من '+N(tgt)+' آية</small></div>'+
-   '<div class="pbar gold"><i style="width:'+(r/tgt*100)+'%"></i></div>'+
+  /* لا أصفار: قبل القراءة يظهر مقدار الورد وحده بلا شريط */
+  return '<div class="card wird"><div class="wrow"><b>وردك اليوم</b><small class="muted">'+(r?N(r)+' من '+N(tgt)+' آية':N(tgt)+(tgt%100>=3&&tgt%100<=10?' آيات':' آية'))+'</small></div>'+
+   (r?'<div class="pbar gold"><i style="width:'+(r/tgt*100)+'%"></i></div>':'')+
    '<div class="wfoot"><small class="muted">ختمة في '+N(S.khat.days)+' يومًا · أتممت '+N(S.khat.n)+' ختمة · تقدّم الختمة '+N(Math.round(S.khat.read/6236*100))+'%</small><button class="btn sm ghost" data-act="khat-set">تغيير المدة</button></div></div>';
 }
 function pageRead(){

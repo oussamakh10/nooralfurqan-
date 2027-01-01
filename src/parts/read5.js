@@ -39,8 +39,10 @@
       const head=document.createElement('div');head.className='r5-head';
       head.innerHTML='<b>'+esc(g3(['القرآن الكريم','The Noble Quran','Le Saint Coran']))+'</b><p>'+N(114)+' '+esc(g3(['سورة','surahs','sourates']))+' · '+N(30)+' '+esc(g3(['جزءًا','juz','juz']))+' · '+N(6236)+' '+esc(g3(['آية','verses','versets']))+'</p>';
       const tiles=document.createElement('div');tiles.className='r5-tiles';
-      tiles.innerHTML='<button class="r5-tile" data-bk="open"><small>'+esc(g3(['النوع الأول','Mode 1','Mode 1']))+'</small><b>'+esc(g3(['القراءة الصامتة','Silent reading','Lecture silencieuse']))+'</b><span>'+esc(g3(['بصفحات المصحف · صفحة ','By mushaf pages · page ','Par pages · page ']))+N((S.bkp||0)+1)+esc(g3([' · حسناتك تُحسب بصمت',' · hasanat counted silently',' · hasanat comptées en silence']))+'</span></button>'+
-        '<div class="r5-tile r5-w on" data-r5="list"><small>'+esc(g3(['النوع الثاني','Mode 2','Mode 2']))+'</small><b>'+esc(g3(['القراءة بعداد الحسنات','Reading with hasanat counter','Lecture avec compteur']))+'</b><span>'+esc(g3(['وردك اليوم ','Today’s portion ','Portion du jour ']))+N(r)+' / '+N(tgt)+'</span><i class="r5-pb"><u style="width:'+pc+'%"></u></i></div>';
+      tiles.innerHTML='<button class="r5-tile" data-bk="open"><b>'+esc(g3(['المصحف','Mushaf','Le mushaf']))+'</b><span>'+esc(g3(['اقرأ من الصفحة ','Read from page ','Lire dès la page ']))+N((S.bkp||0)+1)+'</span></button>'+
+        '<div class="r5-tile r5-w on" data-r5="list"><b>'+esc(g3(['السور مع عدّاد الحسنات','Surahs with hasanat counter','Sourates avec compteur']))+'</b><span>'+
+        (r?esc(g3(['وردك اليوم ','Today’s portion ','Portion du jour ']))+N(r)+' / '+N(tgt):esc(g3(['وردك اليوم: ','Today’s portion: ','Portion du jour : ']))+N(tgt)+' '+esc(g3([tgt%100>=3&&tgt%100<=10?'آيات':'آية','verses','versets'])))+
+        '</span>'+(r?'<i class="r5-pb"><u style="width:'+pc+'%"></u></i>':'')+'</div>';
       if(kb){kb.classList.remove('r3-khat');kb.classList.add('r5-khat');tiles.querySelector('.r5-w').appendChild(kb)}
       hero.remove();if(seg)seg.remove();
       sec.insertBefore(tiles,sec.firstChild);

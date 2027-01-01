@@ -1,16 +1,3 @@
-/* ===== سلاسة: حركة دخول عند تبديل الصفحات ===== */
-(function(){
-  let tm=0;
-  const _go=go;
-  go=function(t){
-    const same=(t===TAB),p=document.getElementById('page');
-    /* الصنف يُضاف قبل الرسم فتتحرك العناصر الجديدة دون إجبار المتصفح على إعادة حساب الصفحة */
-    if(!same&&p)p.classList.add('pgin');
-    _go(t);
-    if(same||!p)return;
-    clearTimeout(tm);tm=setTimeout(function(){p.classList.remove('pgin')},700);
-  };
-})();
 /* وسم الصفحة الحالية لتفعيل الخلفيات المصمَّمة */
 (function(){
   const _rp=renderPage;

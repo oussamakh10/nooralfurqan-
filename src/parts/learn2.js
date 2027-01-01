@@ -5,6 +5,14 @@
   const mins=function(n){return Math.max(1,Math.round(n*0.5))};
   function lessonPos(l){const u=DATA[l.unit];const i=u?u.lessons.findIndex(function(x){return x.id===l.id}):-1;return {u:u,ui:l.unit,i:i,n:u?u.lessons.length:0}}
 
+  /* ---------- الزر الرئيسي: الدرس التالي، أو اختبار الوحدة إن كانت التالية مقفلة ---------- */
+  function nextBtn(cur){
+    const g=nfGate(cur);
+    let attr='data-lesson="'+cur.id+'"',top='الدرس التالي',title=cur.title;
+    if(g&&g.ready){attr='data-exam="'+g.p+'"';top=nfT(['لتفتح: ','To unlock: ','Pour débloquer : '])+T(DATA[cur.unit].title);title=nfT(['اختبار الوحدة','Unit exam','Examen de l’unité'])}
+    return '<button class="ln-go" '+attr+'><span><small>'+top+'</small><b>'+title+'</b></span><i class="ln-pi" aria-hidden="true"></i></button>';
+  }
+
   /* ---------- قائمة الدروس ---------- */
   const _pl=pageLearn;
   pageLearn=function(){
@@ -18,9 +26,9 @@
       const tl=document.createElement('div');tl.className='ln-tools';
       tools.forEach(function(b){if(b.dataset.lesson)return;b.className='ln-tool';tl.appendChild(b)});
       const hero=document.createElement('section');hero.className='ln-hero';
-      hero.innerHTML='<div class="ln-ring" style="--p:'+pct+'"><b>'+N(pct)+'%</b></div>'+
-        '<div class="ln-ht"><h2>المنهج الدراسي</h2><p>أتممت '+N(dn)+' من '+N(tot)+' درسًا في '+N(DATA.length)+' وحدة</p></div>'+
-        (cur?'<button class="ln-go" data-lesson="'+cur.id+'"><span><small>الدرس التالي</small><b>'+cur.title+'</b></span><i class="ln-pi" aria-hidden="true"></i></button>':'<p class="ln-done">ما شاء الله! أتممت كل الدروس.</p>');
+      hero.innerHTML=(dn?'<div class="ln-ring" style="--p:'+pct+'"><b>'+N(pct)+'%</b></div>':'')+
+        '<div class="ln-ht"><h2>المنهج الدراسي</h2><p>'+(dn?'أتممت '+N(dn)+' من '+N(tot)+' درسًا':N(tot)+' درسًا')+' في '+N(DATA.length)+' وحدة</p></div>'+
+        (cur?nextBtn(cur):'<p class="ln-done">ما شاء الله! أتممت كل الدروس.</p>');
       const seg=pg.querySelector('.lvseg');
       ['.say','.pbar','.lgrid'].forEach(function(s){pg.querySelectorAll(s).forEach(function(x){x.remove()})});
       const ref=pg.querySelector('.lvseg');

@@ -3,7 +3,7 @@
   if(window.__nfD17)return;window.__nfD17=1;
   var CSS=
   /* خلفية هادئة موحّدة: توهّج أخضر علوي وذهبي سفلي فقط، دون زخارف متداخلة */
-  'html[data-tab] body::before{background:radial-gradient(130% 48% at 50% -10%,color-mix(in srgb,var(--accent) 15%,transparent),transparent 66%),radial-gradient(90% 38% at 50% 115%,color-mix(in srgb,var(--gold) 13%,transparent),transparent 72%)!important;-webkit-mask:none!important;mask:none!important}'+
+  'html[data-tab] body::before{background:linear-gradient(180deg,color-mix(in srgb,var(--accent) 9%,transparent),transparent 34%)!important;-webkit-mask:none!important;mask:none!important}'+
   'html[data-tab] #page::before,html[data-tab] #page::after{display:none!important}'+
   /* الرئيسية: ترتيب واضح */
   '.hm{gap:16px}.hm>*{margin:0!important}'+

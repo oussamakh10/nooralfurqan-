@@ -20,7 +20,7 @@
   var H='html.lp56',P=H+' #page',G=P+' .gh';
   var CSS=
   H+' body{background:transparent!important}'+
-  H+'{color-scheme:dark;background:radial-gradient(120% 50% at 50% 0,rgba(242,201,76,.13),transparent 70%),repeating-linear-gradient(45deg,transparent 0 26px,rgba(242,201,76,.04) 26px 27px),repeating-linear-gradient(-45deg,transparent 0 26px,rgba(242,201,76,.04) 26px 27px),#081F16!important}'+
+  H+'{color-scheme:dark;background:radial-gradient(120% 50% at 50% 0,rgba(242,201,76,.13),transparent 70%),#081F16!important}'+
   H+' body::before,'+H+' body::after{opacity:0!important}'+
   P+','+P+' *,'+H+' #nav,'+H+' #nav *,'+H+' #mini,'+H+' #mini *{--bg:#081F16;--surface:#123526;--fg:#FAF1CC;--muted:#E3DEB9;--mut:#E3DEB9;--line:#4F9370;--accent:#F2C94C;--accent-t:#F2C94C;--accent-soft:#1F4D37;--on-accent:#1C1503;--gold:#F2C94C}'+
   P+'{color:#FAF1CC}'+
@@ -151,21 +151,13 @@
     }
   }
 
-  function entrance(sec){
-    anim(sec.querySelector('.ghh'),[{opacity:0,transform:'translateY(-12px)'},{opacity:1,transform:'none'}],{duration:300});
-    [].forEach.call(sec.querySelectorAll('.g56-card'),function(c,i){anim(c,[{opacity:0,transform:'translateY(34px) scale(.9)'},{opacity:1,transform:'none'}],{duration:440,delay:60+i*90,easing:POP})});
-    [].forEach.call(sec.querySelectorAll('.g56-grid .jn'),function(c,i){
-      anim(c,[{opacity:0,transform:'scale(.7)'},{opacity:1,transform:'none'}],{duration:360,delay:260+i*55,easing:POP});
-      anim(c.querySelector('.jc'),[{transform:'rotate(-135deg) scale(.3)'},{transform:'none'}],{duration:520,delay:340+i*55,easing:POP});
-    });
-  }
   function scan(){
     var sec=page.querySelector('section.gh'),was=docEl.classList.contains('lp56');
     if(!sec){if(was)docEl.classList.remove('lp56');return}
     docEl.classList.add('lp56');
     if(!sec.__l56&&sec.querySelector('.jr')){
       sec.__l56=1;build(sec);
-      if(!was&&!off())entrance(sec);
+      /* v252: بلا حركة دخول */
     }
   }
   new MutationObserver(function(){try{scan()}catch(e){try{console.warn('playfx56',e)}catch(x){}}}).observe(page,{childList:true,subtree:true});

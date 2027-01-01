@@ -125,24 +125,12 @@ const NAVI={
  school:'<path d="M3 9l9-5 9 5-9 5z"/><path d="M7 11.500V16c2.500 2 7.500 2 10 0v-4.500"/>'
 };
 
-/* ---------- الخلفية الزخرفية ---------- */
-(function(){
-  $('#bg').innerHTML='<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" preserveAspectRatio="xMidYMid slice"><defs>'+
-   '<pattern id="khatam" width="80" height="80" patternUnits="userSpaceOnUse">'+
-   '<rect class="pl" x="20" y="20" width="40" height="40"/><rect class="pl" x="20" y="20" width="40" height="40" transform="rotate(45 40 40)"/>'+
-   '<circle class="pl" cx="40" cy="40" r="11"/><path class="pl" d="M40 29 L51 40 L40 51 L29 40Z"/>'+
-   '<path class="pl" d="M0 40 H11 M69 40 H80 M40 0 V11 M40 69 V80"/>'+
-   '<path class="pg" d="M0 -6 L6 0 L0 6 L-6 0Z M80 -6 L86 0 L80 6 L74 0Z M0 74 L6 80 L0 86 L-6 80Z M80 74 L86 80 L80 86 L74 80Z"/>'+
-   '<circle class="pg" cx="40" cy="40" r="2.600"/>'+
-   '</pattern></defs><rect width="100%" height="100%" fill="url(#khatam)"/></svg>';
-})();
-
 /* ---------- الشريط العلوي والتنقل ---------- */
 function renderTop(){
   $('#top').innerHTML='<div class="brand">'+hoopoe('happy',38)+'<span>نور الفرقان</span></div>'+
-   '<div class="chips"><button class="sharebtn" data-act="shareapp" aria-label="مشاركة" title="مشاركة"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 10.5l6.8-4M8.6 13.5l6.8 4"/></svg></button><div class="chip" title="أيام متتالية">'+IC.flame+'<span>'+N(streak())+'</span></div>'+
-   '<div class="chip" title="الحسنات">'+IC.has+'<span>'+cnum(S.has.t)+'</span></div>'+
-   '<div class="chip" title="نقاط">'+IC.gem+'<span>'+cnum(S.xp)+'</span></div>'+
+   '<div class="chips"><button class="sharebtn" data-act="shareapp" aria-label="مشاركة" title="مشاركة"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 10.5l6.8-4M8.6 13.5l6.8 4"/></svg></button><div class="chip" title="أيام متتالية"'+(streak()?'':' hidden')+'>'+IC.flame+'<span>'+N(streak())+'</span></div>'+
+   '<div class="chip" title="الحسنات"'+(S.has.t?'':' hidden')+'>'+IC.has+'<span>'+cnum(S.has.t)+'</span></div>'+
+   '<div class="chip" title="نقاط">'+IC.gem+(S.xp?'<span>'+cnum(S.xp)+'</span>':'')+'</div>'+
    '<button class="iconbtn sm" data-act="settings" aria-label="الإعدادات"><svg viewBox="0 0 24 24" aria-hidden="true" style="fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round">'+IC.gear.replace(/<svg[^>]*>|<\/svg>/g,'')+'</svg></button></div>';
 }
 const TABS=[['home','الرئيسية'],['learn','تعلّم'],['read','القراءة'],['listen','الاستماع'],['ach','إنجازاتي'],['play','الألعاب']];

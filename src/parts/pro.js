@@ -4,14 +4,7 @@ function isStandalone(){try{return window.matchMedia('(display-mode: standalone)
 function isIOS(){return (/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1))&&!window.MSStream}
 const HOSTED=!(window.claude&&claude.use)&&/^https?:$/.test(location.protocol);
 
-/* ---- شاشة البداية (للتطبيق المثبَّت فقط) ---- */
-(function(){
-  if(!isStandalone())return;
-  const d=document.createElement('div');d.id='splash';
-  d.innerHTML='<div class="sp-in">'+hoopoe('happy',150)+'<h1>نور الفرقان</h1></div>';
-  document.body.appendChild(d);
-  setTimeout(function(){d.classList.add('out');setTimeout(function(){d.remove()},500)},1100);
-})();
+/* v252: لا شاشة بداية — التطبيق يفتح على الصفحة مباشرة */
 
 /* ---- زر التثبيت ---- */
 let DEFP=null;

@@ -433,7 +433,7 @@
     const dk=dailyKind(),dd=dailyDone();let total=0,cur=-1;
 
     JR.forEach(function(k,i){const s=mgp(k).s;total+=s;if(cur<0&&s===0)cur=i});
-    let h='<h3 class="gh3">'+tt(['رحلة الألعاب','Games journey','Parcours des jeux'])+'<span class="jtot">★ '+N(total)+'/'+N(JR.length*3)+'</span></h3><div class="jr">';
+    let h='<h3 class="gh3">'+tt(['رحلة الألعاب','Games journey','Parcours des jeux'])+''+(total?'<span class="jtot">★ '+N(total)+'/'+N(JR.length*3)+'</span>':'')+'</h3><div class="jr">';
     JR.forEach(function(k,i){
       const pr=mgp(k);
       h+='<button class="jn s'+pr.s+(i===cur?' cur':'')+'" style="--c:'+JC[k]+'" data-mg="open:'+k+'"><span class="jc">'+N(i+1)+'</span><span class="jt"><b>'+kn(k)+'</b><small>'+kd(k)+'</small><em aria-label="'+N(pr.s)+'/3">'+starsHTML(pr.s)+'</em></span>'+(k===dk&&!dd?'<u class="jbad">×2</u>':'')+'</button>';
