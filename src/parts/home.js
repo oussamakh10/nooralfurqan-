@@ -122,8 +122,8 @@ function nfHomeAlerts(kids){
 function nfGoalHtml(){
   const m=+(S.prof&&S.prof.mins)||10,g=m<=5?30:m<=10?50:m<=15?80:110,x=(S.xpd&&S.xpd[today()])||0,p=Math.min(100,Math.round(x*100/g)),n=streak();
   const line=x>=g?nfT(['أنجزت هدف اليوم، أحسنت!','Daily goal done, well done!','Objectif du jour atteint, bravo !']):nfT(['بقي '+N(g-x)+' نقطة','Only '+N(g-x)+' points to go','Plus que '+N(g-x)+' points']);
-  return '<div class="h-goal"><span class="h-ring" style="--p:'+p+'"><em>'+(x>=g?'★':N(p)+'%')+'</em></span><span class="h-gt"><b>'+esc(nfT(['هدف اليوم','Today’s goal','Objectif du jour']))+'</b><small>'+esc(line)+'</small></span>'+
-    '<span class="h-streak" role="img" aria-label="'+esc(nfT(['سلسلة '+n+' يوم','Streak: '+n+' days','Série : '+n+' jours']))+'">'+NF_IC.flame+'<b>'+N(n)+'</b></span></div>';
+  return '<div class="h-goal"><span class="h-ring" style="--p:'+p+'"><em>'+(x>=g?'★':x?N(p)+'%':'☆')+'</em></span><span class="h-gt"><b>'+esc(nfT(['هدف اليوم','Today’s goal','Objectif du jour']))+'</b><small>'+esc(line)+'</small></span>'+
+    (n?'<span class="h-streak" role="img" aria-label="'+esc(nfT(['سلسلة '+n+' يوم','Streak: '+n+' days','Série : '+n+' jours']))+'">'+NF_IC.flame+'<b>'+N(n)+'</b></span>':'')+'</div>';
 }
 function nfHomeGoal(dn){
   let week='',dq='';
